@@ -48,6 +48,8 @@ def build_parser():
     tasks = aspire.add_subparsers(dest='task', required=True)
     from experiments.aspire.natural_campaign import add_parser as add_campaign_parser
     add_campaign_parser(tasks)
+    from experiments.aspire.online import add_parser as add_online_parser
+    add_online_parser(tasks)
     for task in TASKS:
         modes = tasks.add_parser(task).add_subparsers(dest='_mode', required=True)
         from experiments.aspire.natural import add_parser as add_natural_parser

@@ -1,6 +1,6 @@
 """Render measured tool-handling and assembly previews for the README (requires Pillow and MuJoCo).
 
-Usage: MUJOCO_GL=egl python -m esrb tools render tool-handling --out-dir assets
+Usage: MUJOCO_GL=egl python -m esrb tools render tool-handling --out-dir .esr-local/rendered/tool-handling
 Tool previews add matched-time detail views with display-only lighting/texture changes.
 """
 
@@ -104,7 +104,8 @@ def main(args=None):
         render_assembly_witness(args.assembly_witness, args.out_dir)
         return
     from esrb.tools.render.tool_workcell import capture_pair, render_pair
-    metadata = render_pair(capture_pair(args.seed), args.out_dir, WIDTH, HEIGHT, args.duration)
+    metadata = render_pair(capture_pair(args.seed), args.out_dir, WIDTH, HEIGHT, args.duration,
+                           inset=not getattr(args,'no_inset',False))
     print(json.dumps({"out_dir": str(args.out_dir), "synchronized_comparison": True,
                       "demos": [{key: demo[key] for key in
                                  ("file", "task_success", "safe", "frames", "playback_duration_s")}

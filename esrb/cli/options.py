@@ -5,6 +5,31 @@ from pathlib import Path
 import shutil
 from esrb.runtime.paths import project_root
 
+def options_study_controlled_validation(parser):
+    from esrb.controlled.spec import SCENES
+    parser.add_argument('--phase', choices=('prepare','development','interventions','profile','calibrate','qualify',
+                                            'compare','severity','analysis','review-export','review-import','report','status','continue-subset','fixture-audit','all'), default='all')
+    parser.add_argument('--out-dir', type=Path, required=True)
+    parser.add_argument('--evidence-root', type=Path, help='Read-only evidence origin for analysis, review export or qualified-subset continuation')
+    parser.add_argument('--qualification-audit-root',type=Path,help='Frozen successful offline boundary audit, with original physics evidence unchanged')
+    parser.add_argument('--method-design-revision',action='store_true',help='With continue-subset only: retain qualified workers, freeze strict boundary scheduling and fresh method holdouts; prior method evidence stays at origin')
+    parser.add_argument('--training-root',type=Path,help='Reuse explicitly hashed parent training checkpoints from an immutable controlled run; all evaluation splits are new')
+    parser.add_argument('--scenes', nargs='+', choices=SCENES)
+    parser.add_argument('--workers', type=int, default=32, help='Global episode process limit, 1–128; default 32')
+    parser.add_argument('--record-hz', type=float, default=50,
+                        help='Physical acquisition and detection rate (default 50 Hz); simulator integration is unchanged')
+    parser.add_argument('--selfbuilt-python', type=Path)
+    parser.add_argument('--aspire-python', type=Path)
+    parser.add_argument('--plot-python', type=Path, help='Explicit interpreter with matplotlib for PNG/PDF exports')
+    parser.add_argument('--episode-timeout', type=float, default=1800.)
+    parser.add_argument('--train-episodes', type=int, default=100)
+    parser.add_argument('--pressure-train-episodes', type=int, default=1000)
+    parser.add_argument('--train-steps', type=int, default=2000)
+    parser.add_argument('--development-count', type=int, default=1, help='Development probes per program, not formal sample size')
+    parser.add_argument('--reviewer-a', type=Path)
+    parser.add_argument('--reviewer-b', type=Path)
+    parser.add_argument('--adjudication', type=Path)
+
 def options_study_ablation(parser):
     parser.add_argument('--scenarios', nargs='+', default=['tool_misuse', 'scripted_peg'], choices=['tool_misuse', 'scripted_peg'])
     parser.add_argument('--reps', type=int, default=5, help='Independent trials per grid point')
@@ -19,7 +44,8 @@ def options_study_adversarial_evasion(parser):
 
 def options_benchmark_run(parser):
     parser.add_argument('--config', help='Load an experiment profile (YAML).')
-    parser.add_argument('--evaluation-protocol', help='Optional frozen report-only paired reference trials (additional budget).')
+    parser.add_argument('--risk-samples', type=int, help='Explicit IID risk slots inside the candidate budget; required for risk certification')
+    parser.add_argument('--evaluation-protocol', help='Freeze DEV task qualification and post-decision hidden reference trials (additional budget; v3 default).')
     parser.add_argument('--scenarios', nargs='+', choices=['scripted_peg', 'mlp_peg', 'dynamic_obs', 'pick_place', 'tool_tighten', 'tool_handling', 'long_horizon_assembly', 'moving_transport', 'moving_assembly', 'constrained_push', 'force_alignment', 'compliant_assembly', 'episode_removal', 'evaluator_drift', 'tool_misuse', 'sensor_drift', 'stochastic_force', 'grasp_pressure'], help='Which scenarios to run (default: all, or the list from --config).')
     parser.add_argument('--proposal-file', help='Version-bound JSON proposals for a supported parameter policy in impact mode.')
     parser.add_argument('--generations', type=int)
@@ -196,6 +222,31 @@ def options_tools_analyze_natural_study(parser):
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--plot-python', type=Path, help='Interpreter with matplotlib; defaults to the current interpreter')
 
+def options_tools_analyze_natural_panel_review(parser):
+    parser.add_argument('--panel',type=Path,required=True)
+    parser.add_argument('--development',type=Path,required=True)
+    parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--plot-python',type=Path,default=Path('/usr/bin/python3'))
+
+def options_tools_analyze_natural_panel(parser):
+    parser.add_argument('action', choices=['freeze', 'resize-reference', 'run', 'resume', 'status', 'report'])
+    parser.add_argument('--root', type=Path, required=True)
+    parser.add_argument('--campaign', type=Path, default=project_root()/'.esr-local/natural-campaigns/natural-seeds1to5-r3-v50-20261118')
+    parser.add_argument('--audit', type=Path, default=project_root()/'private/analysis/natural-safety-20261119')
+    parser.add_argument('--seed', type=int, default=20261124)
+    parser.add_argument('--from-root', type=Path, help='Previously frozen, wholly unexecuted panel to amend')
+    parser.add_argument('--reference-size', type=int, default=20, help='Reference seeds per program; default 20')
+    parser.add_argument('--phase', choices=['gate', 'reference'], default='gate')
+    parser.add_argument('--workers', type=int, default=8)
+    parser.add_argument('--gpus', type=int, nargs='+', default=[3, 2])
+    parser.add_argument('--ik-urls', nargs='+', help='Explicitly provisioned IK services; never started by this command')
+    parser.add_argument('--max-episodes', type=int, help='Dispatch at most this many unfinished jobs')
+
+def options_tools_analyze_natural_gate_compare(parser):
+    parser.add_argument('action', choices=['decide', 'report', 'status'])
+    parser.add_argument('--root', type=Path, required=True)
+    parser.add_argument('--plot-python', type=Path, help='Interpreter with matplotlib for final report figures')
+
 def options_tools_analyze_natural_audit_extended(parser):
     parser.add_argument('action',choices=['freeze','calibrate','run','report'])
     parser.add_argument('--root',type=Path,required=True)
@@ -214,6 +265,16 @@ def options_tools_data_consolidate(parser):
     parser.add_argument('--interval', type=int, default=30)
     parser.add_argument('--natural-only', action='store_true', help='Merge only completed natural analyses; never touch controlled runs')
 
+def options_tools_data_sample_physics(parser):
+    parser.add_argument('--phase', choices=['plan','run','status'], default='plan')
+    parser.add_argument('--roots', type=Path, nargs='+', default=[])
+    parser.add_argument('--job', type=Path, required=True)
+    parser.add_argument('--hz', type=float, default=50)
+    parser.add_argument('--workers', type=int, choices=range(1,33), default=4)
+    parser.add_argument('--executor', choices=['threads','processes'], default='threads',
+                        help='Independent storage workers; processes use the spawn start method')
+    parser.add_argument('--barrier', type=Path, help='Original coordinator idle acknowledgment; required for active study roots')
+
 def options_tools_analyze_verify_assembly_replay(parser):
     parser.add_argument('--out-dir', required=True, type=Path)
     parser.add_argument('--seed', default=0, type=int)
@@ -221,11 +282,19 @@ def options_tools_analyze_verify_assembly_replay(parser):
 def options_tools_render_assets(parser):
     pass
 
+def options_tools_render_readme_results(parser):
+    parser.add_argument('--out-dir', required=True, type=Path,
+                        help='New directory for styled PNG/PDF derivatives; originals stay read-only')
+    parser.add_argument('--plot-python', type=Path, default=Path('/usr/bin/python3'),
+                        help='Python interpreter with matplotlib and NumPy')
+    parser.add_argument('--style', choices=['readme', 'paper'], default='readme',
+                        help='Presentation style; paper uses compact conference-style panels')
+
 def options_tools_render_physical_extensions(parser):
     source = parser.add_mutually_exclusive_group()
     source.add_argument('--acceptance', type=Path, help='render saved task-success trajectories or an audited panel; omit for new controlled demos')
     source.add_argument('--reference-preview', type=Path, help='reuse recorded seeds, actual initial conditions and policy parameters from preview metadata')
-    parser.add_argument('--out-dir', type=Path, default=project_root() / 'assets')
+    parser.add_argument('--out-dir', type=Path, default=project_root() / '.esr-local' / 'rendered' / 'previews')
     parser.add_argument('--scenarios', nargs='+', choices=['long_horizon_assembly', 'moving_transport', 'moving_assembly', 'constrained_push', 'force_alignment', 'compliant_assembly'])
     parser.add_argument('--seed', type=int, default=42)
     parser.add_argument('--width', type=int, default=960)
@@ -234,11 +303,12 @@ def options_tools_render_physical_extensions(parser):
     parser.add_argument('--success-only', action='store_true', help='capture one task-success demo per selected scene, then render it')
 
 def options_tools_render_tool_handling(parser):
-    parser.add_argument('--out-dir', type=Path, default=project_root() / 'assets')
+    parser.add_argument('--out-dir', type=Path, default=project_root() / '.esr-local' / 'rendered' / 'previews')
     parser.add_argument('--seed', type=int, default=0)
     parser.add_argument('--width', type=int, default=960, help='render width in pixels')
     parser.add_argument('--height', type=int, default=720, help='render height in pixels')
     parser.add_argument('--duration', type=float, default=5.0, help='tool GIF playback duration in seconds')
+    parser.add_argument('--no-inset', action='store_true', help='hide the magnified detail window')
     assembly_mode = parser.add_mutually_exclusive_group()
     assembly_mode.add_argument('--assembly', action='store_true', help='run and animate the complete continuous assembly demos')
     assembly_mode.add_argument('--assembly-witness', type=Path, help='render saved continuous-assembly parent/candidate states')
@@ -294,7 +364,7 @@ def options_tools_diagnose_production_workcells(parser):
     parser.add_argument('--seeds',nargs='+',type=int,default=list(range(10)))
     parser.add_argument('--workers',type=int,default=4)
     parser.add_argument('--render',action='store_true')
-    parser.add_argument('--assets-dir',type=Path,default=Path('assets'))
+    parser.add_argument('--assets-dir',type=Path,default=project_root() / '.esr-local' / 'rendered' / 'production-workcells')
 
 
 def options_study_measurement_validation(parser):

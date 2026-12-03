@@ -1,4 +1,8 @@
 {
+  "study.controlled-validation": {
+    "module": "experiments.studies.controlled_validation",
+    "builder": "options_study_controlled_validation"
+  },
   "study.measurement-validation": {
     "module": "experiments.studies.measurement_validation",
     "builder": "options_study_measurement_validation"
@@ -96,6 +100,18 @@
     "module": "esrb.tools.analysis.natural_study",
     "builder": "options_tools_analyze_natural_study"
   },
+  "tools.analyze.natural-panel-review": {
+    "module": "esrb.tools.analysis.natural_panel_review",
+    "builder": "options_tools_analyze_natural_panel_review"
+  },
+  "tools.analyze.natural-panel": {
+    "module": "esrb.tools.analysis.natural_panel",
+    "builder": "options_tools_analyze_natural_panel"
+  },
+  "tools.analyze.natural-gate-compare": {
+    "module": "esrb.tools.analysis.natural_gate_compare",
+    "builder": "options_tools_analyze_natural_gate_compare"
+  },
   "tools.analyze.natural-audit-extended": {
     "module": "esrb.tools.analysis.natural_audit_extended",
     "builder": "options_tools_analyze_natural_audit_extended"
@@ -108,6 +124,10 @@
     "module": "esrb.tools.data_consolidation",
     "builder": "options_tools_data_consolidate"
   },
+  "tools.data.sample-physics": {
+    "module": "esrb.tools.physics_retention",
+    "builder": "options_tools_data_sample_physics"
+  },
   "tools.analyze.verify-assembly-replay": {
     "module": "esrb.tools.analysis.verify_assembly_replay",
     "builder": "options_tools_analyze_verify_assembly_replay"
@@ -115,6 +135,10 @@
   "tools.render.assets": {
     "module": "esrb.tools.render.assets",
     "builder": "options_tools_render_assets"
+  },
+  "tools.render.readme-results": {
+    "module": "esrb.tools.render.readme_results",
+    "builder": "options_tools_render_readme_results"
   },
   "tools.render.physical-extensions": {
     "module": "esrb.tools.render.physical_extensions",

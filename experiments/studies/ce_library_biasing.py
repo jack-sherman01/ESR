@@ -304,7 +304,8 @@ def _plot_biasing(far_rows: dict) -> None:
     ax.legend(fontsize=10)
     ax.grid(axis="y", alpha=0.3)
 
-    out = Path(__file__).resolve().parents[2] / "assets" / "ce_library_biasing.png"
+    out = Path(__file__).resolve().parents[2] / "assets" / "results" / "studies" / "ce_library_biasing.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
     fig.tight_layout()
     fig.savefig(out, dpi=150, bbox_inches="tight")
     plt.close(fig)

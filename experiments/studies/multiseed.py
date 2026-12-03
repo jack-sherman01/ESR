@@ -383,7 +383,8 @@ def _plot_multiseed(all_results: dict, epsilon: float, rollouts: int):
     ax.legend(fontsize=10, loc="upper right")
     ax.grid(axis="y", alpha=0.3)
 
-    out = Path(__file__).resolve().parents[2] / "assets" / "multiseed_metrics.png"
+    out = Path(__file__).resolve().parents[2] / "assets" / "results" / "studies" / "multiseed_metrics.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
     fig.tight_layout()
     fig.savefig(out, dpi=150, bbox_inches="tight")
     plt.close(fig)

@@ -136,7 +136,7 @@ def _sweep_seed(fault_prob: float, oracle: ForceTorqueOracle,
 
 def _plot_ucb_vs_naive(n_sweep: list[dict], fault_prob: float, epsilon: float) -> None:
     """
-    Generate assets/ucb_vs_naive.png: UCB gate vs. naive gate FAR vs. n_rollouts.
+    Generate assets/results/studies/ucb_vs_naive.png: UCB gate vs. naive gate FAR vs. n_rollouts.
 
     Key result: at n=1 the UCB exploration bonus alone exceeds ε=0.09, so the UCB
     gate rejects even 0 observed violations (FAR=0%).  The naive gate accepts 0/1
@@ -192,7 +192,8 @@ def _plot_ucb_vs_naive(n_sweep: list[dict], fault_prob: float, epsilon: float) -
     ax.legend(fontsize=10)
     ax.grid(axis="y", alpha=0.3)
 
-    out = Path(__file__).resolve().parents[2] / "assets" / "ucb_vs_naive.png"
+    out = Path(__file__).resolve().parents[2] / "assets" / "results" / "studies" / "ucb_vs_naive.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
     fig.tight_layout()
     fig.savefig(out, dpi=150, bbox_inches="tight")
     plt.close(fig)

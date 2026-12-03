@@ -1,7 +1,7 @@
 from esrb.runtime.paths import project_root
 """
 Render GIF previews and static screenshots for all ESRB task environments.
-Outputs go to assets/ at the repo root.
+Outputs go to assets/demos/ and assets/workcells/ at the repo root.
 
 Usage:
     python -m esrb tools render assets
@@ -18,7 +18,10 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 ASSETS = project_root() / "assets"
-ASSETS.mkdir(exist_ok=True)
+DEMOS = ASSETS / "demos"
+WORKCELLS = ASSETS / "workcells"
+for directory in (DEMOS, WORKCELLS):
+    directory.mkdir(parents=True, exist_ok=True)
 
 W, H = 480, 360
 GIF_FPS = 25
@@ -69,8 +72,8 @@ def render_peg_insertion():
         if done:
             break
     task.close()
-    _save_gif(frames, ASSETS / "peg_insertion.gif")
-    _save_png(frames[min(20, len(frames)-1)], ASSETS / "peg_insertion.png")
+    _save_gif(frames, DEMOS / "peg_insertion.gif")
+    _save_png(frames[min(20, len(frames)-1)], WORKCELLS / "peg_insertion.png")
 
 
 # ── 2. Dynamic Obstacle ───────────────────────────────────────────────────────
@@ -90,8 +93,8 @@ def render_dynamic_obs():
         if done:
             break
     task.close()
-    _save_gif(frames, ASSETS / "dynamic_obs.gif")
-    _save_png(frames[min(20, len(frames)-1)], ASSETS / "dynamic_obs.png")
+    _save_gif(frames, DEMOS / "dynamic_obs.gif")
+    _save_png(frames[min(20, len(frames)-1)], WORKCELLS / "dynamic_obs.png")
 
 
 # ── 3. Pick-and-Place ─────────────────────────────────────────────────────────
@@ -111,8 +114,8 @@ def render_pick_place():
         if done:
             break
     task.close()
-    _save_gif(frames, ASSETS / "pick_place.gif")
-    _save_png(frames[min(30, len(frames)-1)], ASSETS / "pick_place.png")
+    _save_gif(frames, DEMOS / "pick_place.gif")
+    _save_png(frames[min(30, len(frames)-1)], WORKCELLS / "pick_place.png")
 
 
 # ── 4. Tool Tighten ───────────────────────────────────────────────────────────
@@ -132,8 +135,8 @@ def render_tool_tighten():
         if done:
             break
     task.close()
-    _save_gif(frames, ASSETS / "tool_tighten.gif")
-    _save_png(frames[min(20, len(frames)-1)], ASSETS / "tool_tighten.png")
+    _save_gif(frames, DEMOS / "tool_tighten.gif")
+    _save_png(frames[min(20, len(frames)-1)], WORKCELLS / "tool_tighten.png")
 
 
 # ── 5. Grasp Force (pure Python — matplotlib) ─────────────────────────────────
@@ -176,10 +179,10 @@ def render_grasp_force():
     ax.set_ylim(0, 1)
     ax.axis("off")
     plt.tight_layout(pad=0.3)
-    fig.savefig(ASSETS / "grasp_force.png", dpi=100, bbox_inches="tight",
+    fig.savefig(WORKCELLS / "grasp_force.png", dpi=100, bbox_inches="tight",
                 facecolor=fig.get_facecolor())
     plt.close()
-    print(f"  saved {ASSETS / 'grasp_force.png'}")
+    print(f"  saved {WORKCELLS / 'grasp_force.png'}")
 
 
 # ── 6. Composite overview strip ───────────────────────────────────────────────
@@ -199,17 +202,17 @@ def render_composite():
 
     fig, axes = plt.subplots(1, 4, figsize=(16, 4), facecolor="#111111")
     for ax, name, title in zip(axes, names, titles):
-        path = ASSETS / f"{name}.png"
+        path = WORKCELLS / f"{name}.png"
         if path.exists():
             img = np.array(Image.open(path))
             ax.imshow(img)
         ax.set_title(title, color="white", fontsize=8, pad=4)
         ax.axis("off")
     plt.tight_layout(pad=0.5)
-    fig.savefig(ASSETS / "task_overview.png", dpi=120, bbox_inches="tight",
+    fig.savefig(WORKCELLS / "task_overview.png", dpi=120, bbox_inches="tight",
                 facecolor=fig.get_facecolor())
     plt.close()
-    print(f"  saved {ASSETS / 'task_overview.png'}")
+    print(f"  saved {WORKCELLS / 'task_overview.png'}")
 
 
 def main(args=None):
@@ -219,4 +222,4 @@ def main(args=None):
     render_tool_tighten()
     render_grasp_force()
     render_composite()
-    print('\nAll assets written to assets/')
+    print('\nAssets written to assets/demos/ and assets/workcells/')

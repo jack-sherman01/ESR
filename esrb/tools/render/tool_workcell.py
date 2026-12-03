@@ -102,7 +102,7 @@ def presentation_style(model):
     """Apply the task's shared robosuite-inspired arena appearance."""
     from esrb.tasks.tool_handling.appearance import apply_appearance
     apply_appearance(model)
-    camera_pose(model, 'overview', [1.05, -1.10, .85], [.10, -.16, .28])
+    camera_pose(model, 'overview', [.54, .70, .66], [.03, -.03, .15], 39.)
 
 
 def detail_pose(reference):
@@ -159,11 +159,12 @@ def compose(overview, detail, state, relaxed, detail_label, dropped_tool_pixel=N
     label = ('Reduced grip  |  ' if relaxed else '') + phase
     draw.text((margin, bar+round(12*scale)), label, font=font(21*scale),
               fill=accent, stroke_width=1, stroke_fill=INK)
-    x, y = width-margin-detail.width, bar+round(12*scale)
-    draw.rectangle((x-2, y-2, x+detail.width+1, y+detail.height+round(27*scale)), fill=INK)
-    image.paste(detail, (x, y))
-    draw.text((x+round(8*scale), y+detail.height+round(5*scale)), detail_label,
-              font=font(14*scale), fill='#d8e3ec')
+    if detail is not None:
+        x, y = width-margin-detail.width, bar+round(12*scale)
+        draw.rectangle((x-2, y-2, x+detail.width+1, y+detail.height+round(27*scale)), fill=INK)
+        image.paste(detail, (x, y))
+        draw.text((x+round(8*scale), y+detail.height+round(5*scale)), detail_label,
+                  font=font(14*scale), fill='#d8e3ec')
     if state['dropped'] and dropped_tool_pixel is not None:
         px, py = dropped_tool_pixel
         radius = 15*scale
@@ -250,7 +251,7 @@ def write_metadata(metadata, out):
     (out/'tool_handling_preview.json').write_text(json.dumps(metadata, indent=2)+'\n')
 
 
-def render_views(capture, width, height, samples):
+def render_views(capture, width, height, samples, *, inset=True):
     """Render paired states with identical cameras; also used for still previews."""
     from esrb.tasks.tool_handling.appearance import decorate_scene
     task = ToolHandlingTask()
@@ -267,13 +268,16 @@ def render_views(capture, width, height, samples):
         options.geomgroup[5] = 0
         with ExitStack() as stack:
             overview = stack.enter_context(mujoco.Renderer(model, height=height, width=width))
-            detail_renderer = stack.enter_context(mujoco.Renderer(model, height=detail_height, width=detail_width))
+            detail_renderer = (stack.enter_context(mujoco.Renderer(model, height=detail_height, width=detail_width))
+                               if inset else None)
             for index in samples:
                 reference = capture['demos'][0]['states'][index]
-                position, target, fovy, label = detail_pose(reference)
-                camera_pose(model, 'detail', position, target, fovy)
-                camera_records.append({'step': reference['step'], 'position': position,
-                                       'target': target, 'fovy_deg': fovy, 'label': label})
+                label = ''
+                if inset:
+                    position, target, fovy, label = detail_pose(reference)
+                    camera_pose(model, 'detail', position, target, fovy)
+                    camera_records.append({'step': reference['step'], 'position': position,
+                                           'target': target, 'fovy_deg': fovy, 'label': label})
                 for relaxed in (False, True):
                     state = capture['demos'][int(relaxed)]['states'][index]
                     data.qpos[:], data.qvel[:], data.time = state['qpos'], state['qvel'], state['time_s']
@@ -281,11 +285,13 @@ def render_views(capture, width, height, samples):
                     overview.update_scene(data, camera='overview', scene_option=options)
                     decorate_scene(overview.scene)
                     main_view = overview.render().copy()
-                    detail_renderer.update_scene(data, camera='detail', scene_option=options)
-                    decorate_scene(detail_renderer.scene)
-                    detail = Image.fromarray(detail_renderer.render())
-                    if label == 'CONTACT DETAIL':
-                        slot_guide(detail, model, data)
+                    detail = None
+                    if detail_renderer is not None:
+                        detail_renderer.update_scene(data, camera='detail', scene_option=options)
+                        decorate_scene(detail_renderer.scene)
+                        detail = Image.fromarray(detail_renderer.render())
+                        if label == 'CONTACT DETAIL':
+                            slot_guide(detail, model, data)
                     locator = project(model, data, 'overview', data.xpos[model.body('tool').id], width, height)
                     frames[int(relaxed)].append(compose(main_view, detail, state, relaxed, label, locator))
     finally:
@@ -293,14 +299,14 @@ def render_views(capture, width, height, samples):
     return frames, camera_records
 
 
-def render_pair(capture, out, width=960, height=720, duration=5.):
+def render_pair(capture, out, width=960, height=720, duration=5., *, inset=True):
     """Replay recorded poses for display, without stepping or changing the plant."""
     samples = list(range(0, len(capture['demos'][0]['states']), STRIDE))
     final = len(capture['demos'][0]['states'])-1
     if samples[-1] != final:
         samples.append(final)
     seed = capture['seed']
-    frames, camera_records = render_views(capture, width, height, samples)
+    frames, camera_records = render_views(capture, width, height, samples, inset=inset)
     playback = []
     for index, name in enumerate(('tool_handling.gif', 'tool_handling_drop.gif')):
         playback.append(gif_frames(frames[index], out/name, duration))
@@ -335,11 +341,12 @@ def render_pair(capture, out, width=960, height=720, duration=5.):
     demos = []
     for index, demo in enumerate(capture['demos']):
         demos.append({**demo['info'], 'file': ('tool_handling_drop.gif' if index else 'tool_handling.gif'),
-                      'frames': len(samples), 'size_px': [width, height],
+                      'frames': len(samples), 'size_px': [width, height], 'inset':inset,
                       'playback_duration_s': playback[index],
                       'sample_times_s': [demo['states'][s]['time_s'] for s in samples],
                       'render_states_digest': hash_dict([demo['states'][s] for s in samples])})
     metadata = {
+        'inset':inset,
         'scope': 'controlled_engineering_visualization', 'task_label': 'Tool alignment & contact',
         'task_semantics': 'Aligned tool tip and sustained surface contact; no tightening mechanism.',
         'render_only_overrides': ['overview camera', 'detail camera', 'robosuite-inspired display-only arena', 'ceramic texture', 'directional lights', 'hidden non-task decorations', '2D slot-axis guide', '2D dropped-tool locator'],

@@ -163,7 +163,8 @@ def main(args=None) -> None:
             print(f"  {r['n_rollouts']:>5}  {r['far_ucb']:>10.4f}  {r['far_naive']:>12.4f}")
 
     # Figure
-    fig_path = Path(__file__).resolve().parents[2] / "assets" / "fault_prob_phase_transition.png"
+    fig_path = Path(__file__).resolve().parents[2] / "assets" / "results" / "studies" / "fault_prob_phase_transition.png"
+    fig_path.parent.mkdir(parents=True, exist_ok=True)
     _plot_phase_transition(all_rows, fig_path)
 
     # Persist
