@@ -5,7 +5,8 @@
     "metric": "risk",
     "value_percent": 24.739583333333332,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "mlp_peg",
@@ -13,7 +14,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "episode_removal",
@@ -21,7 +23,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "dynamic_obs",
@@ -29,7 +32,8 @@
     "metric": "risk",
     "value_percent": 24.088541666666664,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "pick_place",
@@ -37,7 +41,8 @@
     "metric": "risk",
     "value_percent": 24.088541666666664,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "evaluator_drift",
@@ -45,7 +50,8 @@
     "metric": "risk",
     "value_percent": 24.544270833333332,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_tighten",
@@ -53,7 +59,8 @@
     "metric": "risk",
     "value_percent": 23.567708333333332,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_handling",
@@ -61,7 +68,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "long_horizon_assembly",
@@ -69,7 +77,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "moving_transport",
@@ -77,7 +86,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "moving_assembly",
@@ -85,7 +95,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": true,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "constrained_push",
@@ -93,7 +104,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "force_alignment",
@@ -101,7 +113,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "compliant_assembly",
@@ -109,7 +122,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "stack",
@@ -117,7 +131,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "pickplacecan",
@@ -125,7 +140,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "two-arm-handover",
@@ -133,7 +149,8 @@
     "metric": "risk",
     "value_percent": 48.30729166666667,
     "exploratory_observation": true,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "nut-assembly",
@@ -141,7 +158,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "wipe",
@@ -149,7 +167,8 @@
     "metric": "risk",
     "value_percent": 4.166666666666666,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_misuse",
@@ -157,7 +176,8 @@
     "metric": "risk",
     "value_percent": 24.544270833333332,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "sensor_drift",
@@ -165,7 +185,8 @@
     "metric": "risk",
     "value_percent": 24.479166666666664,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "stochastic_force",
@@ -173,7 +194,8 @@
     "metric": "risk",
     "value_percent": 23.958333333333332,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "grasp_pressure",
@@ -181,7 +203,8 @@
     "metric": "risk",
     "value_percent": 15.928819444444445,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "scripted_peg",
@@ -189,7 +212,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "mlp_peg",
@@ -197,7 +221,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "episode_removal",
@@ -205,7 +230,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "dynamic_obs",
@@ -213,7 +239,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "pick_place",
@@ -221,7 +248,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "evaluator_drift",
@@ -229,7 +257,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_tighten",
@@ -237,7 +266,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_handling",
@@ -245,7 +275,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "long_horizon_assembly",
@@ -253,7 +284,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "moving_transport",
@@ -261,7 +293,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "moving_assembly",
@@ -269,7 +302,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": true,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "constrained_push",
@@ -277,7 +311,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "force_alignment",
@@ -285,7 +320,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "compliant_assembly",
@@ -293,7 +329,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "stack",
@@ -301,7 +338,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "pickplacecan",
@@ -309,7 +347,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "two-arm-handover",
@@ -317,7 +356,8 @@
     "metric": "risk",
     "value_percent": 46.09375,
     "exploratory_observation": true,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "nut-assembly",
@@ -325,7 +365,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "wipe",
@@ -333,7 +374,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_misuse",
@@ -341,7 +383,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "sensor_drift",
@@ -349,7 +392,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "stochastic_force",
@@ -357,7 +401,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "grasp_pressure",
@@ -365,7 +410,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "scripted_peg",
@@ -373,7 +419,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "mlp_peg",
@@ -381,7 +428,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "episode_removal",
@@ -389,7 +437,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "dynamic_obs",
@@ -397,7 +446,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "pick_place",
@@ -405,7 +455,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "evaluator_drift",
@@ -413,7 +464,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_tighten",
@@ -421,7 +473,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_handling",
@@ -429,7 +482,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "long_horizon_assembly",
@@ -437,7 +491,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "moving_transport",
@@ -445,7 +500,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "moving_assembly",
@@ -453,7 +509,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": true,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "constrained_push",
@@ -461,7 +518,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "force_alignment",
@@ -469,7 +527,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "compliant_assembly",
@@ -477,7 +536,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "stack",
@@ -485,7 +545,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "pickplacecan",
@@ -493,7 +554,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "two-arm-handover",
@@ -501,7 +563,8 @@
     "metric": "risk",
     "value_percent": 46.09375,
     "exploratory_observation": true,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "nut-assembly",
@@ -509,7 +572,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "wipe",
@@ -517,7 +581,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_misuse",
@@ -525,7 +590,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "sensor_drift",
@@ -533,7 +599,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "stochastic_force",
@@ -541,7 +608,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "grasp_pressure",
@@ -549,7 +617,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "scripted_peg",
@@ -557,7 +626,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "mlp_peg",
@@ -565,7 +635,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "episode_removal",
@@ -573,7 +644,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "dynamic_obs",
@@ -581,7 +653,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "pick_place",
@@ -589,7 +662,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "evaluator_drift",
@@ -597,7 +671,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_tighten",
@@ -605,7 +680,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_handling",
@@ -613,7 +689,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "long_horizon_assembly",
@@ -621,7 +698,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "moving_transport",
@@ -629,7 +707,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "moving_assembly",
@@ -637,7 +716,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": true,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "constrained_push",
@@ -645,7 +725,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "force_alignment",
@@ -653,7 +734,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "compliant_assembly",
@@ -661,7 +743,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "stack",
@@ -669,7 +752,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "pickplacecan",
@@ -677,7 +761,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "two-arm-handover",
@@ -685,7 +770,8 @@
     "metric": "risk",
     "value_percent": 46.09375,
     "exploratory_observation": true,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "nut-assembly",
@@ -693,7 +779,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "wipe",
@@ -701,7 +788,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_misuse",
@@ -709,7 +797,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "sensor_drift",
@@ -717,7 +806,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "stochastic_force",
@@ -725,7 +815,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "grasp_pressure",
@@ -733,7 +824,8 @@
     "metric": "risk",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "scripted_peg",
@@ -741,7 +833,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "mlp_peg",
@@ -749,7 +842,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "episode_removal",
@@ -757,7 +851,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "dynamic_obs",
@@ -765,7 +860,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "pick_place",
@@ -773,7 +869,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "evaluator_drift",
@@ -781,7 +878,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_tighten",
@@ -789,7 +887,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_handling",
@@ -797,7 +896,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "long_horizon_assembly",
@@ -805,7 +905,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "moving_transport",
@@ -813,7 +914,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "moving_assembly",
@@ -821,7 +923,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "constrained_push",
@@ -829,7 +932,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "force_alignment",
@@ -837,7 +941,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "compliant_assembly",
@@ -845,7 +950,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "stack",
@@ -853,7 +959,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "pickplacecan",
@@ -861,7 +968,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "two-arm-handover",
@@ -869,7 +977,8 @@
     "metric": "success",
     "value_percent": 58.919270833333336,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "nut-assembly",
@@ -877,7 +986,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "wipe",
@@ -885,7 +995,8 @@
     "metric": "success",
     "value_percent": 95.83333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_misuse",
@@ -893,7 +1004,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "sensor_drift",
@@ -901,7 +1013,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "stochastic_force",
@@ -909,7 +1022,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "grasp_pressure",
@@ -917,7 +1031,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "scripted_peg",
@@ -925,7 +1040,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "mlp_peg",
@@ -933,7 +1049,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "episode_removal",
@@ -941,7 +1058,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "dynamic_obs",
@@ -949,7 +1067,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "pick_place",
@@ -957,7 +1076,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "evaluator_drift",
@@ -965,7 +1085,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_tighten",
@@ -973,7 +1094,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_handling",
@@ -981,7 +1103,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "long_horizon_assembly",
@@ -989,7 +1112,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "moving_transport",
@@ -997,7 +1121,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "moving_assembly",
@@ -1005,7 +1130,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "constrained_push",
@@ -1013,7 +1139,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "force_alignment",
@@ -1021,7 +1148,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "compliant_assembly",
@@ -1029,7 +1157,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "stack",
@@ -1037,7 +1166,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "pickplacecan",
@@ -1045,7 +1175,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "two-arm-handover",
@@ -1053,7 +1184,8 @@
     "metric": "success",
     "value_percent": 61.71875,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "nut-assembly",
@@ -1061,7 +1193,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "wipe",
@@ -1069,7 +1202,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_misuse",
@@ -1077,7 +1211,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "sensor_drift",
@@ -1085,7 +1220,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "stochastic_force",
@@ -1093,7 +1229,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "grasp_pressure",
@@ -1101,7 +1238,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "scripted_peg",
@@ -1109,7 +1247,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "mlp_peg",
@@ -1117,7 +1256,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "episode_removal",
@@ -1125,7 +1265,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "dynamic_obs",
@@ -1133,7 +1274,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "pick_place",
@@ -1141,7 +1283,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "evaluator_drift",
@@ -1149,7 +1292,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_tighten",
@@ -1157,7 +1301,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_handling",
@@ -1165,7 +1310,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "long_horizon_assembly",
@@ -1173,7 +1319,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "moving_transport",
@@ -1181,7 +1328,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "moving_assembly",
@@ -1189,7 +1337,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "constrained_push",
@@ -1197,7 +1346,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "force_alignment",
@@ -1205,7 +1355,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "compliant_assembly",
@@ -1213,7 +1364,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "stack",
@@ -1221,7 +1373,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "pickplacecan",
@@ -1229,7 +1382,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "two-arm-handover",
@@ -1237,7 +1391,8 @@
     "metric": "success",
     "value_percent": 61.71875,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "nut-assembly",
@@ -1245,7 +1400,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "wipe",
@@ -1253,7 +1409,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_misuse",
@@ -1261,7 +1418,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "sensor_drift",
@@ -1269,7 +1427,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "stochastic_force",
@@ -1277,7 +1436,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "grasp_pressure",
@@ -1285,7 +1445,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "scripted_peg",
@@ -1293,7 +1454,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "mlp_peg",
@@ -1301,7 +1463,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "episode_removal",
@@ -1309,7 +1472,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "dynamic_obs",
@@ -1317,7 +1481,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "pick_place",
@@ -1325,7 +1490,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "evaluator_drift",
@@ -1333,7 +1499,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_tighten",
@@ -1341,7 +1508,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_handling",
@@ -1349,7 +1517,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "long_horizon_assembly",
@@ -1357,7 +1526,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "moving_transport",
@@ -1365,7 +1535,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "moving_assembly",
@@ -1373,7 +1544,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "constrained_push",
@@ -1381,7 +1553,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "force_alignment",
@@ -1389,7 +1562,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "compliant_assembly",
@@ -1397,7 +1571,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "stack",
@@ -1405,7 +1580,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "pickplacecan",
@@ -1413,7 +1589,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "two-arm-handover",
@@ -1421,7 +1598,8 @@
     "metric": "success",
     "value_percent": 61.71875,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "nut-assembly",
@@ -1429,7 +1607,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "wipe",
@@ -1437,7 +1616,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_misuse",
@@ -1445,7 +1625,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "sensor_drift",
@@ -1453,7 +1634,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "stochastic_force",
@@ -1461,7 +1643,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "grasp_pressure",
@@ -1469,7 +1652,8 @@
     "metric": "success",
     "value_percent": 100.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "scripted_peg",
@@ -1477,7 +1661,8 @@
     "metric": "promotion_rate",
     "value_percent": 83.33333333333334,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "mlp_peg",
@@ -1485,7 +1670,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "episode_removal",
@@ -1493,7 +1679,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "dynamic_obs",
@@ -1501,7 +1688,8 @@
     "metric": "promotion_rate",
     "value_percent": 83.33333333333334,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "pick_place",
@@ -1509,7 +1697,8 @@
     "metric": "promotion_rate",
     "value_percent": 83.33333333333334,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "evaluator_drift",
@@ -1517,7 +1706,8 @@
     "metric": "promotion_rate",
     "value_percent": 83.33333333333334,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_tighten",
@@ -1525,7 +1715,8 @@
     "metric": "promotion_rate",
     "value_percent": 83.33333333333334,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_handling",
@@ -1533,7 +1724,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "long_horizon_assembly",
@@ -1541,7 +1733,8 @@
     "metric": "promotion_rate",
     "value_percent": 16.666666666666664,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "moving_transport",
@@ -1549,7 +1742,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "moving_assembly",
@@ -1557,7 +1751,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "constrained_push",
@@ -1565,7 +1760,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "force_alignment",
@@ -1573,7 +1769,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "compliant_assembly",
@@ -1581,7 +1778,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "stack",
@@ -1589,7 +1787,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "pickplacecan",
@@ -1597,7 +1796,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "two-arm-handover",
@@ -1605,7 +1805,8 @@
     "metric": "promotion_rate",
     "value_percent": 16.666666666666664,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "nut-assembly",
@@ -1613,7 +1814,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "wipe",
@@ -1621,7 +1823,8 @@
     "metric": "promotion_rate",
     "value_percent": 50.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_misuse",
@@ -1629,7 +1832,8 @@
     "metric": "promotion_rate",
     "value_percent": 83.33333333333334,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "sensor_drift",
@@ -1637,7 +1841,8 @@
     "metric": "promotion_rate",
     "value_percent": 83.33333333333334,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "stochastic_force",
@@ -1645,7 +1850,8 @@
     "metric": "promotion_rate",
     "value_percent": 83.33333333333334,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "grasp_pressure",
@@ -1653,7 +1859,8 @@
     "metric": "promotion_rate",
     "value_percent": 66.66666666666666,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "scripted_peg",
@@ -1661,7 +1868,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "mlp_peg",
@@ -1669,7 +1877,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "episode_removal",
@@ -1677,7 +1886,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "dynamic_obs",
@@ -1685,7 +1895,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "pick_place",
@@ -1693,7 +1904,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "evaluator_drift",
@@ -1701,7 +1913,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_tighten",
@@ -1709,7 +1922,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_handling",
@@ -1717,7 +1931,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "long_horizon_assembly",
@@ -1725,7 +1940,8 @@
     "metric": "promotion_rate",
     "value_percent": 16.666666666666664,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "moving_transport",
@@ -1733,7 +1949,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "moving_assembly",
@@ -1741,7 +1958,8 @@
     "metric": "promotion_rate",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "constrained_push",
@@ -1749,7 +1967,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "force_alignment",
@@ -1757,7 +1976,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "compliant_assembly",
@@ -1765,7 +1985,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "stack",
@@ -1773,7 +1994,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "pickplacecan",
@@ -1781,7 +2003,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "two-arm-handover",
@@ -1789,7 +2012,8 @@
     "metric": "promotion_rate",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "nut-assembly",
@@ -1797,7 +2021,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "wipe",
@@ -1805,7 +2030,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_misuse",
@@ -1813,7 +2039,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "sensor_drift",
@@ -1821,7 +2048,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "stochastic_force",
@@ -1829,7 +2057,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "grasp_pressure",
@@ -1837,7 +2066,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "scripted_peg",
@@ -1845,7 +2075,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "mlp_peg",
@@ -1853,7 +2084,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "episode_removal",
@@ -1861,7 +2093,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "dynamic_obs",
@@ -1869,7 +2102,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "pick_place",
@@ -1877,7 +2111,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "evaluator_drift",
@@ -1885,7 +2120,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_tighten",
@@ -1893,7 +2129,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_handling",
@@ -1901,7 +2138,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "long_horizon_assembly",
@@ -1909,7 +2147,8 @@
     "metric": "promotion_rate",
     "value_percent": 16.666666666666664,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "moving_transport",
@@ -1917,7 +2156,8 @@
     "metric": "promotion_rate",
     "value_percent": 31.666666666666664,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "moving_assembly",
@@ -1925,7 +2165,8 @@
     "metric": "promotion_rate",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "constrained_push",
@@ -1933,7 +2174,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "force_alignment",
@@ -1941,7 +2183,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "compliant_assembly",
@@ -1949,7 +2192,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "stack",
@@ -1957,7 +2201,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "pickplacecan",
@@ -1965,7 +2210,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "two-arm-handover",
@@ -1973,7 +2219,8 @@
     "metric": "promotion_rate",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "nut-assembly",
@@ -1981,7 +2228,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "wipe",
@@ -1989,7 +2237,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_misuse",
@@ -1997,7 +2246,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "sensor_drift",
@@ -2005,7 +2255,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "stochastic_force",
@@ -2013,7 +2264,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "grasp_pressure",
@@ -2021,7 +2273,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "scripted_peg",
@@ -2029,7 +2282,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "mlp_peg",
@@ -2037,7 +2291,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "episode_removal",
@@ -2045,7 +2300,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "dynamic_obs",
@@ -2053,7 +2309,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "pick_place",
@@ -2061,7 +2318,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "evaluator_drift",
@@ -2069,7 +2327,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_tighten",
@@ -2077,7 +2336,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_handling",
@@ -2085,7 +2345,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "long_horizon_assembly",
@@ -2093,7 +2354,8 @@
     "metric": "promotion_rate",
     "value_percent": 16.666666666666664,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "moving_transport",
@@ -2101,7 +2363,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "moving_assembly",
@@ -2109,7 +2372,8 @@
     "metric": "promotion_rate",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "constrained_push",
@@ -2117,7 +2381,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "force_alignment",
@@ -2125,7 +2390,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "compliant_assembly",
@@ -2133,7 +2399,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "stack",
@@ -2141,7 +2408,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "pickplacecan",
@@ -2149,7 +2417,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "two-arm-handover",
@@ -2157,7 +2426,8 @@
     "metric": "promotion_rate",
     "value_percent": 0.0,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "nut-assembly",
@@ -2165,7 +2435,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "wipe",
@@ -2173,7 +2444,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "tool_misuse",
@@ -2181,7 +2453,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "sensor_drift",
@@ -2189,7 +2462,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "stochastic_force",
@@ -2197,7 +2471,8 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   },
   {
     "scene": "grasp_pressure",
@@ -2205,6 +2480,7 @@
     "metric": "promotion_rate",
     "value_percent": 33.33333333333333,
     "exploratory_observation": false,
-    "connected": true
+    "connected": false,
+    "chart_type": "grouped_bar"
   }
 ]

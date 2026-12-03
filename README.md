@@ -82,11 +82,11 @@ Human review: **0/230** prepared cases reviewed; no real-robot validation.
 <!-- measurement-validation-results:start -->
 ### Controlled validation: 23 configurations
 
-![Controlled policy-selection line charts: hidden-reference violations, task success, and update admission across 23 configurations](assets/results/stage1/paper/controlled-overview.png)
+![Controlled policy-selection grouped bar charts: hidden-reference violations, task success, and update admission across 23 configurations](assets/results/stage1/paper/controlled-overview.png)
 
 *Observed violation rate, task success, and candidate admission at budget 64 and
 epsilon 0.09. Training initializations are averaged equally within each configuration.
-Lines connect categories for readability, without implying progression. Starred
+Grouped bars compare the four methods within each configuration. Starred
 configurations use raw reported-event proportions; their
 full safety profiles remain unqualified.*
 

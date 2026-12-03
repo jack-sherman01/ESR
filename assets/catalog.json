@@ -576,27 +576,35 @@
     {
       "path": "assets/results/stage1/paper/README.md",
       "original_path": "assets/stage1/paper/README.md",
-      "bytes": 1666,
-      "sha256": "397a4be030da5ade5c2a82192733b48ba1b4ee637520ad499b15d3dfb4c8525f"
+      "bytes": 1719,
+      "sha256": "3d2429bfece8cc3740568337a01a9d9cdc15d675b76aa14b00cce8bddfcd6157",
+      "previous_sha256": "397a4be030da5ade5c2a82192733b48ba1b4ee637520ad499b15d3dfb4c8525f",
+      "revision": "Document grouped-bar presentation of unchanged observations."
     },
     {
       "path": "assets/results/stage1/paper/controlled-overview.json",
       "original_path": "assets/stage1/paper/controlled-overview.json",
-      "bytes": 11945,
-      "sha256": "cd8dee82df3d4d452d20eb9b1f6293dd734c523a6039e15c69a8ddeb92f60b18",
-      "role": "provenance or plot data; original contents preserved"
+      "bytes": 11823,
+      "sha256": "95591b50f249ea47065cd6e2ef78bd114d321f9edad0cb17c4919111261fbd40",
+      "role": "Current presentation metadata; previous revision retained in Git and local archive.",
+      "previous_sha256": "cd8dee82df3d4d452d20eb9b1f6293dd734c523a6039e15c69a8ddeb92f60b18",
+      "revision": "Grouped-bar presentation; original plotted observations and source tables unchanged."
     },
     {
       "path": "assets/results/stage1/paper/controlled-overview.pdf",
       "original_path": "assets/stage1/paper/controlled-overview.pdf",
-      "bytes": 389666,
-      "sha256": "83271ba57480e55df63f8292c9b3488cf5b3df28a6f900b24fdd03ae785d5986"
+      "bytes": 390446,
+      "sha256": "0193e2dfa20fab2509e68a839070d13e799f6fff4a53e68e8123fc13687fc480",
+      "previous_sha256": "83271ba57480e55df63f8292c9b3488cf5b3df28a6f900b24fdd03ae785d5986",
+      "revision": "Grouped-bar presentation; original plotted observations and source tables unchanged."
     },
     {
       "path": "assets/results/stage1/paper/controlled-overview.png",
       "original_path": "assets/stage1/paper/controlled-overview.png",
-      "bytes": 394402,
-      "sha256": "5da79e6512a74fd85ce1d889b11dd4b8d798fad071a7dc97e9ac523cd594af0c"
+      "bytes": 325563,
+      "sha256": "5598b5dabbd3f6aa45e490663e34aaf10df4e0e6f49a17744811e4f48badd51a",
+      "previous_sha256": "5da79e6512a74fd85ce1d889b11dd4b8d798fad071a7dc97e9ac523cd594af0c",
+      "revision": "Grouped-bar presentation; original plotted observations and source tables unchanged."
     },
     {
       "path": "assets/results/stage1/paper/controlled-stack-b64.pdf",
@@ -661,9 +669,11 @@
     {
       "path": "assets/results/stage1/paper/manifest.json",
       "original_path": "assets/stage1/paper/manifest.json",
-      "bytes": 22767,
-      "sha256": "d55e7c56b5ac0a3b0caff5328b286264718bfd66aedc7649e318f2a3ac8fb790",
-      "role": "provenance or plot data; original contents preserved"
+      "bytes": 23176,
+      "sha256": "dd3fdac11e2d41f406f305713a535a448021806b97ef3d89158efe75db5149ef",
+      "role": "Current presentation metadata; previous revision retained in Git and local archive.",
+      "previous_sha256": "d55e7c56b5ac0a3b0caff5328b286264718bfd66aedc7649e318f2a3ac8fb790",
+      "revision": "Grouped-bar presentation; original plotted observations and source tables unchanged."
     },
     {
       "path": "assets/results/stage1/paper/natural-lineages.pdf",
@@ -788,9 +798,11 @@
     {
       "path": "assets/results/stage1/paper/overview-plotted-points.json",
       "original_path": "assets/stage1/paper/overview-plotted-points.json",
-      "bytes": 51141,
-      "sha256": "f29e708830319d5208eb57cfc0b107153dcc097db985f7a8464b640fc30fa6ae",
-      "role": "provenance or plot data; original contents preserved"
+      "bytes": 60525,
+      "sha256": "cfa5194b2b94ced67f5755488e9f80cbad829c8134552b9f218d4acfe302b329",
+      "role": "Current presentation metadata; previous revision retained in Git and local archive.",
+      "previous_sha256": "f29e708830319d5208eb57cfc0b107153dcc097db985f7a8464b640fc30fa6ae",
+      "revision": "Grouped-bar presentation; original plotted observations and source tables unchanged."
     },
     {
       "path": "assets/results/stage1/paper/sensor-drift.pdf",

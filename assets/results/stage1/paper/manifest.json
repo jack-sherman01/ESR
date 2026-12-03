@@ -42,7 +42,7 @@
     "assets/architecture.png": "63da36310a012261bcbbeb875ebb5bd4c95f5aefac2ec721fe415ae9a53e878f",
     "esrb/tools/figure_style.py": "b3c06417d96d2c885298b791419862a3bd0c61985f044c23abdc35620d312012",
     "esrb/tools/render/readme_results.py": "9b608b238829e513f005edc5f91e86b56c3f5b9bda877c96b081d6802c171353",
-    "esrb/tools/render/readme_overview.py": "aee682b844fae08afd6e196a2de2aa8ffb0496d65883b797ca356da2614f2e94",
+    "esrb/tools/render/readme_overview.py": "b08b88e78aa927bc0506559ef2681cce6e4e8ff4c196e9c04867ae2ef7c9987c",
     "esrb/tools/analysis/natural_study_plots.py": "2ebb774aecb46a6d8d147955679562db5591188cbcae3d55c0f8434d967471b6",
     "esrb/tools/analysis/natural_panel_review_report.py": "51ce0cd3995c3605ab22e323c60a20ddff41f248eef23b1ecbbad169b0a65b52",
     "esrb/controlled/pareto.py": "20124827162f3c270b8236193736ec5ca896c10882288c9182b5152a8ef80c01",
@@ -170,12 +170,12 @@
       "sha256": "64826d9891fc80692125e139610c671b60d2cdb7d80b86e92e5403f388604fbf"
     },
     {
-      "path": "assets/stage1/paper/controlled-overview.png",
-      "sha256": "5da79e6512a74fd85ce1d889b11dd4b8d798fad071a7dc97e9ac523cd594af0c"
+      "path": "assets/results/stage1/paper/controlled-overview.png",
+      "sha256": "5598b5dabbd3f6aa45e490663e34aaf10df4e0e6f49a17744811e4f48badd51a"
     },
     {
-      "path": "assets/stage1/paper/controlled-overview.pdf",
-      "sha256": "83271ba57480e55df63f8292c9b3488cf5b3df28a6f900b24fdd03ae785d5986"
+      "path": "assets/results/stage1/paper/controlled-overview.pdf",
+      "sha256": "0193e2dfa20fab2509e68a839070d13e799f6fff4a53e68e8123fc13687fc480"
     },
     {
       "path": "assets/stage1/paper/sensor-drift.png",
@@ -309,9 +309,10 @@
     {
       "family": "overview",
       "figure": "controlled-overview",
-      "before": "ce86712b9e2745809d1d7f8830301d0a5a25495df7aff15a109298b88ad417db",
-      "after": "ce86712b9e2745809d1d7f8830301d0a5a25495df7aff15a109298b88ad417db",
-      "status": "PASS"
+      "before": "2725ed5b0e88be0c0e13d26403367e16dc6b5a0eb0e376a1e8b443585e91c852",
+      "after": "2725ed5b0e88be0c0e13d26403367e16dc6b5a0eb0e376a1e8b443585e91c852",
+      "status": "PASS",
+      "bars": 276
     },
     {
       "family": "sensor",
@@ -489,8 +490,8 @@
     "controlled-overview": [
       "Controlled policy selection: 23 configurations",
       "Gate budget 64 paired conditions | epsilon 0.09 | hidden reference: 256 conditions per policy",
-      "Training initializations are equally weighted within each configuration. Lines connect categories, not a temporal or learning progression.",
-      "Point estimates are shown; the linked data retain bound envelopes. No cross-configuration average or numeric jitter is used.",
+      "Training initializations are equally weighted within each configuration. Four adjacent bars compare methods within each configuration.",
+      "Bar heights show point estimates; the linked data retain bound envelopes. No cross-configuration average is used.",
       "* Starred configurations use raw reported-event proportions from unqualified profiles; these are not full safety risk estimates.",
       "Observed safety violations",
       "Rate (%)",
@@ -519,5 +520,14 @@
       "scope": "16 demonstration GIFs",
       "reason": "Simulation imagery is preserved; plot palette changes do not recolor task evidence."
     }
-  ]
+  ],
+  "rendering_revision": {
+    "figure": "controlled-overview",
+    "chart_type": "grouped_bar",
+    "previous_manifest_sha256": "d55e7c56b5ac0a3b0caff5328b286264718bfd66aedc7649e318f2a3ac8fb790",
+    "source_csv_sha256": "c9d437dd79801a7b4542e324737092f850029e5e4967963afc0c90232084859f",
+    "observations_verified_unchanged": 276,
+    "new_simulations": 0,
+    "new_model_calls": 0
+  }
 }

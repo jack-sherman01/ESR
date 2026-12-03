@@ -173,7 +173,7 @@
     "aggregation": "Within each configuration and method, equal-weight arithmetic mean over all available training initializations; no cross-configuration aggregation.",
     "interval_aggregation": "Arithmetic means of the existing lower and upper bound envelopes. Descriptive averages, not newly computed confidence intervals.",
     "unknown_handling": "If any initialization is missing a metric, its scene aggregate remains UNKNOWN; no deletion or zero imputation.",
-    "exploratory_supplement": "Starred configurations display raw reported-event proportions with the same filled markers and connecting lines as other configurations; full-profile risk remains null. The figure and README retain a short qualification note."
+    "exploratory_supplement": "Starred configurations display raw reported-event proportions with the same grouped bars as other configurations; full-profile risk remains null. The figure and README retain a short qualification note."
   },
   "metric_definitions": {
     "risk": "Observed violation rate of the actually selected policy on hidden reference conditions.",
@@ -415,24 +415,25 @@
   "new_model_calls": 0,
   "artifacts": [
     {
-      "path": "assets/stage1/paper/controlled-overview.png",
-      "sha256": "5da79e6512a74fd85ce1d889b11dd4b8d798fad071a7dc97e9ac523cd594af0c"
+      "path": "assets/results/stage1/paper/controlled-overview.png",
+      "sha256": "5598b5dabbd3f6aa45e490663e34aaf10df4e0e6f49a17744811e4f48badd51a"
     },
     {
-      "path": "assets/stage1/paper/controlled-overview.pdf",
-      "sha256": "83271ba57480e55df63f8292c9b3488cf5b3df28a6f900b24fdd03ae785d5986"
+      "path": "assets/results/stage1/paper/controlled-overview.pdf",
+      "sha256": "0193e2dfa20fab2509e68a839070d13e799f6fff4a53e68e8123fc13687fc480"
     }
   ],
   "rendering": {
-    "renderer_sha256": "aee682b844fae08afd6e196a2de2aa8ffb0496d65883b797ca356da2614f2e94",
+    "renderer_sha256": "b08b88e78aa927bc0506559ef2681cce6e4e8ff4c196e9c04867ae2ef7c9987c",
     "figure_size_inches": [
       7.16,
       5.0
     ],
     "dpi": 300,
-    "layout": "Three stacked categorical line charts. Same x coordinate per configuration for all methods; no offsets or numeric jitter. All displayed finite values use identical solid markers and join the method lines, including exploratory observations. Full-profile risk remains null for starred configurations.",
+    "chart_type": "grouped_bar",
+    "bar_width": 0.19,
+    "layout": "Three stacked grouped bar charts. Each configuration has four adjacent method bars with exact observed heights. The exploratory observations use the same bar styling; full-profile risk remains null for starred configurations.",
     "uncertainty_display": "Point estimates only. Original bound envelopes remain in the linked CSV; not deleted or reinterpreted.",
-    "lines_scope": "Category connections only; no temporal progression or interpolation claim.",
     "presentation_style": "paper",
     "style_transform_sha256": "094cb56361c126677399319bebc639ad2fadee71b43337f09bdfd2935972f537"
   },

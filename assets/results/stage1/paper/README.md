@@ -13,10 +13,11 @@ Method colors remain gray (Task-only), blue (Fixed), orange (Uniform), and green
 (CE/ESR). Violations use red; new predicates and supplementary testing costs use
 purple. Task identity and parent/child colors are categorical, not safety labels.
 
-Data coordinates, matrix values, bar heights, color-scale limits, axis limits,
-and policy identities are unchanged. Automated artist checks are recorded in the
-manifest. The controlled overview preserves its two starred, unqualified
-profiles and the distinct basis of their reported-event proportions.
+Data values, matrix values, and policy identities are unchanged. Automated artist
+checks are recorded in the manifest. The controlled overview uses three grouped
+bar panels, with four adjacent method bars per configuration and a zero baseline.
+It preserves its two starred, unqualified profiles and the distinct basis of
+their reported-event proportions.
 
 Original figures and the previous [README preset](../styled/README.md) remain
 available. Architecture and simulation GIFs retain their actual content. The two
