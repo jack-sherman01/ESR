@@ -1,0 +1,162 @@
+{
+  "schema": "esrb.agent-figure-publication/1",
+  "scope": "Byte-identical PNG/PDF exports of existing Agent analysis; no new scientific executions.",
+  "figures": [
+    {
+      "source": "private/papers/rss2027-stage1/natural-analysis/figures/task_audit_cross.png",
+      "published": "assets/stage1/natural-task-safety.png",
+      "sha256": "b9683f6e64d69327f8d2c1bb8c3ccd069273fc2d514fb31ea1ef062d5aca81ad",
+      "bytes": 87156
+    },
+    {
+      "source": "private/papers/rss2027-stage1/natural-analysis/figures/task_audit_cross.pdf",
+      "published": "assets/stage1/natural-task-safety.pdf",
+      "sha256": "8023d878109e5616d51399b4d1797a4a1c153c603c5cef06343040600aa2d049",
+      "bytes": 17278
+    },
+    {
+      "source": "private/papers/rss2027-stage1/natural-analysis/figures/accepted_lineages.png",
+      "published": "assets/stage1/natural-lineages.png",
+      "sha256": "42724708fd0b1abf94cf892972bba573de0ab1b55e0c5e4c2f414bbb4d1928ba",
+      "bytes": 235412
+    },
+    {
+      "source": "private/papers/rss2027-stage1/natural-analysis/figures/accepted_lineages.pdf",
+      "published": "assets/stage1/natural-lineages.pdf",
+      "sha256": "d65b01ba714822c7077ce075f3221567f2effae28ad252afdf2458becd59e016",
+      "bytes": 33652
+    },
+    {
+      "source": "private/papers/rss2027-stage1/natural-panel-analysis/figures/task-generalization.png",
+      "published": "assets/stage1/hidden-generalization.png",
+      "sha256": "0c51aebf741301f582c77316d002b7602f28ec87ff3cb822173a9359b608f444",
+      "bytes": 75614
+    },
+    {
+      "source": "private/papers/rss2027-stage1/natural-panel-analysis/figures/task-generalization.pdf",
+      "published": "assets/stage1/hidden-generalization.pdf",
+      "sha256": "9bb726ffb3eafd3ce1e7c7adf6216db9a23bbb2df3a33ea55b3ae6493a685010",
+      "bytes": 15752
+    },
+    {
+      "source": "private/papers/rss2027-stage1/natural-panel-analysis/figures/history-categories.png",
+      "published": "assets/stage1/hidden-history.png",
+      "sha256": "9ce603a52b5e67a1c093c40e813c3105c077835b1552419ed572e98ec45fa693",
+      "bytes": 62633
+    },
+    {
+      "source": "private/papers/rss2027-stage1/natural-panel-analysis/figures/history-categories.pdf",
+      "published": "assets/stage1/hidden-history.pdf",
+      "sha256": "61251f8e4e96f1023dbdb3d12aa2435ccacb5622d31570a519300ae99a849250",
+      "bytes": 17464
+    },
+    {
+      "source": "private/papers/rss2027-stage1/online-analysis/figures/online-lineages.png",
+      "published": "assets/stage1/online-lineages.png",
+      "sha256": "61c060f60003cab48c5cf392f19e229e0ae497e523a7691de49565697db67207",
+      "bytes": 154126
+    },
+    {
+      "source": "private/papers/rss2027-stage1/online-analysis/figures/online-lineages.pdf",
+      "published": "assets/stage1/online-lineages.pdf",
+      "sha256": "d1d5b56e87e04c1d6a2efc3485918a8a6ad47d03dd4d719436e6cb97f6d8039d",
+      "bytes": 389806
+    },
+    {
+      "source": "private/papers/rss2027-stage1/online-analysis/figures/online-outcomes-costs.png",
+      "published": "assets/stage1/online-outcomes.png",
+      "sha256": "3fc605fc464b72994f8e81543cb9c5b1c9130c85f627f8ab637a7175011ab6a5",
+      "bytes": 223505
+    },
+    {
+      "source": "private/papers/rss2027-stage1/online-analysis/figures/online-outcomes-costs.pdf",
+      "published": "assets/stage1/online-outcomes.pdf",
+      "sha256": "387c2df2dfc74937a8b8e40377a4bd04ea0b1fb645f96269dfecbacf4af2e7be",
+      "bytes": 386778
+    },
+    {
+      "source": "private/papers/rss2027-stage1/online-analysis/figures/gate-decomposition.png",
+      "published": "assets/stage1/online-gates.png",
+      "sha256": "2487f3cad8e50be2d25192cd6b5c13233b271ca9d30774195af3f03faee95f16",
+      "bytes": 139300
+    },
+    {
+      "source": "private/papers/rss2027-stage1/online-analysis/figures/gate-decomposition.pdf",
+      "published": "assets/stage1/online-gates.pdf",
+      "sha256": "19b866ef63953e6d00ad1b12690366d7aea6c4fac9a9543d8a57012b8cbd83f0",
+      "bytes": 384870
+    },
+    {
+      "source": "private/papers/rss2027-stage1/natural-analysis/figures/paired_efficiency.png",
+      "published": "assets/stage1/natural-paired-efficiency.png",
+      "sha256": "a2818e250c4a1caeec3593422315d384773d3371b476791dc28680392af92ebb",
+      "bytes": 117164
+    },
+    {
+      "source": "private/papers/rss2027-stage1/natural-analysis/figures/paired_efficiency.pdf",
+      "published": "assets/stage1/natural-paired-efficiency.pdf",
+      "sha256": "e8f13047b5ca4bfa895c103da2ae9eda6c50f7191afb7e5966baeb66dbed27bf",
+      "bytes": 22543
+    },
+    {
+      "source": "private/papers/rss2027-stage1/natural-analysis/figures/task_parent_efficiency.png",
+      "published": "assets/stage1/natural-parent-efficiency.png",
+      "sha256": "d6dfd107d86faa71ef834f6b4e18397237fa04860808f65ac6f325518a243a3a",
+      "bytes": 100537
+    },
+    {
+      "source": "private/papers/rss2027-stage1/natural-analysis/figures/task_parent_efficiency.pdf",
+      "published": "assets/stage1/natural-parent-efficiency.pdf",
+      "sha256": "2ae52b8671f0f5f871088bafad939f9a371ecdfbb5455f1c3660f51976e9a04f",
+      "bytes": 16576
+    },
+    {
+      "source": "private/papers/rss2027-stage1/natural-analysis/figures/version_evolution.png",
+      "published": "assets/stage1/natural-version-evolution.png",
+      "sha256": "806355387f845bf6657186693e43e5353d5e1ec621def1e0cc0ff7b04a282b82",
+      "bytes": 261532
+    },
+    {
+      "source": "private/papers/rss2027-stage1/natural-analysis/figures/version_evolution.pdf",
+      "published": "assets/stage1/natural-version-evolution.pdf",
+      "sha256": "26ad56c8ed8cf7e91392609aa015d5f7e37ea51256b1ffff826997c012c3e6ab",
+      "bytes": 32875
+    },
+    {
+      "source": "private/papers/rss2027-stage1/natural-analysis/figures/regression_evidence.png",
+      "published": "assets/stage1/natural-regression-evidence.png",
+      "sha256": "89c18b9286d2427974e9832c4b3d5b0c44a7dc472bcf111e73c24772a501da5d",
+      "bytes": 230628
+    },
+    {
+      "source": "private/papers/rss2027-stage1/natural-analysis/figures/regression_evidence.pdf",
+      "published": "assets/stage1/natural-regression-evidence.pdf",
+      "sha256": "6aeb9acbc1dafec435491bd6fff176def6af7daf30fae67eb0bc17d0c0cbd320",
+      "bytes": 24341
+    },
+    {
+      "source": "private/papers/rss2027-stage1/natural-panel-analysis/figures/regression-cases.png",
+      "published": "assets/stage1/hidden-regression-cases.png",
+      "sha256": "e80d1b3e55e67aa3258e77418b786c171d3334b4f6e00837c6d8e73ea940acd4",
+      "bytes": 87422
+    },
+    {
+      "source": "private/papers/rss2027-stage1/natural-panel-analysis/figures/regression-cases.pdf",
+      "published": "assets/stage1/hidden-regression-cases.pdf",
+      "sha256": "396238cad76921afc0b889438bf629b8b9b9d3c5ee12cc4a6a57d593f4d21a42",
+      "bytes": 16002
+    },
+    {
+      "source": "private/papers/rss2027-stage1/online-analysis/figures/pickplacecan-evolution.png",
+      "published": "assets/stage1/online-can-evolution.png",
+      "sha256": "fd50755d588289836f53587aae4ab385b2c4eea963719afba9aab53211e025f9",
+      "bytes": 115258
+    },
+    {
+      "source": "private/papers/rss2027-stage1/online-analysis/figures/pickplacecan-evolution.pdf",
+      "published": "assets/stage1/online-can-evolution.pdf",
+      "sha256": "5d1bc7a715b422b5efc0891d143dfa48bc670a7363d8a77347714441f73d27ae",
+      "bytes": 388760
+    }
+  ]
+}

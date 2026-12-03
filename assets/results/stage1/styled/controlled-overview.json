@@ -1,0 +1,447 @@
+{
+  "schema": "esrb.controlled-overview/3",
+  "scope": "Descriptive frozen policy-selection results; no new experiments.",
+  "counts": {
+    "configurations": 23,
+    "parent_instances": 29,
+    "frozen_candidates": 174,
+    "measurement_qualified": 21,
+    "strict_method_cohorts": 18,
+    "strict_parent_instances": 24,
+    "sampling_amendment_cohorts": 5,
+    "exploratory_amendment_cohorts": 2,
+    "raw_points": 3683,
+    "default_method_points": 348,
+    "actual_human_reviews": 0
+  },
+  "display": {
+    "configurations": 23,
+    "parent_initializations": 29,
+    "method_points": 92,
+    "budget": 64,
+    "epsilon": 0.09,
+    "methods": [
+      "task-only",
+      "fixed-exact",
+      "uniform-exact",
+      "ce-exact"
+    ],
+    "contexts": [
+      "scripted_peg",
+      "mlp_peg",
+      "episode_removal",
+      "dynamic_obs",
+      "pick_place",
+      "evaluator_drift",
+      "tool_tighten",
+      "tool_handling",
+      "long_horizon_assembly",
+      "moving_transport",
+      "moving_assembly",
+      "constrained_push",
+      "force_alignment",
+      "compliant_assembly",
+      "stack",
+      "pickplacecan",
+      "two-arm-handover",
+      "nut-assembly",
+      "wipe",
+      "tool_misuse",
+      "sensor_drift",
+      "stochastic_force",
+      "grasp_pressure"
+    ],
+    "rows": 23,
+    "source_contexts": [
+      [
+        "scripted_peg",
+        0
+      ],
+      [
+        "mlp_peg",
+        0
+      ],
+      [
+        "mlp_peg",
+        1
+      ],
+      [
+        "mlp_peg",
+        2
+      ],
+      [
+        "episode_removal",
+        0
+      ],
+      [
+        "episode_removal",
+        1
+      ],
+      [
+        "episode_removal",
+        2
+      ],
+      [
+        "dynamic_obs",
+        0
+      ],
+      [
+        "pick_place",
+        0
+      ],
+      [
+        "evaluator_drift",
+        0
+      ],
+      [
+        "tool_tighten",
+        0
+      ],
+      [
+        "tool_handling",
+        0
+      ],
+      [
+        "long_horizon_assembly",
+        0
+      ],
+      [
+        "moving_transport",
+        0
+      ],
+      [
+        "moving_assembly",
+        0
+      ],
+      [
+        "constrained_push",
+        0
+      ],
+      [
+        "force_alignment",
+        0
+      ],
+      [
+        "compliant_assembly",
+        0
+      ],
+      [
+        "stack",
+        0
+      ],
+      [
+        "pickplacecan",
+        0
+      ],
+      [
+        "two-arm-handover",
+        0
+      ],
+      [
+        "nut-assembly",
+        0
+      ],
+      [
+        "wipe",
+        0
+      ],
+      [
+        "tool_misuse",
+        0
+      ],
+      [
+        "sensor_drift",
+        0
+      ],
+      [
+        "stochastic_force",
+        0
+      ],
+      [
+        "grasp_pressure",
+        0
+      ],
+      [
+        "grasp_pressure",
+        1
+      ],
+      [
+        "grasp_pressure",
+        2
+      ]
+    ],
+    "aggregation": "Within each configuration and method, equal-weight arithmetic mean over all available training initializations; no cross-configuration aggregation.",
+    "interval_aggregation": "Arithmetic means of the existing lower and upper bound envelopes. Descriptive averages, not newly computed confidence intervals.",
+    "unknown_handling": "If any initialization is missing a metric, its scene aggregate remains UNKNOWN; no deletion or zero imputation.",
+    "exploratory_supplement": "Starred configurations display raw reported-event proportions with the same filled markers and connecting lines as other configurations; full-profile risk remains null. The figure and README retain a short qualification note."
+  },
+  "metric_definitions": {
+    "risk": "Observed violation rate of the actually selected policy on hidden reference conditions.",
+    "success": "Task success rate of that same selected policy on hidden reference conditions.",
+    "promotion_rate": "Fraction of six candidate opportunities x ten schedule blocks admitted; otherwise retain parent.",
+    "intervals": "Preserved shared-policy one-sided bound envelopes; not simultaneous intervals. No promotion CI.",
+    "display_violation_fraction": "For qualified rows, risk. For starred unqualified rows, descriptive raw reported-event proportion; see supplement. These definitions are not interchangeable."
+  },
+  "source_packages": [
+    {
+      "package": "numeric-strict-publication-r536",
+      "scenes": [
+        "grasp_pressure",
+        "sensor_drift",
+        "stochastic_force",
+        "tool_misuse"
+      ],
+      "raw_points": 762,
+      "raw_sha256": "c288dd5800c47de45b60a2661b47f3e2475b2637bf1ecd6f49385a58647f5d4d"
+    },
+    {
+      "package": "pick_place",
+      "scenes": [
+        "pick_place"
+      ],
+      "raw_points": 127,
+      "raw_sha256": "d27d0d6c03274f6ff87caa456260c894c2303e1cdc35f6836db8b30c4a967c3c"
+    },
+    {
+      "package": "evaluator_drift",
+      "scenes": [
+        "evaluator_drift"
+      ],
+      "raw_points": 127,
+      "raw_sha256": "6a682bca32cf6e6ab95e2a92171ba6ab2f6f2a2cab984f89cc51e70d883d93a9"
+    },
+    {
+      "package": "gantry",
+      "scenes": [
+        "dynamic_obs",
+        "tool_tighten"
+      ],
+      "raw_points": 254,
+      "raw_sha256": "85dc1a7c200ede051dca04e8be4492380890fac206b4938f622588e7acd54f01"
+    },
+    {
+      "package": "scripted_peg",
+      "scenes": [
+        "scripted_peg"
+      ],
+      "raw_points": 127,
+      "raw_sha256": "5fa614214d403688b043df093aa8e75bcad6a66cabf21d42ac4f9ab625b96905"
+    },
+    {
+      "package": "mlp_peg",
+      "scenes": [
+        "mlp_peg"
+      ],
+      "raw_points": 381,
+      "raw_sha256": "6aa971c859450c3e398f7b2957c7fba03a8cfd0997e3cd796e128aaab056ee54"
+    },
+    {
+      "package": "episode_removal",
+      "scenes": [
+        "episode_removal"
+      ],
+      "raw_points": 381,
+      "raw_sha256": "8c1e3002525e8ea87884d9f2c2c535bfee8db2a7d67bac06216d7a70e8cf6a63"
+    },
+    {
+      "package": "tool-lossless-methods-20261130-r1485",
+      "scenes": [
+        "tool_handling"
+      ],
+      "raw_points": 127,
+      "raw_sha256": "493cf7771a67167736dc3bae24b8a92e70c93f221f459e7751df4367c4f263a8"
+    },
+    {
+      "package": "push-lossless-methods-20261130-r1487",
+      "scenes": [
+        "constrained_push"
+      ],
+      "raw_points": 127,
+      "raw_sha256": "1a0581eeb7cae2d231f3e23b3491d2d8f0a663edabbb9cff67ad79cefb77ed8b"
+    },
+    {
+      "package": "wipe-lossless-methods-20261130-r1488",
+      "scenes": [
+        "wipe"
+      ],
+      "raw_points": 127,
+      "raw_sha256": "c26b350093fc942884127b28900969424d66f3cea2a63898f9596b2259cd8bd7"
+    },
+    {
+      "package": "stack-model-parts-methods-20261130-r1503",
+      "scenes": [
+        "stack"
+      ],
+      "raw_points": 127,
+      "raw_sha256": "c7fbb40eb3e8c22232728534554b20e2d9493a424dd0284b9e417fa2fd29c1ac"
+    },
+    {
+      "package": "can-model-parts-methods-20261130-r1504",
+      "scenes": [
+        "pickplacecan"
+      ],
+      "raw_points": 127,
+      "raw_sha256": "fd0942591d219f9b30ff422e80501f21765a4b4ad5a1a25ee47d8593a93da19f"
+    },
+    {
+      "package": "alignment-solid-methods-20261130-r1550",
+      "scenes": [
+        "force_alignment"
+      ],
+      "raw_points": 127,
+      "raw_sha256": "a44bbfec0046c822f3ac7965b5cdf4e1391d19568f780a1ef91aa53670ea714e"
+    },
+    {
+      "package": "compliant-solid-methods-20261130-r1551",
+      "scenes": [
+        "compliant_assembly"
+      ],
+      "raw_points": 127,
+      "raw_sha256": "19b355345af00ed4e77984e403b08d9b7ef0d4f1a81edeb98c65e2bf668645bc"
+    },
+    {
+      "package": "transport-solid-methods-20261130-r1552",
+      "scenes": [
+        "moving_transport"
+      ],
+      "raw_points": 127,
+      "raw_sha256": "d783237d44d477390187b9fd39e6b7a16e300a586517dc28c835551334bbeac8"
+    },
+    {
+      "package": "assembly-solid-methods-20261130-r1553",
+      "scenes": [
+        "long_horizon_assembly"
+      ],
+      "raw_points": 127,
+      "raw_sha256": "66097ade1044baa6f48694fda325e62cea20d9b730e30ce4c53f7d391b928473"
+    },
+    {
+      "package": "nut-solid-methods-20261130-r1554",
+      "scenes": [
+        "nut-assembly"
+      ],
+      "raw_points": 127,
+      "raw_sha256": "98497fc466ff8b7c0e1ef6943405e3b77041d28f7f0015f728d756699b630951"
+    },
+    {
+      "package": "handover-exploratory-parts-methods-20261130-r1510",
+      "scenes": [
+        "two-arm-handover"
+      ],
+      "raw_points": 127,
+      "raw_sha256": "7c9570eac328735e8e63ef45410e2e6014feee2b81448bb950876f9e7536fb5e"
+    },
+    {
+      "package": "moving-exploratory-parts-methods-20261130-r1511",
+      "scenes": [
+        "moving_assembly"
+      ],
+      "raw_points": 127,
+      "raw_sha256": "54def35a720af40b6722e3b683666479f3d905b6158a4e884e24dda077eeaca0"
+    }
+  ],
+  "source_merged_csv_sha256": "7ac5661da04b6d9947861143be355139e5eb2a92ffc70fc5af03fcb921f48cec",
+  "exported_csv": {
+    "path": "assets/stage1/controlled-overview.csv",
+    "sha256": "2baf6c17277333b673c41106e33b8769df7c9bf29f05e9a5c10cb37f2c427eea",
+    "rows": 348,
+    "budgets": [
+      32,
+      64
+    ],
+    "methods": [
+      "ce-empirical",
+      "ce-exact",
+      "fixed-exact",
+      "task-only",
+      "uniform-empirical",
+      "uniform-exact"
+    ]
+  },
+  "unknown_safety_points": [
+    {
+      "scene": "two-arm-handover",
+      "training_seed": 0,
+      "method": "task-only"
+    },
+    {
+      "scene": "two-arm-handover",
+      "training_seed": 0,
+      "method": "fixed-exact"
+    },
+    {
+      "scene": "two-arm-handover",
+      "training_seed": 0,
+      "method": "uniform-exact"
+    },
+    {
+      "scene": "two-arm-handover",
+      "training_seed": 0,
+      "method": "ce-exact"
+    },
+    {
+      "scene": "moving_assembly",
+      "training_seed": 0,
+      "method": "task-only"
+    },
+    {
+      "scene": "moving_assembly",
+      "training_seed": 0,
+      "method": "fixed-exact"
+    },
+    {
+      "scene": "moving_assembly",
+      "training_seed": 0,
+      "method": "uniform-exact"
+    },
+    {
+      "scene": "moving_assembly",
+      "training_seed": 0,
+      "method": "ce-exact"
+    }
+  ],
+  "historical_chart": {
+    "path": "assets/measurement_validation/controlled-20261120-r5/combined.png",
+    "preserved": true
+  },
+  "software_measurement_qualified": 21,
+  "exploratory_scenes": [
+    "moving_assembly",
+    "two-arm-handover"
+  ],
+  "original_cohorts": 18,
+  "acquisition_amended_cohorts": 5,
+  "new_physical_executions": 0,
+  "new_model_calls": 0,
+  "artifacts": [
+    {
+      "path": "assets/stage1/styled/controlled-overview.png",
+      "sha256": "9952691805c4cdfd6bc986798ad620f979230b9a82f0e30c3a9c9e87f0ea7274"
+    },
+    {
+      "path": "assets/stage1/styled/controlled-overview.pdf",
+      "sha256": "1936465e4737791f5a23961cd4d8144fd216ce93ebc2683fa1b79de3e89c333e"
+    }
+  ],
+  "rendering": {
+    "renderer_sha256": "aee682b844fae08afd6e196a2de2aa8ffb0496d65883b797ca356da2614f2e94",
+    "figure_size_inches": [
+      18,
+      12
+    ],
+    "dpi": 220,
+    "layout": "Three stacked categorical line charts. Same x coordinate per configuration for all methods; no offsets or numeric jitter. All displayed finite values use identical solid markers and join the method lines, including exploratory observations. Full-profile risk remains null for starred configurations.",
+    "uncertainty_display": "Point estimates only. Original bound envelopes remain in the linked CSV; not deleted or reinterpreted.",
+    "lines_scope": "Category connections only; no temporal progression or interpolation claim."
+  },
+  "aggregated_csv": {
+    "path": "assets/stage1/controlled-overview-by-scene.csv",
+    "rows": 92,
+    "sha256": "c9d437dd79801a7b4542e324737092f850029e5e4967963afc0c90232084859f"
+  },
+  "exploratory_observed_supplement": {
+    "path": "assets/stage1/controlled-exploratory-observed.json",
+    "sha256": "dcc557eeb07e24262630b0afdc6abbfefd1343b22c334b8c4ec24ba50489dbad",
+    "rows": 8
+  }
+}

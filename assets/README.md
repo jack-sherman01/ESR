@@ -1,26 +1,63 @@
-# 图像与实验预览
+# Public assets
 
-| 位置 | 内容 |
+Images, animations, figure data, and provenance used by the project READMEs and
+technical documentation. Simulation models and runtime resources live under
+`esrb/tasks/`, separately from these presentation assets.
+
+## Layout
+
+| Directory | Contents |
 | --- | --- |
-| 当前目录 | README 使用的自建任务插图、曲线、动画和渲染说明 |
-| [aspire/](aspire/) | 官方 ASPIRE 工作流产生的预览 |
-| [gpt sol 6.1/](<gpt sol 6.1/>) | 由初始无上下文 GPT Sol Agent 直接编写技能得到的预览和摘要 |
+| [architecture/](architecture/) | Architecture diagram: PNG for GitHub, PDF for typesetting, editable SVG |
+| [demos/](demos/) | Task GIFs, including in-house and ASPIRE demonstrations |
+| [workcells/](workcells/) | Scene stills, stage diagrams, and tool-handling comparison panels |
+| [results/stage1/paper/](results/stage1/paper/) | Current paper-style result figures, PNG/PDF pairs |
+| [results/stage1/data/](results/stage1/data/) | Plot tables, metric definitions, and source/export records |
+| [results/stage1/original/](results/stage1/original/) | Original stage-one result figures retained for comparison and report links |
+| [results/stage1/styled/](results/stage1/styled/) | Earlier README-style derivatives retained for comparison |
+| [results/historical/](results/historical/) | Earlier benchmark figures and the historical 20-row measurement report |
+| [metadata/demos/](metadata/demos/) | Animation source, replay, and rendering records |
 
-历史 ASPIRE 预览将整段已录制视频加速为 5 秒：
+[The catalog](catalog.json) maps every relocated file from its original path to
+its current path, with byte size and SHA-256. It also links task media to available
+source metadata. The move did not change images, scientific values, CSV tables,
+or JSON evidence.
 
-| 来源 | 场景 / 版本 / seed | 结果 |
-| --- | --- | --- |
-| 官方 ASPIRE | TwoArmHandover / V09 / 123 | **任务失败**，保留作失败示例 |
-| GPT Sol | TwoArmHandover / V50 / 82478114 | 原生成功，门控晋升 |
-| GPT Sol | Stack / V50 / 624537285 | 原生成功，门控晋升 |
-| GPT Sol | PickPlaceCan / V50 / 262045286 | 原生成功，门控晋升 |
+## Why keep JSON files?
 
-GIF 同名的 `.source.json` 保存来源、哈希和时长信息。`pickplacecan_single_round_50.summary.json` 汇总一个固定 seed 上 50 个不同程序的执行结果；它不是同一策略在 50 个独立 seed 上的成功率。
+- `*.source.json` records the source experiment, program/model/action hashes,
+  selected seed, replay checks, and GIF hash for an ASPIRE demonstration.
+- `*_animation.json` and `tool_handling_preview.json` record measured demo
+  outcomes, stage timing, sampled frames, and rendering settings. A preview
+  record is not a formal experiment qualification result.
+- Result `summary.json` and `controlled-overview*.json` contain reported values,
+  definitions, sample scope, and source information used to interpret the plots.
+- `manifest.json`, `provenance.json`, and related audit records preserve source
+  and output hashes. `overview-plotted-points.json` stores plotted coordinates.
 
-最新自然更新批次的五场景成功动画位于 [gpt sol 6.1/natural-seeds1to5/](<gpt sol 6.1/natural-seeds1to5/>)：
-Stack、PickPlaceCan、TwoArmHandover、NutAssemblySquare 使用第一链 V50，Wipe 使用第二链 V50，均选 seed 1。
-这些程序均在开发 seed 1–5 上任务成功。本批没有 ESR 接纳或安全判定。
-动画按归档的原生动作重新以 640×480 渲染，逐控制步核对原始状态，整回合加速为5秒；
-Wipe 保留原生污点擦除过程。每份 `.source.json` 包含程序、动作、物理轨迹和输出哈希及重放误差。
+These are small provenance/data files, not model weights or the full trajectory
+archives. Keep them with the corresponding public media; deleting them merely
+because a README does not embed them removes traceability. Full local records
+are not bundled here, and some historical source archives are no longer retained.
 
-完整轨迹、模型、接触记录和报告在本机 `.esr-local/<场景>/`，不随 Git 提交。元数据中的本机来源路径用于追溯原记录，在其他机器上需要对应的实验归档。
+Historical JSON paths describe the location at export time and remain unchanged.
+Use `catalog.json` to resolve relocated public files. Local source paths in JSON
+still require the corresponding local experiment archive; relocation does not
+restore missing raw data or make a historical audit reproducible from a GIF.
+
+## Updating assets
+
+Keep public demo names stable and separate their metadata into `metadata/demos/`.
+Mixed preview exports default to `.esr-local/rendered/previews/`; inspect them
+before publishing selected files. Basic task preview rendering writes directly
+to `demos/` and `workcells/`. Research plotters export to `results/studies/`.
+
+For figure restyling, export to a new directory and retain source provenance:
+
+```bash
+python -m esrb tools render readme-results \
+  --style paper --out-dir assets/results/stage1/NEW_PAPER_EXPORT
+```
+
+Update affected Markdown links and the catalog when publishing a replacement.
+PNG/PDF pairs serve different uses and are not redundant copies to remove.

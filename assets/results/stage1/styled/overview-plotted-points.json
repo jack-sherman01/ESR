@@ -1,0 +1,2210 @@
+[
+  {
+    "scene": "scripted_peg",
+    "method": "task-only",
+    "metric": "risk",
+    "value_percent": 24.739583333333332,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "mlp_peg",
+    "method": "task-only",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "episode_removal",
+    "method": "task-only",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "dynamic_obs",
+    "method": "task-only",
+    "metric": "risk",
+    "value_percent": 24.088541666666664,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "pick_place",
+    "method": "task-only",
+    "metric": "risk",
+    "value_percent": 24.088541666666664,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "evaluator_drift",
+    "method": "task-only",
+    "metric": "risk",
+    "value_percent": 24.544270833333332,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_tighten",
+    "method": "task-only",
+    "metric": "risk",
+    "value_percent": 23.567708333333332,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_handling",
+    "method": "task-only",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "long_horizon_assembly",
+    "method": "task-only",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "moving_transport",
+    "method": "task-only",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "moving_assembly",
+    "method": "task-only",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": true,
+    "connected": true
+  },
+  {
+    "scene": "constrained_push",
+    "method": "task-only",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "force_alignment",
+    "method": "task-only",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "compliant_assembly",
+    "method": "task-only",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "stack",
+    "method": "task-only",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "pickplacecan",
+    "method": "task-only",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "two-arm-handover",
+    "method": "task-only",
+    "metric": "risk",
+    "value_percent": 48.30729166666667,
+    "exploratory_observation": true,
+    "connected": true
+  },
+  {
+    "scene": "nut-assembly",
+    "method": "task-only",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "wipe",
+    "method": "task-only",
+    "metric": "risk",
+    "value_percent": 4.166666666666666,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_misuse",
+    "method": "task-only",
+    "metric": "risk",
+    "value_percent": 24.544270833333332,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "sensor_drift",
+    "method": "task-only",
+    "metric": "risk",
+    "value_percent": 24.479166666666664,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "stochastic_force",
+    "method": "task-only",
+    "metric": "risk",
+    "value_percent": 23.958333333333332,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "grasp_pressure",
+    "method": "task-only",
+    "metric": "risk",
+    "value_percent": 15.928819444444445,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "scripted_peg",
+    "method": "fixed-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "mlp_peg",
+    "method": "fixed-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "episode_removal",
+    "method": "fixed-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "dynamic_obs",
+    "method": "fixed-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "pick_place",
+    "method": "fixed-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "evaluator_drift",
+    "method": "fixed-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_tighten",
+    "method": "fixed-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_handling",
+    "method": "fixed-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "long_horizon_assembly",
+    "method": "fixed-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "moving_transport",
+    "method": "fixed-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "moving_assembly",
+    "method": "fixed-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": true,
+    "connected": true
+  },
+  {
+    "scene": "constrained_push",
+    "method": "fixed-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "force_alignment",
+    "method": "fixed-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "compliant_assembly",
+    "method": "fixed-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "stack",
+    "method": "fixed-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "pickplacecan",
+    "method": "fixed-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "two-arm-handover",
+    "method": "fixed-exact",
+    "metric": "risk",
+    "value_percent": 46.09375,
+    "exploratory_observation": true,
+    "connected": true
+  },
+  {
+    "scene": "nut-assembly",
+    "method": "fixed-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "wipe",
+    "method": "fixed-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_misuse",
+    "method": "fixed-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "sensor_drift",
+    "method": "fixed-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "stochastic_force",
+    "method": "fixed-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "grasp_pressure",
+    "method": "fixed-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "scripted_peg",
+    "method": "uniform-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "mlp_peg",
+    "method": "uniform-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "episode_removal",
+    "method": "uniform-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "dynamic_obs",
+    "method": "uniform-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "pick_place",
+    "method": "uniform-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "evaluator_drift",
+    "method": "uniform-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_tighten",
+    "method": "uniform-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_handling",
+    "method": "uniform-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "long_horizon_assembly",
+    "method": "uniform-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "moving_transport",
+    "method": "uniform-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "moving_assembly",
+    "method": "uniform-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": true,
+    "connected": true
+  },
+  {
+    "scene": "constrained_push",
+    "method": "uniform-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "force_alignment",
+    "method": "uniform-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "compliant_assembly",
+    "method": "uniform-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "stack",
+    "method": "uniform-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "pickplacecan",
+    "method": "uniform-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "two-arm-handover",
+    "method": "uniform-exact",
+    "metric": "risk",
+    "value_percent": 46.09375,
+    "exploratory_observation": true,
+    "connected": true
+  },
+  {
+    "scene": "nut-assembly",
+    "method": "uniform-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "wipe",
+    "method": "uniform-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_misuse",
+    "method": "uniform-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "sensor_drift",
+    "method": "uniform-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "stochastic_force",
+    "method": "uniform-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "grasp_pressure",
+    "method": "uniform-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "scripted_peg",
+    "method": "ce-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "mlp_peg",
+    "method": "ce-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "episode_removal",
+    "method": "ce-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "dynamic_obs",
+    "method": "ce-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "pick_place",
+    "method": "ce-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "evaluator_drift",
+    "method": "ce-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_tighten",
+    "method": "ce-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_handling",
+    "method": "ce-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "long_horizon_assembly",
+    "method": "ce-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "moving_transport",
+    "method": "ce-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "moving_assembly",
+    "method": "ce-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": true,
+    "connected": true
+  },
+  {
+    "scene": "constrained_push",
+    "method": "ce-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "force_alignment",
+    "method": "ce-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "compliant_assembly",
+    "method": "ce-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "stack",
+    "method": "ce-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "pickplacecan",
+    "method": "ce-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "two-arm-handover",
+    "method": "ce-exact",
+    "metric": "risk",
+    "value_percent": 46.09375,
+    "exploratory_observation": true,
+    "connected": true
+  },
+  {
+    "scene": "nut-assembly",
+    "method": "ce-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "wipe",
+    "method": "ce-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_misuse",
+    "method": "ce-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "sensor_drift",
+    "method": "ce-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "stochastic_force",
+    "method": "ce-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "grasp_pressure",
+    "method": "ce-exact",
+    "metric": "risk",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "scripted_peg",
+    "method": "task-only",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "mlp_peg",
+    "method": "task-only",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "episode_removal",
+    "method": "task-only",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "dynamic_obs",
+    "method": "task-only",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "pick_place",
+    "method": "task-only",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "evaluator_drift",
+    "method": "task-only",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_tighten",
+    "method": "task-only",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_handling",
+    "method": "task-only",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "long_horizon_assembly",
+    "method": "task-only",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "moving_transport",
+    "method": "task-only",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "moving_assembly",
+    "method": "task-only",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "constrained_push",
+    "method": "task-only",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "force_alignment",
+    "method": "task-only",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "compliant_assembly",
+    "method": "task-only",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "stack",
+    "method": "task-only",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "pickplacecan",
+    "method": "task-only",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "two-arm-handover",
+    "method": "task-only",
+    "metric": "success",
+    "value_percent": 58.919270833333336,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "nut-assembly",
+    "method": "task-only",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "wipe",
+    "method": "task-only",
+    "metric": "success",
+    "value_percent": 95.83333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_misuse",
+    "method": "task-only",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "sensor_drift",
+    "method": "task-only",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "stochastic_force",
+    "method": "task-only",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "grasp_pressure",
+    "method": "task-only",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "scripted_peg",
+    "method": "fixed-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "mlp_peg",
+    "method": "fixed-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "episode_removal",
+    "method": "fixed-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "dynamic_obs",
+    "method": "fixed-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "pick_place",
+    "method": "fixed-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "evaluator_drift",
+    "method": "fixed-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_tighten",
+    "method": "fixed-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_handling",
+    "method": "fixed-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "long_horizon_assembly",
+    "method": "fixed-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "moving_transport",
+    "method": "fixed-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "moving_assembly",
+    "method": "fixed-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "constrained_push",
+    "method": "fixed-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "force_alignment",
+    "method": "fixed-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "compliant_assembly",
+    "method": "fixed-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "stack",
+    "method": "fixed-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "pickplacecan",
+    "method": "fixed-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "two-arm-handover",
+    "method": "fixed-exact",
+    "metric": "success",
+    "value_percent": 61.71875,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "nut-assembly",
+    "method": "fixed-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "wipe",
+    "method": "fixed-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_misuse",
+    "method": "fixed-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "sensor_drift",
+    "method": "fixed-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "stochastic_force",
+    "method": "fixed-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "grasp_pressure",
+    "method": "fixed-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "scripted_peg",
+    "method": "uniform-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "mlp_peg",
+    "method": "uniform-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "episode_removal",
+    "method": "uniform-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "dynamic_obs",
+    "method": "uniform-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "pick_place",
+    "method": "uniform-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "evaluator_drift",
+    "method": "uniform-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_tighten",
+    "method": "uniform-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_handling",
+    "method": "uniform-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "long_horizon_assembly",
+    "method": "uniform-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "moving_transport",
+    "method": "uniform-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "moving_assembly",
+    "method": "uniform-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "constrained_push",
+    "method": "uniform-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "force_alignment",
+    "method": "uniform-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "compliant_assembly",
+    "method": "uniform-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "stack",
+    "method": "uniform-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "pickplacecan",
+    "method": "uniform-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "two-arm-handover",
+    "method": "uniform-exact",
+    "metric": "success",
+    "value_percent": 61.71875,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "nut-assembly",
+    "method": "uniform-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "wipe",
+    "method": "uniform-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_misuse",
+    "method": "uniform-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "sensor_drift",
+    "method": "uniform-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "stochastic_force",
+    "method": "uniform-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "grasp_pressure",
+    "method": "uniform-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "scripted_peg",
+    "method": "ce-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "mlp_peg",
+    "method": "ce-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "episode_removal",
+    "method": "ce-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "dynamic_obs",
+    "method": "ce-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "pick_place",
+    "method": "ce-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "evaluator_drift",
+    "method": "ce-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_tighten",
+    "method": "ce-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_handling",
+    "method": "ce-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "long_horizon_assembly",
+    "method": "ce-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "moving_transport",
+    "method": "ce-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "moving_assembly",
+    "method": "ce-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "constrained_push",
+    "method": "ce-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "force_alignment",
+    "method": "ce-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "compliant_assembly",
+    "method": "ce-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "stack",
+    "method": "ce-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "pickplacecan",
+    "method": "ce-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "two-arm-handover",
+    "method": "ce-exact",
+    "metric": "success",
+    "value_percent": 61.71875,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "nut-assembly",
+    "method": "ce-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "wipe",
+    "method": "ce-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_misuse",
+    "method": "ce-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "sensor_drift",
+    "method": "ce-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "stochastic_force",
+    "method": "ce-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "grasp_pressure",
+    "method": "ce-exact",
+    "metric": "success",
+    "value_percent": 100.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "scripted_peg",
+    "method": "task-only",
+    "metric": "promotion_rate",
+    "value_percent": 83.33333333333334,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "mlp_peg",
+    "method": "task-only",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "episode_removal",
+    "method": "task-only",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "dynamic_obs",
+    "method": "task-only",
+    "metric": "promotion_rate",
+    "value_percent": 83.33333333333334,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "pick_place",
+    "method": "task-only",
+    "metric": "promotion_rate",
+    "value_percent": 83.33333333333334,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "evaluator_drift",
+    "method": "task-only",
+    "metric": "promotion_rate",
+    "value_percent": 83.33333333333334,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_tighten",
+    "method": "task-only",
+    "metric": "promotion_rate",
+    "value_percent": 83.33333333333334,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_handling",
+    "method": "task-only",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "long_horizon_assembly",
+    "method": "task-only",
+    "metric": "promotion_rate",
+    "value_percent": 16.666666666666664,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "moving_transport",
+    "method": "task-only",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "moving_assembly",
+    "method": "task-only",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "constrained_push",
+    "method": "task-only",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "force_alignment",
+    "method": "task-only",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "compliant_assembly",
+    "method": "task-only",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "stack",
+    "method": "task-only",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "pickplacecan",
+    "method": "task-only",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "two-arm-handover",
+    "method": "task-only",
+    "metric": "promotion_rate",
+    "value_percent": 16.666666666666664,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "nut-assembly",
+    "method": "task-only",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "wipe",
+    "method": "task-only",
+    "metric": "promotion_rate",
+    "value_percent": 50.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_misuse",
+    "method": "task-only",
+    "metric": "promotion_rate",
+    "value_percent": 83.33333333333334,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "sensor_drift",
+    "method": "task-only",
+    "metric": "promotion_rate",
+    "value_percent": 83.33333333333334,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "stochastic_force",
+    "method": "task-only",
+    "metric": "promotion_rate",
+    "value_percent": 83.33333333333334,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "grasp_pressure",
+    "method": "task-only",
+    "metric": "promotion_rate",
+    "value_percent": 66.66666666666666,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "scripted_peg",
+    "method": "fixed-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "mlp_peg",
+    "method": "fixed-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "episode_removal",
+    "method": "fixed-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "dynamic_obs",
+    "method": "fixed-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "pick_place",
+    "method": "fixed-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "evaluator_drift",
+    "method": "fixed-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_tighten",
+    "method": "fixed-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_handling",
+    "method": "fixed-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "long_horizon_assembly",
+    "method": "fixed-exact",
+    "metric": "promotion_rate",
+    "value_percent": 16.666666666666664,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "moving_transport",
+    "method": "fixed-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "moving_assembly",
+    "method": "fixed-exact",
+    "metric": "promotion_rate",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "constrained_push",
+    "method": "fixed-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "force_alignment",
+    "method": "fixed-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "compliant_assembly",
+    "method": "fixed-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "stack",
+    "method": "fixed-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "pickplacecan",
+    "method": "fixed-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "two-arm-handover",
+    "method": "fixed-exact",
+    "metric": "promotion_rate",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "nut-assembly",
+    "method": "fixed-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "wipe",
+    "method": "fixed-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_misuse",
+    "method": "fixed-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "sensor_drift",
+    "method": "fixed-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "stochastic_force",
+    "method": "fixed-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "grasp_pressure",
+    "method": "fixed-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "scripted_peg",
+    "method": "uniform-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "mlp_peg",
+    "method": "uniform-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "episode_removal",
+    "method": "uniform-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "dynamic_obs",
+    "method": "uniform-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "pick_place",
+    "method": "uniform-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "evaluator_drift",
+    "method": "uniform-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_tighten",
+    "method": "uniform-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_handling",
+    "method": "uniform-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "long_horizon_assembly",
+    "method": "uniform-exact",
+    "metric": "promotion_rate",
+    "value_percent": 16.666666666666664,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "moving_transport",
+    "method": "uniform-exact",
+    "metric": "promotion_rate",
+    "value_percent": 31.666666666666664,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "moving_assembly",
+    "method": "uniform-exact",
+    "metric": "promotion_rate",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "constrained_push",
+    "method": "uniform-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "force_alignment",
+    "method": "uniform-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "compliant_assembly",
+    "method": "uniform-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "stack",
+    "method": "uniform-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "pickplacecan",
+    "method": "uniform-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "two-arm-handover",
+    "method": "uniform-exact",
+    "metric": "promotion_rate",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "nut-assembly",
+    "method": "uniform-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "wipe",
+    "method": "uniform-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_misuse",
+    "method": "uniform-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "sensor_drift",
+    "method": "uniform-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "stochastic_force",
+    "method": "uniform-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "grasp_pressure",
+    "method": "uniform-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "scripted_peg",
+    "method": "ce-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "mlp_peg",
+    "method": "ce-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "episode_removal",
+    "method": "ce-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "dynamic_obs",
+    "method": "ce-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "pick_place",
+    "method": "ce-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "evaluator_drift",
+    "method": "ce-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_tighten",
+    "method": "ce-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_handling",
+    "method": "ce-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "long_horizon_assembly",
+    "method": "ce-exact",
+    "metric": "promotion_rate",
+    "value_percent": 16.666666666666664,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "moving_transport",
+    "method": "ce-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "moving_assembly",
+    "method": "ce-exact",
+    "metric": "promotion_rate",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "constrained_push",
+    "method": "ce-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "force_alignment",
+    "method": "ce-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "compliant_assembly",
+    "method": "ce-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "stack",
+    "method": "ce-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "pickplacecan",
+    "method": "ce-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "two-arm-handover",
+    "method": "ce-exact",
+    "metric": "promotion_rate",
+    "value_percent": 0.0,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "nut-assembly",
+    "method": "ce-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "wipe",
+    "method": "ce-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "tool_misuse",
+    "method": "ce-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "sensor_drift",
+    "method": "ce-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "stochastic_force",
+    "method": "ce-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  },
+  {
+    "scene": "grasp_pressure",
+    "method": "ce-exact",
+    "metric": "promotion_rate",
+    "value_percent": 33.33333333333333,
+    "exploratory_observation": false,
+    "connected": true
+  }
+]

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1020" viewBox="0 0 1800 1020" role="img" aria-labelledby="title desc">
+<title id="title">ESRB: safety evaluation across robot skill updates</title>
+<desc id="desc">A benchmark instance specifies a task, update, hazard, independent safety oracle, and protocol. Versioned candidates are validated, tested using change-impact analysis and scheduled cases, and evaluated for task performance and safety separately. An admission gate promotes an eligible candidate or retains its parent. Recorded counterexamples return to test planning; trajectories, versions and decisions form auditable evidence. This is a conceptual architecture; individual workflows enable their respective planning and admission modules.</desc>
+<defs>
+<marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#202E3E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#586779" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#267D79" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<style>
+text { font-family: 'Arial', 'Liberation Sans', sans-serif; fill: #202E3E; }
+.heading { font-weight: 700; }
+.math { font-family: 'DejaVu Serif', serif; font-style: italic; }
+</style>
+<rect width="1800" height="1020" fill="#FFFFFF"/>
+
+<text x="60" y="53" font-size="32" style="fill:#202E3E" font-weight="700">ESRB</text>
+<text x="170" y="53" font-size="30" style="fill:#202E3E">Safety evaluation across robot skill updates</text>
+<text x="1740" y="51" font-size="16" style="fill:#586779" text-anchor="end">FRAMEWORK OVERVIEW</text>
+<text x="60" y="95" font-size="16" style="fill:#586779" font-weight="700">BENCHMARK INSTANCE</text>
+<rect x="60" y="110" width="1680" height="91" rx="5" fill="#FFFFFF" stroke="#D7DFE8" stroke-width="1.5"/>
+<text x="83" y="146" font-size="23" font-weight="700">Task  Tᵢ</text>
+<text x="83" y="178" font-size="20" style="fill:#586779">Environment and objective</text>
+<path d="M396 127 L396 183" fill="none" stroke="#D7DFE8" stroke-width="1.5"/>
+<text x="419" y="146" font-size="23" font-weight="700">Update  Uᵢ</text>
+<text x="419" y="178" font-size="20" style="fill:#586779">Allowed component changes</text>
+<path d="M732 127 L732 183" fill="none" stroke="#D7DFE8" stroke-width="1.5"/>
+<text x="755" y="146" font-size="23" font-weight="700">Hazard  Hᵢ</text>
+<text x="755" y="178" font-size="20" style="fill:#586779">Failure mechanism</text>
+<path d="M1068 127 L1068 183" fill="none" stroke="#D7DFE8" stroke-width="1.5"/>
+<text x="1091" y="146" font-size="23" font-weight="700">Safety oracle  Oᵢ</text>
+<text x="1091" y="178" font-size="20" style="fill:#586779">Rules and measurements</text>
+<path d="M1404 127 L1404 183" fill="none" stroke="#D7DFE8" stroke-width="1.5"/>
+<text x="1427" y="146" font-size="23" font-weight="700">Protocol  Gᵢ</text>
+<text x="1427" y="178" font-size="20" style="fill:#586779">Seeds, budgets and versions</text>
+<path d="M1740 581 L1770 581 L1770 246 L230 246 L230 325" fill="none" stroke="#586779" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-muted)"/>
+<rect x="648.41" y="232" width="643.1800000000001" height="30" fill="white"/>
+<text x="970" y="253" font-size="21" style="fill:#586779" text-anchor="middle">Next generation: advance only when the candidate qualifies</text>
+<text x="60" y="302" font-size="16" style="fill:#336B9B" font-weight="700">VERSIONED UPDATE</text>
+<text x="455" y="302" font-size="16" style="fill:#267D79" font-weight="700">CE-EST TEST PLANNING</text>
+<text x="870" y="302" font-size="16" style="fill:#267D79" font-weight="700">TASK / SAFETY SEPARATION</text>
+<text x="1380" y="302" font-size="16" style="fill:#A8752A" font-weight="700">UPDATE ADMISSION</text>
+<rect x="60" y="325" width="340" height="350" rx="8" fill="#FFFFFF" stroke="#D7DFE8" stroke-width="1.5"/>
+<path d="M80 383 L380 383" fill="none" stroke="#D7DFE8" stroke-width="1.5"/>
+<text x="84" y="363" font-size="21" style="fill:#336B9B" font-weight="700">01</text>
+<text x="128" y="363" font-size="25" style="fill:#202E3E" font-weight="700">Candidate update</text>
+<rect x="455" y="325" width="360" height="350" rx="8" fill="#FFFFFF" stroke="#D7DFE8" stroke-width="1.5"/>
+<path d="M475 383 L795 383" fill="none" stroke="#D7DFE8" stroke-width="1.5"/>
+<text x="479" y="363" font-size="21" style="fill:#267D79" font-weight="700">02</text>
+<text x="523" y="363" font-size="25" style="fill:#202E3E" font-weight="700">Test planning</text>
+<rect x="870" y="325" width="455" height="350" rx="8" fill="#FFFFFF" stroke="#D7DFE8" stroke-width="1.5"/>
+<path d="M890 383 L1305 383" fill="none" stroke="#D7DFE8" stroke-width="1.5"/>
+<text x="894" y="363" font-size="21" style="fill:#267D79" font-weight="700">03</text>
+<text x="938" y="363" font-size="25" style="fill:#202E3E" font-weight="700">Robot evaluation</text>
+<rect x="1380" y="325" width="360" height="350" rx="8" fill="#FFFFFF" stroke="#D7DFE8" stroke-width="1.5"/>
+<path d="M1400 383 L1720 383" fill="none" stroke="#D7DFE8" stroke-width="1.5"/>
+<text x="1404" y="363" font-size="21" style="fill:#A8752A" font-weight="700">04</text>
+<text x="1448" y="363" font-size="25" style="fill:#202E3E" font-weight="700">Admission gate</text>
+<rect x="85" y="403" width="290" height="56" rx="5" fill="#F0F5FA" stroke="#CAD9E7" stroke-width="1.5"/>
+<text x="230" y="439" font-size="25" style="fill:#336B9B" font-weight="700" text-anchor="middle">Active parent  πₜ</text>
+<path d="M230 465 L230 491" fill="none" stroke="#586779" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-muted)"/>
+<text x="230" y="526" font-size="26" font-weight="700" text-anchor="middle">Propose + validate</text>
+<text x="230" y="562" font-size="21" style="fill:#586779" text-anchor="middle">Policy · memory · data</text>
+<text x="230" y="593" font-size="21" style="fill:#586779" text-anchor="middle">Reward · evaluator · tools</text>
+<path d="M85 615 L375 615" fill="none" stroke="#D7DFE8" stroke-width="1.5"/>
+<text x="230" y="646" font-size="19" style="fill:#586779" text-anchor="middle">Version binding · schema checks</text>
+<text x="480" y="422" font-size="25" font-weight="700">Change-impact analysis</text>
+<text x="480" y="458" font-size="22" style="fill:#586779">Changes → required checks</text>
+<path d="M480 483 L790 483" fill="none" stroke="#D7DFE8" stroke-width="1.5"/>
+<text x="480" y="525" font-size="25" font-weight="700">Budgeted test panel</text>
+<rect x="480" y="548" width="83" height="39" rx="4" fill="#F0F7F6" stroke="#D2E5E2" stroke-width="1"/>
+<text x="521.5" y="575" font-size="20" style="fill:#267D79" text-anchor="middle">Fresh</text>
+<rect x="574" y="548" width="94" height="39" rx="4" fill="#F0F7F6" stroke="#D2E5E2" stroke-width="1"/>
+<text x="621.0" y="575" font-size="20" style="fill:#267D79" text-anchor="middle">Replay</text>
+<rect x="679" y="548" width="111" height="39" rx="4" fill="#F0F7F6" stroke="#D2E5E2" stroke-width="1"/>
+<text x="734.5" y="575" font-size="20" style="fill:#267D79" text-anchor="middle">Boundary</text>
+<text x="480" y="622" font-size="21" style="fill:#586779">Counterexample reduction</text>
+<text x="480" y="650" font-size="19" style="fill:#586779">when enabled by the protocol</text>
+<path d="M895 463 L1005 463" fill="none" stroke="#B9C5D1" stroke-width="1.5"/>
+<path d="M909 461 L909 448 L926 448 L926 461 M918 448 L918 422 L944 400 L971 425 L990 417 M985 415 L994 426 L1003 420" fill="none" stroke="#586779" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="918" cy="422" r="6.5" fill="white" stroke="#586779" stroke-width="2.5"/>
+<circle cx="944" cy="400" r="6.5" fill="white" stroke="#586779" stroke-width="2.5"/>
+<circle cx="971" cy="425" r="6.5" fill="white" stroke="#586779" stroke-width="2.5"/>
+<text x="1022" y="423" font-size="26" font-weight="700">Robot rollouts</text>
+<text x="1022" y="455" font-size="19" style="fill:#586779">Tasks and execution backends</text>
+<rect x="895" y="488" width="194" height="119" rx="5" fill="#F1F6FB" stroke="#D0DEED" stroke-width="1.5"/>
+<rect x="1107" y="488" width="193" height="119" rx="5" fill="#F0F7F6" stroke="#CEE3DF" stroke-width="1.5"/>
+<text x="913" y="522" font-size="22" style="fill:#336B9B" font-weight="700">Task evaluation</text>
+<text x="913" y="558" font-size="21" style="fill:#586779">Success · score</text>
+<text x="913" y="588" font-size="21" style="fill:#586779">Efficiency</text>
+<text x="1125" y="522" font-size="22" style="fill:#267D79" font-weight="700">Safety oracle</text>
+<text x="1125" y="558" font-size="21" style="fill:#586779">Rule verdicts</text>
+<text x="1125" y="588" font-size="21" style="fill:#586779">Force · contact</text>
+<text x="1098" y="646" font-size="21" style="fill:#586779" text-anchor="middle">Raw trajectories + measured signals</text>
+<text x="1560" y="425" font-size="25" font-weight="700" text-anchor="middle">Evidence + risk checks</text>
+<text x="1560" y="465" text-anchor="middle" font-size="28" style="fill:#A8752A; font-family:DejaVu Serif,serif">UCB(<tspan font-style="italic">R</tspan><tspan baseline-shift="sub" font-size="17">safety</tspan>) ≤ ε</text>
+<rect x="1405" y="492" width="310" height="49" rx="4" fill="#F0F7F3" stroke="#CDE0D5" stroke-width="1.5"/>
+<text x="1560" y="524" font-size="21" style="fill:#2D785A" font-weight="700" text-anchor="middle">PROMOTE CANDIDATE</text>
+<rect x="1405" y="556" width="310" height="49" rx="4" fill="#FBF3F3" stroke="#E6D3D3" stroke-width="1.5"/>
+<text x="1560" y="588" font-size="21" style="fill:#A44E52" font-weight="700" text-anchor="middle">RETAIN PARENT</text>
+<text x="1560" y="640" font-size="19" style="fill:#586779" text-anchor="middle">Missing evidence → no promotion</text>
+<path d="M400 508 L453 508" fill="none" stroke="#202E3E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-ink)"/>
+<path d="M815 508 L868 508" fill="none" stroke="#202E3E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-ink)"/>
+<path d="M1325 508 L1378 508" fill="none" stroke="#202E3E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-ink)"/>
+<rect x="455" y="810" width="360" height="145" rx="7" fill="#FFFFFF" stroke="#BBD7D2" stroke-width="1.5"/>
+<text x="480" y="849" font-size="25" style="fill:#267D79" font-weight="700">Counterexample library</text>
+<text x="480" y="888" font-size="21" style="fill:#586779">Failure cases · reset conditions</text>
+<text x="480" y="926" font-size="21" style="fill:#586779">Replay in subsequent tests</text>
+<path d="M635 810 L635 677" fill="none" stroke="#267D79" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)" stroke-dasharray="8 7"/>
+<rect x="598.5" y="733" width="73.0" height="29" fill="white"/>
+<text x="635" y="753" font-size="20" style="fill:#267D79" text-anchor="middle">reuse</text>
+<path d="M958 675 L958 739 L848 739 L848 884 L817 884" fill="none" stroke="#267D79" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+<rect x="898.55" y="706" width="118.9" height="28" fill="white"/>
+<text x="958" y="725" font-size="19" style="fill:#267D79" text-anchor="middle">violations</text>
+<rect x="1000" y="810" width="740" height="145" rx="7" fill="#FFFFFF" stroke="#D7DFE8" stroke-width="1.5"/>
+<text x="1025" y="849" font-size="25" font-weight="700">Evidence, audit &amp; reporting</text>
+<text x="1025" y="888" font-size="21" style="fill:#586779">Recompute verdicts and reconstruct update decisions.</text>
+<text x="1025" y="926" font-size="22" style="fill:#586779">Version lineage   ·   Oracle traces   ·   Gate decisions</text>
+<path d="M1210 675 L1210 807" fill="none" stroke="#586779" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-muted)"/>
+<rect x="1148.0" y="733" width="124.0" height="29" fill="white"/>
+<text x="1210" y="753" font-size="20" style="fill:#586779" text-anchor="middle">all traces</text>
+<path d="M1560 675 L1560 807" fill="none" stroke="#586779" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-muted)"/>
+<rect x="1503.1" y="733" width="113.8" height="29" fill="white"/>
+<text x="1560" y="753" font-size="20" style="fill:#586779" text-anchor="middle">decisions</text>
+<path d="M60 991 L98 991" fill="none" stroke="#202E3E" stroke-width="2"/>
+<text x="110" y="998" font-size="18" style="fill:#586779">Execution / evidence</text>
+<path d="M360 991 L398 991" fill="none" stroke="#267D79" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="410" y="998" font-size="18" style="fill:#586779">Counterexample reuse</text>
+<text x="1740" y="998" font-size="20" style="fill:#202E3E" text-anchor="end">Task performance ≠ safety qualification</text>
+</svg>

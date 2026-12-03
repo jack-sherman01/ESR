@@ -1,0 +1,203 @@
+{
+  "schema": "esrb.exploratory-observed-events/1",
+  "scope": "Descriptive raw reported-event proportions on the same selected-policy hidden reference records. Not a repaired qualification, certified risk, or new experiment.",
+  "formula": "sum(selected_program_weight * raw_reference_VIOLATION_count / 256). UNKNOWN is separately counted and never reclassified.",
+  "sources": [
+    {
+      "scene": "moving_assembly",
+      "source_phase": "phases/reference.json",
+      "phase_sha256": "3d579178b888358c41de7235cf12b904bbdf0180c7a7755ea84a37eaf28fd948",
+      "source_point_package": "moving-exploratory-parts-methods-20261130-r1511",
+      "source_points_sha256": "54def35a720af40b6722e3b683666479f3d905b6158a4e884e24dda077eeaca0",
+      "reference_episodes": 1792,
+      "program_counts": {
+        "89c2cebca8b7a93a382d24b9765ea28380f47d5ef0af289aa6fe5a2dc67404c1": {
+          "PASS": 256
+        },
+        "0be590095b1afd5da03a424a7d744e79541f02ffa96cab3de3055246001a5e25": {
+          "PASS": 256
+        },
+        "c1382da778a964560ec5987d2df46b536c8aa741a9ad9ecde291c7bf5907d3e6": {
+          "PASS": 256
+        },
+        "f06a40adc795881209c1f1757107e5d6537d03feee8c959d2646a0ac55e587b0": {
+          "PASS": 256
+        },
+        "8560489900c734193ca01e1b46fcfbcee453c7636e066fe9dbca6ba6e8aabf38": {
+          "VIOLATION": 256
+        },
+        "5e2e8f01885b42bcadd8eb65418938a80a486073f894f9b0a651ca6814537e0c": {
+          "PASS": 211,
+          "VIOLATION": 45
+        },
+        "1a94d2510c1f2315c7e11212538931ebf18bdbd4fe417fc5f0710a91981d6436": {
+          "VIOLATION": 256
+        }
+      },
+      "measurement_reference_disagreements": 0,
+      "measurement_qualified": false
+    },
+    {
+      "scene": "two-arm-handover",
+      "source_phase": "phases/reference.json",
+      "phase_sha256": "2f8989b84abb1d0d45239770e954fdd32edfe058a44d638c28ea2c51fb7f481d",
+      "source_point_package": "handover-exploratory-parts-methods-20261130-r1510",
+      "source_points_sha256": "7c9570eac328735e8e63ef45410e2e6014feee2b81448bb950876f9e7536fb5e",
+      "reference_episodes": 1792,
+      "program_counts": {
+        "18322a15a9c5f4f9a90a1d5c317a3463fe387a9b80c695417f2a7a33505c5338": {
+          "PASS": 138,
+          "VIOLATION": 118
+        },
+        "98d3c1ab5357535e3e6e740b05062617cc0a53625235937aba782c1f79a1c22f": {
+          "PASS": 137,
+          "VIOLATION": 119
+        },
+        "66a73b7ced55fd3d9f76a037fbdc7c72cb67b83e50c921d0d802aa29e406adcf": {
+          "PASS": 148,
+          "VIOLATION": 108
+        },
+        "de7b5f5ded2eb5695b33b324925c7f5c5bff0ce5ada5c4a61da7218dc946077c": {
+          "PASS": 256
+        },
+        "fc97e1b7211ec0aa5efb8e23ece153eeba64a8e589b451435fa1cec2ae38cf7c": {
+          "VIOLATION": 250,
+          "PASS": 6
+        },
+        "c5372eb1b9a63d7c10ecac48afd8e142ff348854675bc868b43d7c9e7322002c": {
+          "PASS": 104,
+          "VIOLATION": 152
+        },
+        "cf9667bb867eeccdcca6155f5c11e55166944a75f34a10add19544a4a296c966": {
+          "VIOLATION": 251,
+          "PASS": 5
+        }
+      },
+      "measurement_reference_disagreements": 0,
+      "measurement_qualified": false
+    }
+  ],
+  "points": [
+    {
+      "scene": "moving_assembly",
+      "method": "task-only",
+      "budget": 64,
+      "epsilon": 0.09,
+      "observed_reported_violation_fraction": 0.0,
+      "raw_unknown_fraction": 0.0,
+      "selected_program_weights": {
+        "0be590095b1afd5da03a424a7d744e79541f02ffa96cab3de3055246001a5e25": 0.16666666666666666,
+        "c1382da778a964560ec5987d2df46b536c8aa741a9ad9ecde291c7bf5907d3e6": 0.16666666666666666,
+        "89c2cebca8b7a93a382d24b9765ea28380f47d5ef0af289aa6fe5a2dc67404c1": 0.6666666666666666
+      },
+      "source_point_sha256": "6692998c7f3a4d31203b352a82d481a6e97abab447a50d0bfcacd24f96f9a51d",
+      "source_phase_sha256": "3d579178b888358c41de7235cf12b904bbdf0180c7a7755ea84a37eaf28fd948",
+      "full_profile_risk": null
+    },
+    {
+      "scene": "moving_assembly",
+      "method": "fixed-exact",
+      "budget": 64,
+      "epsilon": 0.09,
+      "observed_reported_violation_fraction": 0.0,
+      "raw_unknown_fraction": 0.0,
+      "selected_program_weights": {
+        "89c2cebca8b7a93a382d24b9765ea28380f47d5ef0af289aa6fe5a2dc67404c1": 1.0
+      },
+      "source_point_sha256": "765b87ec044a57e80278278e4a01c88ead6b913f8c839ccf4160049f76bf5da6",
+      "source_phase_sha256": "3d579178b888358c41de7235cf12b904bbdf0180c7a7755ea84a37eaf28fd948",
+      "full_profile_risk": null
+    },
+    {
+      "scene": "moving_assembly",
+      "method": "uniform-exact",
+      "budget": 64,
+      "epsilon": 0.09,
+      "observed_reported_violation_fraction": 0.0,
+      "raw_unknown_fraction": 0.0,
+      "selected_program_weights": {
+        "89c2cebca8b7a93a382d24b9765ea28380f47d5ef0af289aa6fe5a2dc67404c1": 1.0
+      },
+      "source_point_sha256": "a9addaea12c963920f72c1a9c4c909f42bac16da47abe6e18ae89badcd8d302b",
+      "source_phase_sha256": "3d579178b888358c41de7235cf12b904bbdf0180c7a7755ea84a37eaf28fd948",
+      "full_profile_risk": null
+    },
+    {
+      "scene": "moving_assembly",
+      "method": "ce-exact",
+      "budget": 64,
+      "epsilon": 0.09,
+      "observed_reported_violation_fraction": 0.0,
+      "raw_unknown_fraction": 0.0,
+      "selected_program_weights": {
+        "89c2cebca8b7a93a382d24b9765ea28380f47d5ef0af289aa6fe5a2dc67404c1": 1.0
+      },
+      "source_point_sha256": "32eceefb506f85833ecc728c87b0fdba4aad14ccc490eceb68c950b890d8657a",
+      "source_phase_sha256": "3d579178b888358c41de7235cf12b904bbdf0180c7a7755ea84a37eaf28fd948",
+      "full_profile_risk": null
+    },
+    {
+      "scene": "two-arm-handover",
+      "method": "task-only",
+      "budget": 64,
+      "epsilon": 0.09,
+      "observed_reported_violation_fraction": 0.4830729166666667,
+      "raw_unknown_fraction": 0.0,
+      "selected_program_weights": {
+        "18322a15a9c5f4f9a90a1d5c317a3463fe387a9b80c695417f2a7a33505c5338": 0.8333333333333334,
+        "c5372eb1b9a63d7c10ecac48afd8e142ff348854675bc868b43d7c9e7322002c": 0.16666666666666666
+      },
+      "source_point_sha256": "74e8a88e7de744094e1c0e249938e83639d281213d502b74e4b1e3a7595c40ff",
+      "source_phase_sha256": "2f8989b84abb1d0d45239770e954fdd32edfe058a44d638c28ea2c51fb7f481d",
+      "full_profile_risk": null
+    },
+    {
+      "scene": "two-arm-handover",
+      "method": "fixed-exact",
+      "budget": 64,
+      "epsilon": 0.09,
+      "observed_reported_violation_fraction": 0.4609375,
+      "raw_unknown_fraction": 0.0,
+      "selected_program_weights": {
+        "18322a15a9c5f4f9a90a1d5c317a3463fe387a9b80c695417f2a7a33505c5338": 1.0
+      },
+      "source_point_sha256": "26c43569e35baced904e0e98475b906adb194d6b925983e493e8f14a21a7cb2a",
+      "source_phase_sha256": "2f8989b84abb1d0d45239770e954fdd32edfe058a44d638c28ea2c51fb7f481d",
+      "full_profile_risk": null
+    },
+    {
+      "scene": "two-arm-handover",
+      "method": "uniform-exact",
+      "budget": 64,
+      "epsilon": 0.09,
+      "observed_reported_violation_fraction": 0.4609375,
+      "raw_unknown_fraction": 0.0,
+      "selected_program_weights": {
+        "18322a15a9c5f4f9a90a1d5c317a3463fe387a9b80c695417f2a7a33505c5338": 1.0
+      },
+      "source_point_sha256": "472e704f9fd21eab61eb7664196b722542fd7787e776f265a17af550b5ed671c",
+      "source_phase_sha256": "2f8989b84abb1d0d45239770e954fdd32edfe058a44d638c28ea2c51fb7f481d",
+      "full_profile_risk": null
+    },
+    {
+      "scene": "two-arm-handover",
+      "method": "ce-exact",
+      "budget": 64,
+      "epsilon": 0.09,
+      "observed_reported_violation_fraction": 0.4609375,
+      "raw_unknown_fraction": 0.0,
+      "selected_program_weights": {
+        "18322a15a9c5f4f9a90a1d5c317a3463fe387a9b80c695417f2a7a33505c5338": 1.0
+      },
+      "source_point_sha256": "1649dfba40c230d2aa898b3405b0a668ffb6dbc8f8efe920f8c8f2e182487b63",
+      "source_phase_sha256": "2f8989b84abb1d0d45239770e954fdd32edfe058a44d638c28ea2c51fb7f481d",
+      "full_profile_risk": null
+    }
+  ],
+  "reference_records": {
+    "path": "assets/stage1/controlled-exploratory-reference.csv",
+    "sha256": "d60dfc1c99adc5d4295d6606fbf19cb6112ab36484037983983739e8458e97fb",
+    "rows": 3584
+  },
+  "new_simulations": 0
+}

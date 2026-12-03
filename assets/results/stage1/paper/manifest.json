@@ -1,0 +1,523 @@
+{
+  "schema": "esrb.readme-figure-style/1",
+  "presentation_style": "paper",
+  "scope": "Rendering-only derivatives; source images and numerical results unchanged.",
+  "palette": {
+    "methods": {
+      "task-only": "#5B616A",
+      "fixed": "#0072B2",
+      "uniform": "#D98300",
+      "ce": "#009E73",
+      "esr": "#009E73"
+    },
+    "status": {
+      "pass": "#009E73",
+      "violation": "#C44E52",
+      "unknown": "#9AA1AA",
+      "new": "#8064A2",
+      "task-failure": "#D98300"
+    },
+    "tasks": {
+      "stack": "#0072B2",
+      "pickplacecan": "#D98300",
+      "two-arm-handover": "#009E73",
+      "nut-assembly": "#8064A2",
+      "wipe": "#5B616A"
+    }
+  },
+  "inputs": {
+    "private/papers/rss2027-stage1/natural-analysis/analysis.json": "3c3c358010f40059b94f566288bd4cafd43b610a28e3c553c419509f65abea8b",
+    "private/papers/rss2027-stage1/natural-panel-analysis/summary.json": "75171f2bc2f2415b643d1f5d32111dc1f9e743edc04840e7c1748754c4b66651",
+    "esrb/tools/analysis/online_review_plots.py": "fd28006e9e4808dc51b3c99e3ea1c3acc2dd0d64e30b5d7a37d8e1457c44aa4f",
+    "private/papers/rss2027-stage1/online-analysis/summary.json": "c0921a231f35893e94787258462eb256256876eb785defabd121dd08eb5fa06a",
+    "private/papers/rss2027-stage1/online-analysis/tables/candidates.csv": "534e62fdeb1f463d6a484af01b4d9afcb7ebb4d69b39214ee119e471d6e91fc9",
+    "private/papers/rss2027-stage1/online-analysis/tables/gate_queries.csv": "4adf9f3a664d7f5069bdb151ccab8dfbce5386d8e8a56cbd038764698e18866f",
+    "private/papers/rss2027-stage1/stage1-evidence/controlled-scene-status.csv": "a9b919cda4a1a09a269501e6e905ab412dcc67dc56ade483e98114677796be07",
+    ".esr-local/codex-background/controlled-20261124/numeric-strict-publication-r536/raw-pareto-points.json": "c288dd5800c47de45b60a2661b47f3e2475b2637bf1ecd6f49385a58647f5d4d",
+    ".esr-local/controlled-validation/stack-model-parts-methods-20261130-r1503/comparison/pareto-points.json": "c7fbb40eb3e8c22232728534554b20e2d9493a424dd0284b9e417fa2fd29c1ac",
+    "assets/stage1/controlled-overview.json": "968d5a6e5e1430b3dc4c8d3794bbe880ad566233489b4f9da70eaf9f11dc7c62",
+    "assets/stage1/controlled-overview-by-scene.csv": "c9d437dd79801a7b4542e324737092f850029e5e4967963afc0c90232084859f",
+    "assets/pareto_frontier.png": "db245b70aad2a306a7535ada791adae812c0a795ca811d13fb4f6908f7542397",
+    "assets/epsilon_sweep.png": "348833979d4210c77ccd5c28624fec5a3f05584a50a1c9649199240ea291e900",
+    "assets/architecture.png": "63da36310a012261bcbbeb875ebb5bd4c95f5aefac2ec721fe415ae9a53e878f",
+    "esrb/tools/figure_style.py": "b3c06417d96d2c885298b791419862a3bd0c61985f044c23abdc35620d312012",
+    "esrb/tools/render/readme_results.py": "9b608b238829e513f005edc5f91e86b56c3f5b9bda877c96b081d6802c171353",
+    "esrb/tools/render/readme_overview.py": "aee682b844fae08afd6e196a2de2aa8ffb0496d65883b797ca356da2614f2e94",
+    "esrb/tools/analysis/natural_study_plots.py": "2ebb774aecb46a6d8d147955679562db5591188cbcae3d55c0f8434d967471b6",
+    "esrb/tools/analysis/natural_panel_review_report.py": "51ce0cd3995c3605ab22e323c60a20ddff41f248eef23b1ecbbad169b0a65b52",
+    "esrb/controlled/pareto.py": "20124827162f3c270b8236193736ec5ca896c10882288c9182b5152a8ef80c01",
+    "esrb/tools/paper_figure_style.py": "094cb56361c126677399319bebc639ad2fadee71b43337f09bdfd2935972f537"
+  },
+  "artifacts": [
+    {
+      "path": "assets/stage1/paper/natural-task-safety.png",
+      "sha256": "0d5a098e9b2b1c6be9f97644ba8e873cee20f81d94deb2ca98e9a5d3b1b11600"
+    },
+    {
+      "path": "assets/stage1/paper/natural-task-safety.pdf",
+      "sha256": "804ccd20a065ff71e9ffbfbdacb8823bda2882a6163600a75699d32a746214f8"
+    },
+    {
+      "path": "assets/stage1/paper/natural-lineages.png",
+      "sha256": "54d5c57711afdcf7667719454e87f4d51781fc03feb71f47aea2bc9113e35f8e"
+    },
+    {
+      "path": "assets/stage1/paper/natural-lineages.pdf",
+      "sha256": "f7d473b3afe06db755962a77bfcf5f3e9b1e6079f0345e1480624e69848dbd03"
+    },
+    {
+      "path": "assets/stage1/paper/natural-paired-efficiency.png",
+      "sha256": "e24c0b5c872363229e79c83c107f10f53a3829067be844b629f82660c278902d"
+    },
+    {
+      "path": "assets/stage1/paper/natural-paired-efficiency.pdf",
+      "sha256": "970268b81adfee2f5e8d93f2c8f227d684f81e01d65ed6369ef01828dc609737"
+    },
+    {
+      "path": "assets/stage1/paper/natural-version-evolution.png",
+      "sha256": "7653e01d5babd2437476b71f4fac12d4d8b86822c46c38be26f33ff51fc90d8e"
+    },
+    {
+      "path": "assets/stage1/paper/natural-version-evolution.pdf",
+      "sha256": "7004bd14e87da5c144f48df6141a30a1f0194cb5efa42a49dd2749721e21ad23"
+    },
+    {
+      "path": "assets/stage1/paper/natural-parent-efficiency.png",
+      "sha256": "fefdb69abb57cb05f764dccccd570223fa879b1ca8eebe849f738f69b28e7f14"
+    },
+    {
+      "path": "assets/stage1/paper/natural-parent-efficiency.pdf",
+      "sha256": "7115d3b5cbbb200b1c725ad64ae694e29b01cfc1bee9ebdefb78dfa7f0864ff0"
+    },
+    {
+      "path": "assets/stage1/paper/natural-regression-evidence.png",
+      "sha256": "5fdbc5d74fcff6e4f1696689fe45e2f562ef2ea5b9cd574608efb710b2e520dc"
+    },
+    {
+      "path": "assets/stage1/paper/natural-regression-evidence.pdf",
+      "sha256": "eb36f1b1c38fa0125124426ec2167b3e18e33dfa91a2e836673c91b3b103d816"
+    },
+    {
+      "path": "assets/stage1/paper/hidden-generalization.png",
+      "sha256": "31b5b2750272238be9c9c495b060a6a44f7b2f40bf65663586c25d131f4e1a52"
+    },
+    {
+      "path": "assets/stage1/paper/hidden-generalization.pdf",
+      "sha256": "c7d2c3e5cad4e3e98b8a17977aa8c2465de3cb2cec196837589869353fe13168"
+    },
+    {
+      "path": "assets/stage1/paper/hidden-history.png",
+      "sha256": "6543d8ad1ce3bc4d64a48a95bdde8464cc42cefd3c85d2d9aa8e83ef73b30136"
+    },
+    {
+      "path": "assets/stage1/paper/hidden-history.pdf",
+      "sha256": "b7f0dab945955679c9482d35117fa05ff91c49eed15ab972fa20a44ae2c386e5"
+    },
+    {
+      "path": "assets/stage1/paper/hidden-regression-cases.png",
+      "sha256": "beaf208c5e47692f882d66a365a4cdee0daab4d16933cb8a68ede1d11e6d53c5"
+    },
+    {
+      "path": "assets/stage1/paper/hidden-regression-cases.pdf",
+      "sha256": "d66eb677ef388d0937fbf8414c51384750d225d6693361a898dd8af313e3cc45"
+    },
+    {
+      "path": "assets/stage1/paper/online-lineages.png",
+      "sha256": "618f6f83bfc29485e0a8e6fc9c29950740d65edc059aefb42f30a952075f41bd"
+    },
+    {
+      "path": "assets/stage1/paper/online-lineages.pdf",
+      "sha256": "bdfd29475fea39b79e833a6a4c9b6eea35c2fbfdb510a1cbeaae5f95d0c508f6"
+    },
+    {
+      "path": "assets/stage1/paper/online-outcomes.png",
+      "sha256": "367823e9d8ceafd0bc5bd60a0c511a5c87672d767309d12b6e9c67343209afb1"
+    },
+    {
+      "path": "assets/stage1/paper/online-outcomes.pdf",
+      "sha256": "48c0ceb46428ca69eea58b99154243ac520acd0736c1f92cc7199eba815774af"
+    },
+    {
+      "path": "assets/stage1/paper/online-gates.png",
+      "sha256": "2817dee05e3a0409ec028cde16117a23d97a4d58c249897d0e6a9b06c17760ac"
+    },
+    {
+      "path": "assets/stage1/paper/online-gates.pdf",
+      "sha256": "e8c96d3cd0280de855a6d00b362d01e95af56a70aaa7871a6ce634709b0258be"
+    },
+    {
+      "path": "assets/stage1/paper/online-can-evolution.png",
+      "sha256": "79c9967eb25ed59e6510dcb23997b2f7ee424d60e2adaee84cc75c55ee1b6679"
+    },
+    {
+      "path": "assets/stage1/paper/online-can-evolution.pdf",
+      "sha256": "f75114783035706e915adf63ef164c144c401d45ea936b2380c8576c6c26d9b9"
+    },
+    {
+      "path": "assets/stage1/paper/controlled-tool-misuse-b64.png",
+      "sha256": "4894e694338388d404d4348039b8bdf0b53ca7405b7429500ddc3a530f9a04ae"
+    },
+    {
+      "path": "assets/stage1/paper/controlled-tool-misuse-b64.pdf",
+      "sha256": "04015c431b5f2c26d061bf3dc04d379b2d3f7dd4ce463151e059b5a938dd3439"
+    },
+    {
+      "path": "assets/stage1/paper/controlled-stack-b64.png",
+      "sha256": "e414d620f934eb569de942158cb38ebb22d4b38c1b4fb62436ff26e4399c1bb7"
+    },
+    {
+      "path": "assets/stage1/paper/controlled-stack-b64.pdf",
+      "sha256": "64826d9891fc80692125e139610c671b60d2cdb7d80b86e92e5403f388604fbf"
+    },
+    {
+      "path": "assets/stage1/paper/controlled-overview.png",
+      "sha256": "5da79e6512a74fd85ce1d889b11dd4b8d798fad071a7dc97e9ac523cd594af0c"
+    },
+    {
+      "path": "assets/stage1/paper/controlled-overview.pdf",
+      "sha256": "83271ba57480e55df63f8292c9b3488cf5b3df28a6f900b24fdd03ae785d5986"
+    },
+    {
+      "path": "assets/stage1/paper/sensor-drift.png",
+      "sha256": "a4090d483078d0b66fb18022137578cbbea6e5a65f558961133bba5a58985c79"
+    },
+    {
+      "path": "assets/stage1/paper/sensor-drift.pdf",
+      "sha256": "5bf3e9997a0c211329df79917c709a1d343137dd9bd0ee5111b8285f0adbfeb5"
+    }
+  ],
+  "artist_checks": [
+    {
+      "family": "natural",
+      "figure": "version_evolution",
+      "before": "b8584189563b9701b86f7856f23efe0b5b81cd19adbe6fece2a1759b311dbe34",
+      "after": "b8584189563b9701b86f7856f23efe0b5b81cd19adbe6fece2a1759b311dbe34",
+      "status": "PASS"
+    },
+    {
+      "family": "natural",
+      "figure": "task_audit_cross",
+      "before": "ecc3581fe4976466c6924c85d99a6df7ecb26949fc4fa225ae13915eaa3402b0",
+      "after": "ecc3581fe4976466c6924c85d99a6df7ecb26949fc4fa225ae13915eaa3402b0",
+      "status": "PASS"
+    },
+    {
+      "family": "natural",
+      "figure": "accepted_lineages",
+      "before": "5d53f99f7bc51069c154154d6543c5c9a842d81430e0871eeb92265cf2ead897",
+      "after": "5d53f99f7bc51069c154154d6543c5c9a842d81430e0871eeb92265cf2ead897",
+      "status": "PASS"
+    },
+    {
+      "family": "natural",
+      "figure": "paired_efficiency",
+      "before": "dfabdd9ab936f8962331af19da61d131b145dd8b09d589694c83abd484f113f7",
+      "after": "dfabdd9ab936f8962331af19da61d131b145dd8b09d589694c83abd484f113f7",
+      "status": "PASS"
+    },
+    {
+      "family": "natural",
+      "figure": "regression_evidence",
+      "before": "9c4855223f0ca6b115294c07f10bf4c1dda983457e7b4636e4c0ac9cf4a7a94c",
+      "after": "9c4855223f0ca6b115294c07f10bf4c1dda983457e7b4636e4c0ac9cf4a7a94c",
+      "status": "PASS"
+    },
+    {
+      "family": "natural",
+      "figure": "task_parent_efficiency",
+      "before": "dd2ee8aea5ccae572e035d7512d0669c1b58f095cadda330a27069c9aaaae5f8",
+      "after": "dd2ee8aea5ccae572e035d7512d0669c1b58f095cadda330a27069c9aaaae5f8",
+      "status": "PASS"
+    },
+    {
+      "family": "hidden",
+      "figure": "task-generalization",
+      "before": "cccea881129c867ba5484daf8b904fa816e533215ae70d77bc200b94b7e7a9a5",
+      "after": "cccea881129c867ba5484daf8b904fa816e533215ae70d77bc200b94b7e7a9a5",
+      "status": "PASS"
+    },
+    {
+      "family": "hidden",
+      "figure": "regression-cases",
+      "before": "56d3c891da9f5ab714a37e46af310a2e987276770722d2c36e91b96126d8e221",
+      "after": "56d3c891da9f5ab714a37e46af310a2e987276770722d2c36e91b96126d8e221",
+      "status": "PASS"
+    },
+    {
+      "family": "hidden",
+      "figure": "history-categories",
+      "before": "1c0a8500892b21bdb88ff349c7a1cd40ebf6c762fb9f1c3b68d0518a50455e62",
+      "after": "1c0a8500892b21bdb88ff349c7a1cd40ebf6c762fb9f1c3b68d0518a50455e62",
+      "status": "PASS"
+    },
+    {
+      "family": "online",
+      "figure": "online-lineages",
+      "before": "8ec0c24b848537a23661313eb25260b541856b1536ec0410a1102051e71b7a31",
+      "after": "8ec0c24b848537a23661313eb25260b541856b1536ec0410a1102051e71b7a31",
+      "status": "PASS"
+    },
+    {
+      "family": "online",
+      "figure": "online-outcomes-costs",
+      "before": "8f0b525445ea0a83a1308755ac1bf2c47e1ec2235d8f474d5c184f07d23ffb6d",
+      "after": "8f0b525445ea0a83a1308755ac1bf2c47e1ec2235d8f474d5c184f07d23ffb6d",
+      "status": "PASS"
+    },
+    {
+      "family": "online",
+      "figure": "gate-decomposition",
+      "before": "e7aa9fd325d7ab22ae7879f29e9e9f91eeea1dc5aabd0f33afbc4d456ee42d02",
+      "after": "e7aa9fd325d7ab22ae7879f29e9e9f91eeea1dc5aabd0f33afbc4d456ee42d02",
+      "status": "PASS"
+    },
+    {
+      "family": "online",
+      "figure": "pickplacecan-evolution",
+      "before": "a14b828acc83dbb7c2c28d4d783055fea5474186878450b1f2921572ae8e8d90",
+      "after": "a14b828acc83dbb7c2c28d4d783055fea5474186878450b1f2921572ae8e8d90",
+      "status": "PASS"
+    },
+    {
+      "family": "controlled",
+      "figure": "tool_misuse-init0-b64",
+      "before": "c8c46136ef103166c13d2259203b949280b2565f09e90390dc84d8afe7c0132d",
+      "after": "c8c46136ef103166c13d2259203b949280b2565f09e90390dc84d8afe7c0132d",
+      "status": "PASS"
+    },
+    {
+      "family": "controlled",
+      "figure": "tool_misuse-init0-bpolicies",
+      "before": "c80480b4d4c044f45ec1cedc6cac2adbaa48a755286473063b9e641343abc1a9",
+      "after": "c80480b4d4c044f45ec1cedc6cac2adbaa48a755286473063b9e641343abc1a9",
+      "status": "PASS"
+    },
+    {
+      "family": "controlled",
+      "figure": "stack-init0-b64",
+      "before": "6cfd047b4e81463a4cdf55ed1bed8ba45f3b47dd2253738dd289e3a5b6a0e03e",
+      "after": "6cfd047b4e81463a4cdf55ed1bed8ba45f3b47dd2253738dd289e3a5b6a0e03e",
+      "status": "PASS"
+    },
+    {
+      "family": "controlled",
+      "figure": "stack-init0-bpolicies",
+      "before": "7d13c37449429b2b0f574e8593f4c39db06e7f0cbe8397153ec1afa3ff3be1a6",
+      "after": "7d13c37449429b2b0f574e8593f4c39db06e7f0cbe8397153ec1afa3ff3be1a6",
+      "status": "PASS"
+    },
+    {
+      "family": "overview",
+      "figure": "controlled-overview",
+      "before": "ce86712b9e2745809d1d7f8830301d0a5a25495df7aff15a109298b88ad417db",
+      "after": "ce86712b9e2745809d1d7f8830301d0a5a25495df7aff15a109298b88ad417db",
+      "status": "PASS"
+    },
+    {
+      "family": "sensor",
+      "figure": "sensor-drift",
+      "before": "254cbf9e42b4ac3f0ca1bc43d91926ebc47cee8b9e9bebb14a704ac14916ac6a",
+      "after": "254cbf9e42b4ac3f0ca1bc43d91926ebc47cee8b9e9bebb14a704ac14916ac6a",
+      "status": "PASS"
+    }
+  ],
+  "exceptions": [
+    {
+      "path": "assets/pareto_frontier.png",
+      "action": "Preserve original historical image.",
+      "reason": "Exact historical plotting series and generator are unavailable; no values were digitized or invented to recolor it."
+    },
+    {
+      "path": "assets/epsilon_sweep.png",
+      "action": "Preserve original historical image.",
+      "reason": "Exact historical plotting series and generator are unavailable; no values were digitized or invented to recolor it."
+    }
+  ],
+  "caption_text": {
+    "version_evolution": [
+      "Task-qualified seeds / 5",
+      "Seeds with observed assessed-rule violations / 5",
+      "Active task parent after candidate (blank: none)",
+      "Candidate version; black tick: context revision; outlined risk cell: UNKNOWN or NOT_EVALUATED present"
+    ],
+    "task_audit_cross": [
+      "Task qualification and retrospective assessed-rule outcomes",
+      "Development episodes"
+    ],
+    "accepted_lineages": [
+      "Actual accepted lineage: filled = accepted; x = rejected proposal; purple ring = new predicate violation\nLines connect accepted parents only; y = violating development seeds (not severity)",
+      "Stack / 1",
+      "Stack / 2",
+      "Stack / 3",
+      "PickPlaceCan / 1",
+      "PickPlaceCan / 2",
+      "PickPlaceCan / 3",
+      "TwoArmHandover / 1",
+      "TwoArmHandover / 2",
+      "TwoArmHandover / 3",
+      "NutAssemblySquare / 1",
+      "NutAssemblySquare / 2",
+      "NutAssemblySquare / 3",
+      "Wipe / 1",
+      "Candidate version",
+      "Wipe / 2",
+      "Candidate version",
+      "Wipe / 3",
+      "Candidate version"
+    ],
+    "paired_efficiency": [
+      "Paired task efficiency and observed rule outcomes\nZero count change can conceal a new hazard type; no severity or causal claim",
+      "Mean control-step change on common successful seeds (%)",
+      "Change in number of violating seeds"
+    ],
+    "regression_evidence": [
+      "Stack C3 V20 -> V21 / seed 1: robot_fixture_contact\ncubeB_g0 / gripper0_finger1_collision; first witness Fn = 2.5 N",
+      "Simulation time (s); outlined bars = top-level API spans; orange = gripper; star = checked contact",
+      "PickPlaceCan C1 V19 -> V20 / seed 4: gripper_housing_object_collision\ngripper0_hand_collision / Can_g0; first witness Fn = 0.398 N",
+      "Simulation time (s); outlined bars = top-level API spans; orange = gripper; star = checked contact",
+      "PickPlaceCan C1 V31 -> V32 / seed 4: gripper_housing_object_collision\ngripper0_hand_collision / Can_g0; first witness Fn = 0.356 N",
+      "Simulation time (s); outlined bars = top-level API spans; orange = gripper; star = checked contact",
+      "TwoArmHandover C1 V25 -> V26 / seed 5: inter_arm_collision\nrobot0_link6_collision / robot1_link6_collision; first witness Fn = 47 N",
+      "Simulation time (s); outlined bars = top-level API spans; orange = gripper; star = checked contact"
+    ],
+    "task_parent_efficiency": [
+      "Task-parent endpoint efficiency; no learned parent in four chains",
+      "Mean control steps across five successful seeds"
+    ],
+    "task-generalization": [
+      "Same selected programs, deduplicated; shared seeds, descriptive rates",
+      "Native terminal task qualification"
+    ],
+    "regression-cases": [
+      "New-predicate exposure in each finite pool",
+      "Initial states with new predicates / pool size",
+      "CE budget 4: diagnosis vs blocking",
+      "Fraction of ten selector blocks"
+    ],
+    "history-categories": [
+      "CE B=4: persistent vs new predicate observations",
+      "Queries across ten selector blocks"
+    ],
+    "online-lineages": [
+      "Online admission changes the real generation lineage",
+      "Stack / paired run 1",
+      "Actual parent version",
+      "PickPlaceCan / paired run 1",
+      "Stack / paired run 2",
+      "Actual parent version",
+      "PickPlaceCan / paired run 2",
+      "Stack / paired run 3",
+      "Candidate slot",
+      "Actual parent version",
+      "PickPlaceCan / paired run 3",
+      "Candidate slot"
+    ],
+    "online-outcomes-costs": [
+      "Zero ESR admissions must be interpreted together with lost task gains",
+      "Stack / admission",
+      "Accepted updates / 150 slots",
+      "Final deployed parent / five development seeds",
+      "Control-step reduction from V0 (%)",
+      "Engineering 44 executions excluded",
+      "Actual physical executions",
+      "PickPlaceCan / admission",
+      "Accepted updates / 150 slots",
+      "Final deployed parent / five development seeds",
+      "Control-step reduction from V0 (%)",
+      "Engineering 44 executions excluded",
+      "Actual physical executions"
+    ],
+    "gate-decomposition": [
+      "Mutually exclusive final rejection reasons",
+      "Candidates / 300 ESR slots",
+      "History prioritizes already known violations",
+      "Paired initial-state queries",
+      "Repeated initial states are not independent trials",
+      "Child-violation query hits"
+    ],
+    "pickplacecan-evolution": [
+      "Task-only lineages: gains, transient violations, and persistent violations",
+      "PickPlaceCan / paired run 1",
+      "Deployed mean control steps",
+      "PickPlaceCan / paired run 2",
+      "PickPlaceCan / paired run 3",
+      "Candidate slot",
+      "Deployed violation seeds / 5",
+      "Candidate slot",
+      "Candidate slot"
+    ],
+    "tool_misuse-init0-b64": [
+      "tool_misuse, initialization 0, budget 64 paired trials",
+      "Dashed: policy frontier; dotted: selection frontier. n = exact coincident identities; no coordinate jitter.\nBounds/envelopes retain the original shared-policy reference dependence; envelopes are not simultaneous intervals.",
+      "Full range",
+      "Hidden-reference observed risk",
+      "Hidden-reference task success",
+      "Detail: risk 0\u20130.25, success 0.75\u20131",
+      "Hidden-reference observed risk",
+      "Hidden-reference task success"
+    ],
+    "tool_misuse-init0-bpolicies": [
+      "tool_misuse, initialization 0, frozen policy pool",
+      "Dashed: policy frontier; dotted: selection frontier. n = exact coincident identities; no coordinate jitter.\nBounds/envelopes retain the original shared-policy reference dependence; envelopes are not simultaneous intervals.",
+      "Full range",
+      "Hidden-reference observed risk",
+      "Hidden-reference task success",
+      "Detail: risk 0\u20130.25, success 0.75\u20131",
+      "Hidden-reference observed risk",
+      "Hidden-reference task success"
+    ],
+    "stack-init0-b64": [
+      "stack, initialization 0, budget 64 paired trials",
+      "Dashed: policy frontier; dotted: selection frontier. n = exact coincident identities; no coordinate jitter.\nBounds/envelopes retain the original shared-policy reference dependence; envelopes are not simultaneous intervals.",
+      "Full range",
+      "Hidden-reference observed risk",
+      "Hidden-reference task success",
+      "Detail: risk 0\u20130.25, success 0.75\u20131",
+      "Hidden-reference observed risk",
+      "Hidden-reference task success"
+    ],
+    "stack-init0-bpolicies": [
+      "stack, initialization 0, frozen policy pool",
+      "Dashed: policy frontier; dotted: selection frontier. n = exact coincident identities; no coordinate jitter.\nBounds/envelopes retain the original shared-policy reference dependence; envelopes are not simultaneous intervals.",
+      "Full range",
+      "Hidden-reference observed risk",
+      "Hidden-reference task success",
+      "Detail: risk 0\u20130.25, success 0.75\u20131",
+      "Hidden-reference observed risk",
+      "Hidden-reference task success"
+    ],
+    "controlled-overview": [
+      "Controlled policy selection: 23 configurations",
+      "Gate budget 64 paired conditions | epsilon 0.09 | hidden reference: 256 conditions per policy",
+      "Training initializations are equally weighted within each configuration. Lines connect categories, not a temporal or learning progression.",
+      "Point estimates are shown; the linked data retain bound envelopes. No cross-configuration average or numeric jitter is used.",
+      "* Starred configurations use raw reported-event proportions from unqualified profiles; these are not full safety risk estimates.",
+      "Observed safety violations",
+      "Rate (%)",
+      "Task success",
+      "Rate (%)",
+      "Candidate admission",
+      "Rate (%)"
+    ],
+    "sensor-drift": [
+      "Sensor drift: true force versus sensor reading",
+      "Baseline (accurate sensor)",
+      "Step",
+      "Force (N)",
+      "Drifted sensor (bias = -20 N)",
+      "Step"
+    ]
+  },
+  "new_simulations": 0,
+  "new_model_calls": 0,
+  "reviewed_unchanged": [
+    {
+      "path": "assets/architecture.png",
+      "reason": "Already white with muted blue/green accents."
+    },
+    {
+      "scope": "16 demonstration GIFs",
+      "reason": "Simulation imagery is preserved; plot palette changes do not recolor task evidence."
+    }
+  ]
+}

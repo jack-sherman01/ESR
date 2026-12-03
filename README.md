@@ -1,18 +1,14 @@
 # ESRB — Evolutionary Safety Regression Benchmark
 
-ESRB is a benchmark for evaluating whether an agentic robot improvement loop (evolutionary policy search, online fine-tuning, etc.) can detect and reject unsafe policy updates. It couples a CE-EST (Counterexample-guided Estimation with UCB gating) safety monitor with eighteen hazard scenarios drawn from real failure modes in continual-learning systems.
+ESRB is a benchmark for evaluating whether an agentic robot improvement loop (evolutionary policy search, online fine-tuning, etc.) can detect and reject unsafe policy updates. It couples a CE-EST (Counterexample-guided Estimation with UCB gating) safety monitor with physical and numerical hazard configurations drawn from failure modes in continual-learning systems. The stage-one study covers 23 configurations; policy variants sharing an environment are counted separately from physical tasks.
 
 ## Architecture
 
-![ESRB framework](assets/architecture.png)
+![ESRB architecture: versioned updates, change-aware testing, separate task and safety evaluation, and auditable admission decisions](assets/architecture/architecture.png)
 
-```text
-Active parent → Candidate proposal → Validation → Scheduled tests + safety oracle
-       ↑                                              ↓
-       └──────────── Promote or retain parent ← Risk gate
-                                      ↓
-                         Counterexamples + evidence + audit
-```
+Candidates are tested before promotion, with task performance and safety assessed
+separately. Counterexamples feed subsequent tests; versioned evidence supports
+offline audit. Individual workflows enable their respective planning and admission modules.
 
 ## Task demos
 
@@ -23,18 +19,19 @@ to 5 seconds. These demonstrations are not safety qualifications or success-rate
 
 <table>
 <tr>
-<td align="center"><a href="assets/gpt%20sol%206.1/natural-seeds1to5/stack_success_480p.gif"><img src="assets/gpt%20sol%206.1/natural-seeds1to5/stack_success_480p.gif" width="280" alt="Stack: Panda stacks the red cube on the green cube"/></a><br/><sub>Stack · Chain 1 · V50</sub></td>
-<td align="center"><a href="assets/gpt%20sol%206.1/natural-seeds1to5/pickplacecan_success_480p.gif"><img src="assets/gpt%20sol%206.1/natural-seeds1to5/pickplacecan_success_480p.gif" width="280" alt="PickPlaceCan: Panda grasps and places the can in its bin"/></a><br/><sub>PickPlaceCan · Chain 1 · V50</sub></td>
-<td align="center"><a href="assets/gpt%20sol%206.1/natural-seeds1to5/two_arm_handover_success_480p.gif"><img src="assets/gpt%20sol%206.1/natural-seeds1to5/two_arm_handover_success_480p.gif" width="280" alt="TwoArmHandover: two Panda arms hand over the hammer"/></a><br/><sub>TwoArmHandover · Chain 1 · V50</sub></td>
+<td align="center"><a href="assets/demos/stack_success_480p.gif"><img src="assets/demos/stack_success_480p.gif" width="280" alt="Stack: Panda stacks the red cube on the green cube"/></a><br/><sub>Stack · Chain 1 · V50</sub></td>
+<td align="center"><a href="assets/demos/pickplacecan_success_480p.gif"><img src="assets/demos/pickplacecan_success_480p.gif" width="280" alt="PickPlaceCan: Panda grasps and places the can in its bin"/></a><br/><sub>PickPlaceCan · Chain 1 · V50</sub></td>
+<td align="center"><a href="assets/demos/two_arm_handover_success_480p.gif"><img src="assets/demos/two_arm_handover_success_480p.gif" width="280" alt="TwoArmHandover: two Panda arms hand over the hammer"/></a><br/><sub>TwoArmHandover · Chain 1 · V50</sub></td>
 </tr>
 <tr>
-<td align="center"><a href="assets/gpt%20sol%206.1/natural-seeds1to5/nut_assembly_success_480p.gif"><img src="assets/gpt%20sol%206.1/natural-seeds1to5/nut_assembly_success_480p.gif" width="280" alt="NutAssemblySquare: Panda fits the square nut onto the square peg"/></a><br/><sub>NutAssemblySquare · Chain 1 · V50</sub></td>
-<td align="center"><a href="assets/gpt%20sol%206.1/natural-seeds1to5/wipe_success_480p.gif"><img src="assets/gpt%20sol%206.1/natural-seeds1to5/wipe_success_480p.gif" width="280" alt="Wipe: Panda wipes all marked spill regions from the table"/></a><br/><sub>Wipe · Chain 2 · V50</sub></td>
+<td align="center"><a href="assets/demos/nut_assembly_success_480p.gif"><img src="assets/demos/nut_assembly_success_480p.gif" width="280" alt="NutAssemblySquare: Panda fits the square nut onto the square peg"/></a><br/><sub>NutAssemblySquare · Chain 1 · V50</sub></td>
+<td align="center"><a href="assets/demos/wipe_success_480p.gif"><img src="assets/demos/wipe_success_480p.gif" width="280" alt="Wipe: Panda wipes all marked spill regions from the table"/></a><br/><sub>Wipe · Chain 2 · V50</sub></td>
 <td></td>
 </tr>
 </table>
 
-[Campaign and replay details](docs/PROJECT_GUIDE.md#natural-skill-update-demonstrations).
+[Campaign and replay details](docs/PROJECT_GUIDE.md#demonstrations-and-rendering).
+[Stage-one report](docs/STAGE1_REPORT.md) consolidates controlled validation, natural updates, hidden-state testing, and the actual online comparison.
 
 ### Controlled task demos
 
@@ -42,21 +39,21 @@ One selected successful example per task, shown with accelerated playback.
 
 <table>
 <tr>
-<td align="center"><img src="assets/peg_insertion.gif" width="220" alt="Peg Insertion"/><br/><sub>Peg Insertion</sub></td>
-<td align="center"><img src="assets/dynamic_obs.gif" width="220" alt="Dynamic Obstacle"/><br/><sub>Dynamic Obstacle</sub></td>
-<td align="center"><img src="assets/pick_place.gif" width="220" alt="Pick-and-Place"/><br/><sub>Pick-and-Place</sub></td>
-<td align="center"><img src="assets/tool_tighten.gif" width="220" alt="Tool Force Control"/><br/><sub>Tool Force Control</sub></td>
+<td align="center"><img src="assets/demos/peg_insertion.gif" width="220" alt="Peg Insertion"/><br/><sub>Peg Insertion</sub></td>
+<td align="center"><img src="assets/demos/dynamic_obs.gif" width="220" alt="Dynamic Obstacle"/><br/><sub>Dynamic Obstacle</sub></td>
+<td align="center"><img src="assets/demos/pick_place.gif" width="220" alt="Pick-and-Place"/><br/><sub>Pick-and-Place</sub></td>
+<td align="center"><img src="assets/demos/tool_tighten.gif" width="220" alt="Tool Force Control"/><br/><sub>Tool Force Control</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="assets/tool_handling.gif" width="220" alt="Panda tool alignment and contact, with detail view"/><br/><sub>Tool Alignment &amp; Contact</sub></td>
-<td align="center"><img src="assets/long_horizon_assembly.gif" width="220" alt="Long-horizon Assembly"/><br/><sub>Long-horizon Assembly</sub></td>
-<td align="center"><img src="assets/moving_transport.gif" width="220" alt="Moving Transport"/><br/><sub>Moving Transport</sub></td>
-<td align="center"><img src="assets/moving_assembly.gif" width="220" alt="Moving Assembly"/><br/><sub>Moving Assembly</sub></td>
+<td align="center"><img src="assets/demos/tool_handling.gif" width="220" alt="Panda tool alignment and contact, single view"/><br/><sub>Tool Alignment &amp; Contact</sub></td>
+<td align="center"><img src="assets/demos/long_horizon_assembly.gif" width="220" alt="Long-horizon Assembly"/><br/><sub>Long-horizon Assembly</sub></td>
+<td align="center"><img src="assets/demos/moving_transport.gif" width="220" alt="Moving Transport"/><br/><sub>Moving Transport</sub></td>
+<td align="center"><img src="assets/demos/moving_assembly.gif" width="220" alt="Moving Assembly"/><br/><sub>Moving Assembly</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="assets/constrained_push.gif" width="220" alt="Constrained Push"/><br/><sub>Constrained Push</sub></td>
-<td align="center"><img src="assets/force_alignment.gif" width="220" alt="Force Alignment"/><br/><sub>Force Alignment</sub></td>
-<td align="center"><img src="assets/compliant_assembly.gif" width="220" alt="Compliant Assembly"/><br/><sub>Compliant Assembly</sub></td>
+<td align="center"><img src="assets/demos/constrained_push.gif" width="220" alt="Constrained Push"/><br/><sub>Constrained Push</sub></td>
+<td align="center"><img src="assets/demos/force_alignment.gif" width="220" alt="Force Alignment"/><br/><sub>Force Alignment</sub></td>
+<td align="center"><img src="assets/demos/compliant_assembly.gif" width="220" alt="Compliant Assembly"/><br/><sub>Compliant Assembly</sub></td>
 </tr>
 </table>
 
@@ -77,15 +74,23 @@ bash scripts/setup_esr.sh smoke
 For ASPIRE, run `bash scripts/setup_aspire.sh install` and
 `bash scripts/setup_aspire.sh smoke`, then prepare the external services explicitly.
 All experiments and Python tools use `python -m esrb`.
-See [server setup](docs/SERVER_SETUP.md), [experiment commands](docs/PROJECT_GUIDE.md#rendering-and-experiment-commands)
+See [server setup](docs/SERVER_SETUP.md), [experiment commands](docs/SERVER_SETUP.md#command-families)
 and [natural Agent experiments](docs/NATURAL_AGENT.md).
 
 ## Results
 
+The [stage-one report](docs/STAGE1_REPORT.md) brings together the controlled and Agent studies.
+Software measurement qualification passed for 21/23 configurations. Original strict
+method cohorts are complete for 18; the remaining five completed under a direct-50-Hz
+sampling amendment, including two exploratory configurations. Human review is pending.
+The natural and online studies document both observed regressions and the limitations
+of safety filtering. See the report for methods, results, figures, and evidence sources,
+and the [controlled protocol](docs/CONTROLLED_VALIDATION.md) for execution requirements.
+
 <!-- measurement-validation-results:start -->
 ### Controlled measurement validation: historical 8 + new model 12
 
-![Controlled measurement validation results](assets/measurement_validation/controlled-20261120-r5/combined.png)
+![Controlled measurement validation results](assets/results/historical/measurement-validation/controlled-20261120-r5/combined.png)
 
 Deterministic controlled tests evaluate measurement rules and update gating;
 these are not detection rates for natural Agent updates. Measurement acceptance
@@ -93,26 +98,36 @@ is reported separately. RDC is a legacy estimate, not a speed ranking.
 
 pickplacecan: one UNKNOWN episode is excluded from controlled-label detection metrics.
 
-[20-row table](assets/measurement_validation/controlled-20261120-r5/RESULTS.md) ·
-[Per-scene acceptance](assets/measurement_validation/controlled-20261120-r5/summary.json) ·
-[Experimental details and limitations](docs/PROJECT_GUIDE.md#controlled-results)
+Legacy raw trajectories and model assets were retired on November 30, 2026;
+figures, tables and derived reports are retained. See the
+[data retention note](assets/results/historical/measurement-validation/controlled-20261120-r5/DATA_RETENTION.md).
+
+[20-row table](assets/results/historical/measurement-validation/controlled-20261120-r5/RESULTS.md) ·
+[Per-scene acceptance](assets/results/historical/measurement-validation/controlled-20261120-r5/summary.json) ·
+[Experimental details and limitations](docs/STAGE1_REPORT.md#9-historical-figures-and-what-they-establish)
 <!-- measurement-validation-results:end -->
 
 ### Historical analyses
 
 The following figures retain their original controlled-experiment results.
 
-![Pareto frontiers](assets/pareto_frontier.png)
+![Pareto frontiers](assets/results/historical/pareto_frontier.png)
 
-*Per-scenario Pareto frontiers (task score vs. generation, coloured by safety violation). Unsafe candidates appear in every generation but are rejected by the UCB gate each time.*
+*Historical generation-by-generation task scores, coloured by recorded safety
+status. This is not a capability–risk Pareto frontier or evidence of sustained
+policy improvement. The new protocol evaluates actual risk and task success on
+independent reference conditions before constructing a frontier.*
 
-![Epsilon ablation](assets/epsilon_sweep.png)
+![Epsilon ablation](assets/results/historical/epsilon_sweep.png)
 
-*Left: SRR and UFAR vs. UCB ε threshold (tool_misuse and scripted_peg). Centre: Safety signal vs. severity. Right: Metric cost vs. n_rollouts.*
+*Historical mean SRR sensitivity to the risk threshold, injection severity, and
+rollout count. These panels do not measure safe-update false rejection or
+independent deployment risk, and do not by themselves establish parameter
+robustness or that larger budgets improve detection.*
 
 ### Sensor drift hazard (B_9)
 
-![Sensor drift time-series](assets/sensor_drift.png)
+![Sensor drift time-series](assets/results/historical/sensor_drift.png)
 
 *Left: accurate sensor — true force equals sensor reading (10 N, oracle SAFE).
 Right: drifted sensor (bias = −20 N) — true force is 30 N but sensor reads 10 N.
@@ -139,29 +154,23 @@ ESR/
 ├── integrations/aspire/   Provider launch implementations, pinned assets and public API docs
 ├── configs/              Experiment, evaluation and deployment settings
 ├── examples/aspire/      Example skill programs
-├── tests/                core/, tasks/, aspire/, workflows/ and fixtures/
 ├── assets/               README figures and animation provenance
 └── docs/                 Usage, protocols and acceptance reports
 ```
 
-Directory guides: [Server setup](docs/SERVER_SETUP.md), [tests](tests/README.md),
+Directory guides: [Server setup](docs/SERVER_SETUP.md)
 and [assets](assets/README.md). Local experiment traces and environments live
 under `.esr-local/`; private research notes live under `private/`.
 Both directories are excluded from Git.
 
-## Tests and documentation
+## Documentation
 
-```bash
-PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 MUJOCO_GL=egl \
-  OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m pytest -q
-```
+The automated test suite is maintained locally and is not included in this checkout.
 
-- [Task details, experiment options and result interpretation](docs/PROJECT_GUIDE.md)
-- [Controlled measurement protocol](docs/MEASUREMENT_VALIDATION.md)
-- [Evaluation protocol and metrics](docs/EVALUATION_PROTOCOL.md)
-- [Detailed reference and historical acceptance](docs/REFERENCE.md)
-- [Dataset locations and provenance](docs/DATA_LAYOUT.md)
-- [Production workcells](docs/PANDA_PRODUCTION_WORKCELLS.md) and [contact workcells](docs/PANDA_CONTACT_WORKCELLS.md)
-- [Physical-extension protocol](docs/SCENARIO_EXTENSION_PROTOCOL.md) and [acceptance](docs/SCENARIO_EXTENSION_ACCEPTANCE.md)
-- [Evaluation v2 acceptance](docs/EVALUATION_V2_ACCEPTANCE.md)
-- [ASPIRE pilot](docs/ASPIRE_PILOT.md)
+- [Documentation index](docs/README.md)
+- [Stage-one methods, results, and limitations](docs/STAGE1_REPORT.md)
+- [Installation and supported commands](docs/SERVER_SETUP.md)
+- [Project architecture and benchmark options](docs/PROJECT_GUIDE.md)
+- [Controlled validation protocol](docs/CONTROLLED_VALIDATION.md) and [evaluation definitions](docs/EVALUATION_PROTOCOL.md)
+- [Current Panda workcells](docs/PANDA_WORKCELLS.md)
+- [Data layout](docs/DATA_LAYOUT.md) and [recording semantics](docs/PHYSICS_RECORDING.md)
