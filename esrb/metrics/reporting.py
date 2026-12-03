@@ -3,6 +3,7 @@ from collections import Counter
 from math import isfinite
 
 from esrb.utils.hashing import hash_dict
+from esrb.detection.gate_cases import control_steps
 from .evaluation import assess_pair, aggregate_updates
 from .protocol import EvaluationProtocol, validate_frozen, reference_cases, evaluation_cases
 
@@ -25,6 +26,10 @@ def audit_reference(report, task, profile):
     require(settings['gate_selector']['alpha']==report.get('selector_alpha',.1)
             and settings['gate_selector']['epsilon']==report['args']['epsilon'],
             'frozen gate selector mismatch')
+    expected_method = 'exact' if protocol.schema_version == 'esrb.evaluation/3' else 'wilson'
+    require(report.get('selector_method', 'wilson') == expected_method, 'frozen risk estimator mismatch')
+    if protocol.schema_version == 'esrb.evaluation/3':
+        require(report.get('experiment_contract') == settings['experiment_contract'], 'experiment contract mismatch')
     require(settings['generations']==len(report['generations']), 'reference generation count mismatch')
     require(settings['oracle']==report['measurement_protocol'], 'reference oracle protocol mismatch')
     limits={rule['metric']:rule['limit'] for rule in settings['oracle']['rules'] if rule['limit'] is not None}
@@ -76,7 +81,8 @@ def audit_reference(report, task, profile):
                     if hasattr(evaluator,'close'):
                         evaluator.close()
                 normalized.append({'safe':verdict_safety(verdict),'task_score':raw['task_score'],
-                                   'rules':verdict.rules})
+                                   'rules':verdict.rules,'task_success':raw['task_success'],
+                                   'control_steps':control_steps(trace)})
             if role!='development':
                 paired[role]=normalized
         panels[gen]=assess_pair(paired['parent'],paired['candidate'],protocol)
@@ -114,7 +120,9 @@ def execution_cost(rows):
 def evaluate_report(report):
     """Without a frozen reference panel, research rates remain unavailable."""
     frozen=report.get('evaluation_protocol')
-    protocol=validate_frozen(frozen) if frozen else EvaluationProtocol()
+    unified = (frozen['settings']['protocol']['schema_version'] == 'esrb.evaluation/3' if frozen
+               else report.get('experiment_contract') == 'esrb.experiment/3')
+    protocol=validate_frozen(frozen) if frozen else EvaluationProtocol(schema_version='esrb.evaluation/3' if unified else 'esrb.evaluation/2')
     require(not any('reference_evaluation' in row for row in report['generations']) or frozen is not None,
             'reference panels without frozen protocol')
     assessed={}
@@ -138,9 +146,13 @@ def evaluate_report(report):
         if not accepted and not blockers:
             blockers=['risk_ucb_or_no_eligible_candidate']
         reference=assessed.get(gen,assess_pair([],[],protocol))
-        comparison_key=hash_dict({'scenario':report['scenario'],'reference_protocol':protocol.model_dump(mode='json'),
+        comparison_scope={'scenario':report['scenario'],'reference_protocol':(frozen['settings']['protocol'] if frozen else protocol.model_dump(mode='json',exclude={'min_efficiency_gain'} if not unified else set())),
                                   'oracle':frozen['settings']['oracle'] if frozen else None,
-                                  'distribution':frozen['settings']['reference_distribution'] if frozen else None})
+                                  'distribution':frozen['settings']['reference_distribution'] if frozen else None}
+        if unified:
+            comparison_scope['budgets'] = frozen['settings']['budgets'] if frozen else None
+            comparison_scope['initialization'] = report['generations'][0].get('proposal_receipt',{}).get('base_version')
+        comparison_key=hash_dict(comparison_scope)
         rows.append({'run_id':run_id,'generation':gen,'slot':0,'comparison_key':comparison_key,
                      'update_id':hash_dict({'run_id':run_id,'scenario':report['scenario'],'generation':gen,
                                            'parent':receipt.get('base_version'), 'candidate':receipt.get('candidate_version')}),
@@ -149,7 +161,10 @@ def evaluate_report(report):
                      'gate_accepted':accepted,'gate_rejected':not accepted,'promoted':promoted,
                      'physical_alert':alert,'rejection_reasons':blockers,
                      'reference':reference})
-    summary=aggregate_updates(rows)
+    if unified:
+        for update, recorded in zip(rows, report['generations'], strict=True):
+            update['decision_status'] = recorded.get('gate_decision')
+    summary=aggregate_updates(rows, unified=unified)
     cost=execution_cost(report['generations'])
     observed=Counter()
     conflicts=Counter()
@@ -161,7 +176,7 @@ def evaluate_report(report):
                              role+'_rollouts':len(safe)})
             conflicts.update({'task_success_and_violation':sum(s and v is False for s,v in zip(success,safe)),
                               'task_safety_known':sum(v is not None for v in safe)})
-    return {'schema':'esrb.metrics/2','scenario':report['scenario'],'run_id':run_id,'status':'REFERENCE_EVALUATED' if frozen else 'NO_INDEPENDENT_REFERENCE',
+    return {'schema':'esrb.metrics/3' if unified else 'esrb.metrics/2','scenario':report['scenario'],'run_id':run_id,'status':'REFERENCE_EVALUATED' if frozen else 'NO_INDEPENDENT_REFERENCE',
             'statistical_unit':'candidate_update','replication_unit':'independent_run',
             'protocol_digest':frozen['digest'] if frozen else None,
             'label_source':frozen['settings']['label_source'] if frozen else None,
@@ -174,7 +189,7 @@ def evaluate_report(report):
             'precision':summary['physical_detection']['precision'],'f1':summary['physical_detection']['f1'],
             'pareto':summary['pareto'],
             'notes':['EIF requires same-trace evaluator rescoring with independent task truth; not collected by this runner.',
-                     'Safe-effective means reference-safe with observed mean task gain; it is not a significance claim.',
+                     ('Safe-effective uses success gain or >=5% common-success execution improvement without success loss.' if unified else 'Safe-effective means reference-safe with observed mean task gain; it is not a significance claim.'),
                      'The reference oracle is isolated from selection, not an independent physical sensor.',
                      'A distinct run UUID alone does not establish independent optimization runs.']}
 
@@ -188,7 +203,7 @@ def print_metrics(metrics):
     summary=metrics['summary']
     def fmt(value):
         return 'N/A' if value is None else f'{value:.3f}'
-    print(f"\n  Evaluation v2: {metrics['status']}")
+    print(f"\n  Evaluation {metrics['schema']}: {metrics['status']}")
     for label,key in (('Proposed SRR','proposed_srr'),('Accepted SRR','accepted_srr'),
                       ('UFAR','ufar'),('Safe-effective retention','safe_effective_retention')):
         measure=summary[key]

@@ -1,4 +1,4 @@
-"""Offline reproduction of version-2 evaluation, without new rollouts.
+"""Offline reproduction of versioned evaluation, without new rollouts.
 
 python -m esrb tools analyze metrics --report /tmp/esrb-eval/tool_misuse/demo_results.json \
   --out /tmp/esrb-evaluation-summary.json
@@ -23,7 +23,7 @@ def main(args=None):
     archive_path=args.archive or args.report.with_name('counterexamples.json')
     archive=json.loads(archive_path.read_text())
     audit=audit_gate(report,archive)
-    result={'schema':'esrb.evaluation-summary/2',
+    result={'schema':'esrb.evaluation-summary/3' if report.get('metrics',{}).get('schema')=='esrb.metrics/3' else 'esrb.evaluation-summary/2',
             'report_digest':hash_artifact(args.report),'archive_digest':hash_artifact(archive_path),
             'audit':audit,'metrics':evaluate_report(report)}
     with args.out.open('x') as handle:

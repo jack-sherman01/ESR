@@ -56,6 +56,7 @@ def source_files():
              REPO / 'esrb/backends/aspire/wipe_tool_mapping.py', REPO / 'esrb/backends/aspire/pickup_can_registry.py']
     for pattern in ['esrb/runtime/natural*.py', 'esrb/runtime/{io,paths,process,submissions}.py',
                     'esrb/backends/aspire/capture/raw.py', 'esrb/backends/aspire/episodes/natural.py',
+                    'esrb/measurement/retention.py', 'esrb/measurement/npz_storage.py',
                     'experiments/aspire/natural*.py', 'experiments/aspire/scenes/*.py']:
         if '{' not in pattern:
             files.extend(REPO.glob(pattern))
@@ -88,6 +89,7 @@ def initialize(root, scene, *, model='gpt-6.1-sol', budget=50, ik_url='http://12
     protocol = {'schema': 'esrb.natural/1', 'chain_id': str(uuid.uuid4()), 'chain_index': chain,
         'scene': scene.document(), 'seeds': seeds, 'candidate_budget': budget, 'model': model,
         'selection': 'task-only-all-development-cases', 'capture': 'raw-only',
+        'physics_record_hz': 50,
         'max_control_steps': 2000 if scene.prefix == 'handover' else 1000,
         'physics_timestep_s': .002, 'control_frequency_hz': 20,
         'camera_width': 192 if scene.prefix == 'handover' else 128,
@@ -344,6 +346,7 @@ class Scheduler:
                 'output': str(execution), 'ik_service_url': protocol['ik_service_url'],
                 'max_control_steps': protocol['max_control_steps'], 'camera_width': protocol['camera_width'],
                 'camera_height': protocol['camera_height'], 'video_stride': protocol['video_stride'],
+                'physics_record_hz': protocol.get('physics_record_hz'),
                 'expected_initial_state_id': read(reference)['initial_state_id'] if reference.exists() else None}
             request_path = execution.parent / 'request.json'; save(request_path, request)
             env = os.environ.copy()

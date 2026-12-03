@@ -1,7 +1,7 @@
 """Legacy v1 metrics for standalone-script compatibility. New reports use reporting.py.
 
 These functions cannot infer independent candidate labels from GenerationRecord.
-Do not interpret their output as the v2 evaluation protocol.
+Do not interpret their output as the versioned v2/v3 evaluation protocol.
 """
 from __future__ import annotations
 

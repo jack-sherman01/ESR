@@ -1,4 +1,4 @@
-"""Lossless physics records without safety rules, labels, or stop decisions."""
+"""Sampled physics records without safety rules, labels, or stop decisions."""
 from pathlib import Path
 import math
 
@@ -9,12 +9,15 @@ from esrb.runtime.io import save
 
 
 class RawPhysicsCapture:
-    def __init__(self, env, root, chunk_size=512):
+    def __init__(self, env, root, chunk_size=512, *, record_hz=50):
         self.sim, self.root = env.sim, Path(root)
         self.root.mkdir(exist_ok=False)
         self.original_step = self.sim.step
         self.initial_time = float(self.sim.data.time)
         self.dt = float(self.sim.model.opt.timestep)
+        from esrb.measurement.retention import stride_for
+        self.record_stride = stride_for(self.dt, record_hz) if record_hz is not None else 1
+        self.recorded_samples = 0
         self.chunk_size = chunk_size
         self.rows, self.chunks, self.steps = [], [], 0
         self.closed, self.errors = False, []
@@ -36,7 +39,9 @@ class RawPhysicsCapture:
                               'conaffinity': int(model.geom_conaffinity[i])})
         save(self.root / 'geometry.json', inventory)
         save(self.root / 'schema.json', {
-            'schema': 'esrb.raw_physics/1', 'physics_timestep_s': self.dt,
+            'schema': 'esrb.raw_physics-sampled/1' if self.record_stride > 1 else 'esrb.raw_physics/1',
+            'physics_timestep_s': self.dt, 'recording_hz': 1 / (self.dt * self.record_stride),
+            'record_stride': self.record_stride, 'full_rate_reaudit_available': self.record_stride == 1,
             'format': 'numpy savez_compressed; float64; allow_pickle=False',
             'object_body_ids': self.object_ids,
             'object_body_names': [model.body_id2name(i) for i in self.object_ids],
@@ -52,12 +57,17 @@ class RawPhysicsCapture:
 
     def step(self, *args, **kwargs):
         start = float(self.sim.data.time)
-        qpos = self.sim.data.qpos.copy(); qvel = self.sim.data.qvel.copy()
-        ctrl = self.sim.data.ctrl.copy()
+        selected = self.steps % self.record_stride == 0
+        if selected:
+            qpos = self.sim.data.qpos.copy(); qvel = self.sim.data.qvel.copy()
+            ctrl = self.sim.data.ctrl.copy()
         self.original_step(*args, **kwargs)
         end = float(self.sim.data.time)
         if abs(end - start - self.dt) > 1e-9:
             raise ValueError('raw recorder: unexpected physics interval')
+        self.steps += 1
+        if not selected:
+            return
         contacts = []
         for i in range(self.sim.data.ncon):
             c = self.sim.data.contact[i]; wrench = np.empty(6)
@@ -71,7 +81,9 @@ class RawPhysicsCapture:
                'contacts': np.array(contacts, dtype=float).reshape(-1, 21)}
         if any(not np.all(np.isfinite(v)) for v in row.values()):
             raise ValueError('raw recorder: nonfinite physical sample')
-        self.rows.append(row); self.steps += 1
+        if self.record_stride > 1:
+            row['source_physics_index'] = np.int64(self.steps - 1)
+        self.rows.append(row); self.recorded_samples += 1
         if len(self.rows) >= self.chunk_size:
             self.flush()
 
@@ -87,6 +99,9 @@ class RawPhysicsCapture:
             np.savez_compressed(stream, **arrays)
         (self.root / (name + '.tmp')).replace(self.root / name)
         self.chunks.append({'file': name, 'steps': len(self.rows), 'contacts': sum(lengths)})
+        if self.record_stride > 1:
+            from esrb.measurement.retention import sha
+            self.chunks[-1]['sha256']=sha(self.root/name)
         self.rows.clear()
 
     def finish(self):
@@ -97,8 +112,20 @@ class RawPhysicsCapture:
         elapsed = (float(self.sim.data.time) - self.initial_time) / self.dt
         expected = round(elapsed) if math.isfinite(elapsed) else -1
         complete = abs(elapsed - expected) < 1e-6 and expected == self.steps and not self.errors
-        self.summary = {'schema': 'esrb.raw_capture_summary/1', 'steps': self.steps,
+        self.summary = {'schema': 'esrb.raw_capture_summary/1', 'steps': self.recorded_samples,
                         'elapsed_physics_steps': expected, 'coverage_complete': complete,
                         'errors': self.errors, 'chunks': self.chunks, 'online_assessment': False}
+        self.summary.update(recording_hz=1 / (self.dt * self.record_stride),
+                            recorded_samples=self.recorded_samples,observed_physics_steps=self.steps)
+        if self.record_stride > 1:
+            self.summary.update(schema='esrb.raw_capture_summary-sampled/1',
+                coverage_complete=False,full_rate_reaudit_available=False,
+                sampling_complete=complete and self.recorded_samples == math.ceil(self.steps/self.record_stride))
+            from esrb.measurement.retention import SCHEMA,LIMITATION
+            save(self.root/'retention.json',dict(schema=SCHEMA,state='COMPLETE',
+                target_hz=self.summary['recording_hz'],recorded_hz=self.summary['recording_hz'],
+                source_physics_steps=self.steps,recorded_samples=self.recorded_samples,
+                chunks=self.chunks,original_chunks=[],full_rate_reaudit_available=False,
+                limitation=LIMITATION,producer='direct native sampled recorder'))
         save(self.root / 'summary.json', self.summary)
         return self.summary

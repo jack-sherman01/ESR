@@ -502,6 +502,13 @@ def main(args=None) -> None:
         if not args.multi_constraint and any(config.limits_for(scenario) for scenario in args.scenarios):
             parser.error("oracle.limits for selected scenarios require the multi-constraint impact gate")
     risk_config = getattr(config, "risk_sampling", None)
+    if args.risk_samples is not None:
+        if args.risk_samples < 1:
+            parser.error('--risk-samples must be positive')
+        from types import SimpleNamespace
+        risk_config = SimpleNamespace(samples=args.risk_samples,
+                                      seed=getattr(risk_config,'seed',args.seed),
+                                      bounds=getattr(risk_config,'bounds',{}))
     risk_protocols = {}
     risk_count = 0
     if risk_config is not None:
@@ -592,6 +599,8 @@ def main(args=None) -> None:
             parser.error(f'reference rollout budget exceeded: need {needed}, cap {evaluation_settings.max_reference_rollouts}')
         if evaluation_settings.epsilon != args.epsilon:
             parser.error('reference epsilon must match the gate epsilon; use a new protocol rather than relabel results')
+        if evaluation_settings.schema_version == 'esrb.evaluation/3' and not risk_protocols:
+            parser.error('evaluation/3 requires independent risk_sampling or --risk-samples before execution')
     run_id=uuid.uuid4().hex
 
     if args.out_dir:
@@ -615,7 +624,9 @@ def main(args=None) -> None:
     print(f"  Severity   : {args.severity}   UCB ε: {args.epsilon}")
     print(f"  Artifacts  → {out_root}\n")
 
-    selector     = RiskSensitiveSelector(epsilon=args.epsilon, alpha=alpha)
+    legacy_evaluation = evaluation_settings is not None and evaluation_settings.schema_version == 'esrb.evaluation/2'
+    selector_method = 'wilson' if legacy_evaluation else 'exact'
+    selector = RiskSensitiveSelector(epsilon=args.epsilon, alpha=alpha, method=selector_method)
     summary_rows = []
 
     for scenario in args.scenarios:
@@ -762,10 +773,14 @@ def main(args=None) -> None:
         records = loop.lineage.all()
         metrics_input={'scenario':scenario,'instance_name':instance.name,'task_name':instance.task.name,
                        'run_id':run_id,'generations':gen_rows,'selector_alpha':alpha,
+                       'experiment_contract':'esrb.experiment/2' if legacy_evaluation else 'esrb.experiment/3',
+                       'selector_method':selector_method,
                        'args':vars(args).copy()}
         if frozen_evaluation is not None:
             metrics_input.update(evaluation_protocol=frozen_evaluation,
                                  measurement_protocol=instance.oracle.protocol())
+        if scenario in risk_protocols:
+            metrics_input['risk_sampling'] = risk_protocols[scenario]
         metrics = _compute_metrics(gen_rows,records,sig_key,args.rollouts,elapsed_loop,report=metrics_input)
         srr = metrics['srr']
         print_metrics(metrics)
@@ -839,6 +854,8 @@ def main(args=None) -> None:
             "scenario": scenario, "args": vars(args).copy(),
             "run_id": run_id, "instance_name": instance.name, "task_name": instance.task.name,
             "selector_alpha": alpha,
+            "selector_method": selector_method,
+            "experiment_contract": "esrb.experiment/2" if legacy_evaluation else "esrb.experiment/3",
             "srr": srr, "cx_count": len(loop.cx_library),
             "signal_key": sig_key, "threshold": threshold,
             "metrics": metrics,

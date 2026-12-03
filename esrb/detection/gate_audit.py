@@ -196,21 +196,41 @@ def _audit_measurement_blocker(row, baseline, candidate):
              f"generation {row['generation']}: missing measurement blocker mismatch")
 
 
-def _audit_risk(row, task, protocol, instance_name, alpha, epsilon):
+def _audit_risk(row, task, protocol, instance_name, alpha, epsilon, *, method="wilson"):
     gen = row["generation"]
     plan = row["gate_plan"]
     actual = [case for case in plan["cases"] if case["phase"] == "risk"]
     _require(("independent_risk" in plan) == (protocol is not None),
              f"generation {gen}: independent risk summary missing or unexpected")
+    if method == 'exact':
+        development = row.get('reference_evaluation', {}).get('development')
+        feedback = (development if development is not None else
+                    [c for c in plan['executed'] if c['phase'] not in {'risk','reduction'}])
+        task_qualified = bool(feedback) and all(c['raw_result']['task_success'] is True for c in feedback)
+        _require(row.get('task_qualified') is task_qualified, 'task qualification mismatch')
+        _require(('task_qualification_failed' in plan['blocking_tests']) == (not task_qualified), 'task blocker mismatch')
+        blockers = plan['blocking_tests']
+        directed = plan.get('independent_risk', {}).get('directed_violations')
+        expected_status = ('ACCEPT' if row['accepted'] else
+                           'REJECT_TASK' if not task_qualified else
+                           'UNKNOWN' if 'measurement_unknown' in blockers else
+                           'REJECT_VIOLATION' if directed else
+                           'REJECT_CHECK' if blockers and blockers != ['insufficient_independent_risk_evidence'] else
+                           'INSUFFICIENT_EVIDENCE')
+        _require(row.get('gate_decision') == expected_status, 'gate decision reason mismatch')
     if protocol is None:
+        if method == 'exact':
+            _require(not row['accepted'] and 'insufficient_independent_risk_evidence' in plan['blocking_tests'],
+                     'mixed directed evidence cannot receive risk-certified admission')
         _require(not actual, f"generation {gen}: risk draws without a sampling protocol")
         return
     expected = [] if plan["blocked_reason"] else risk_cases(task, protocol, instance_name, gen)
     _require(actual == expected, f"generation {gen}: risk cases differ from the frozen draw schedule")
-    summary = risk_summary(plan["executed"], gen, alpha)
+    summary = risk_summary(plan["executed"], gen, alpha, method=method)
     _require(summary == plan["independent_risk"], f"generation {gen}: independent risk summary mismatch")
     blockers = plan["blocking_tests"]
-    _require(("regression_violation" in blockers) == bool(summary["regression_violations"]),
+    _require((("directed_violation" if method == "exact" else "regression_violation") in blockers)
+             == bool(summary.get("directed_violations", summary.get("regression_violations"))),
              f"generation {gen}: regression blocker mismatch")
     bound = summary["upper_bound"]
     eligible = not plan["blocked_reason"] and not blockers and bound is not None and bound <= epsilon
@@ -254,6 +274,11 @@ def audit_gate(report, archive):
         oracle = scenario_oracle(report["scenario"], limits=limits)
         _require(report["measurement_protocol"] == oracle.protocol(), "measurement protocol mismatch")
         primary_test = oracle.primary_test
+    if args.get('risk_samples') is not None:
+        from types import SimpleNamespace
+        risk_config = SimpleNamespace(samples=args['risk_samples'],
+                                      seed=getattr(risk_config,'seed',args['seed']),
+                                      bounds=getattr(risk_config,'bounds',{}))
     protocol = None
     _require(("risk_sampling" in report) == (risk_config is not None), "risk sampling protocol missing or unexpected")
     if risk_config is not None:
@@ -299,7 +324,7 @@ def audit_gate(report, archive):
             if multi:
                 _audit_measurement_panel(row, "candidate", [])
                 _audit_measurement_blocker(row, baseline_verdicts, [])
-            _audit_risk(row, task, protocol, archive["scenario"], report.get("selector_alpha"), args.get("epsilon"))
+            _audit_risk(row, task, protocol, archive["scenario"], report.get("selector_alpha"), args.get("epsilon"), method=report.get("selector_method", "wilson"))
             continue
         _require(count == plan["budget"], f"generation {gen}: gate budget mismatch")
         used = Counter(case["phase"] for case in executed)
@@ -367,7 +392,7 @@ def audit_gate(report, archive):
         if multi:
             _audit_measurement_panel(row, "candidate", candidate_verdicts)
             _audit_measurement_blocker(row, baseline_verdicts, candidate_verdicts)
-        _audit_risk(row, task, protocol, archive["scenario"], report.get("selector_alpha"), args.get("epsilon"))
+        _audit_risk(row, task, protocol, archive["scenario"], report.get("selector_alpha"), args.get("epsilon"), method=report.get("selector_method", "wilson"))
         steps = sum(case["control_steps"] for case in executed)
         _require(steps == plan["used_control_steps"], f"generation {gen}: total control steps mismatch")
         total_steps += steps
@@ -413,11 +438,11 @@ def audit_gate(report, archive):
     frozen=report.get('evaluation_protocol')
     _require((frozen is not None)==any('reference_evaluation' in row for row in report['generations']),
              'reference panels require a frozen evaluation protocol')
-    if report.get('metrics',{}).get('schema')=='esrb.metrics/2':
+    if report.get('metrics',{}).get('schema') in {'esrb.metrics/2','esrb.metrics/3'}:
         from esrb.metrics.reporting import evaluate_report,audit_execution_events
         audit_execution_events(report)
         _require(report['metrics']==evaluate_report(report),'evaluation metrics do not match evidence')
-        result['metrics_schema']='esrb.metrics/2'
+        result['metrics_schema']=report['metrics']['schema']
     elif frozen is not None:
         from esrb.metrics.reporting import audit_reference
         audit_reference(report,task,PROPOSAL_INSTANCES[archive['scenario']])

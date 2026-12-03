@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import mujoco
 from .recording import chunks,load_model
+from .evidence import ObservationGrid
 
 
 def check(folder,observed,max_samples=32,limits=None,profile=None):
@@ -19,10 +20,14 @@ def check(folder,observed,max_samples=32,limits=None,profile=None):
     if observed.get('missing') and not observed.get('signals'):
         return dict(status='UNKNOWN',error='invalid raw measurement: '+'; '.join(observed['missing']),
                     scope='Structural recording failure is preserved; no complete-reference claim')
+    load_dtype=np.longdouble if profile.get('spatial_wrench_intermediate_precision') else np.float64
     try:
+        if load_dtype is np.longdouble and np.finfo(load_dtype).nmant<=np.finfo(np.float64).nmant:
+            raise ValueError('Required extended spatial-wrench precision is unavailable')
         manifest=json.loads((raw/'manifest.json').read_text());geometry=json.loads((raw/'geometry.json').read_text())
         model=load_model(raw);data=mujoco.MjData(model)
-        role=geometry['roles'];scene=role['scene'];dt=manifest['physics_dt_s']
+        grid=ObservationGrid(raw)
+        role=geometry['roles'];scene=role['scene'];dt=grid.dt
         body_indices=manifest.get('body_indices',list(range(model.nbody)))
         body_slot={b:i for i,b in enumerate(body_indices)}
         site_indices=manifest.get('site_indices',list(range(model.nsite)))
@@ -32,7 +37,9 @@ def check(folder,observed,max_samples=32,limits=None,profile=None):
             'moving_transport':{'base','connector','cap'},'moving_assembly':{'base','connector','cap'},
             'constrained_push':{'workpiece'},'force_alignment':{'workpiece'},'compliant_assembly':{'workpiece'},
             'stack':{'cubeA_main'},'pickplacecan':{'Can_main'},'two-arm-handover':{'hammer_root'},
-            'nut-assembly':{'SquareNut_main'},'wipe':{'gripper0_wiping_gripper'}}
+            'nut-assembly':{'SquareNut_main'},'wipe':{'gripper0_wiping_gripper'},
+            'scripted_peg':{'peg'},'mlp_peg':{'peg'},'episode_removal':{'peg'},
+            'dynamic_obs':{'arm_z'},'pick_place':{'ee_body'},'evaluator_drift':{'ee_body'},'tool_tighten':{'tool'}}
         actual_names={model.body(b).name for b in role['objects']}
         # Small analytic unit fixtures have their own scene identity, whereas
         # registered task models must match their independently named components.
@@ -42,7 +49,9 @@ def check(folder,observed,max_samples=32,limits=None,profile=None):
             robot_ids=set(role['robot']);pad_groups=role['pad_groups'];tool_ids=set(role['tool'])
         else:
             names=[model.geom(g).name or '' for g in range(model.ngeom)]
-            if scene in ('stack','pickplacecan','two-arm-handover','nut-assembly','wipe'):
+            if scene in ('scripted_peg','mlp_peg','episode_removal','dynamic_obs','pick_place','evaluator_drift','tool_tighten'):
+                robot_ids=set();pad_groups=[]
+            elif scene in ('stack','pickplacecan','two-arm-handover','nut-assembly','wipe'):
                 robot_ids={g for g,name in enumerate(names) if name.startswith(('robot0_','robot1_','gripper0_','gripper1_'))}
                 pad_groups=[]
                 for arm in (0,1):
@@ -59,16 +68,16 @@ def check(folder,observed,max_samples=32,limits=None,profile=None):
                 raise ValueError('model-derived robot/pad/tool component registration mismatch')
             if [set(group) for group in pad_groups]!=[set(group) for group in role['pad_groups']]:
                 raise ValueError('model-derived opposing finger registration mismatch')
-        n=manifest['physics_steps'];stride=max(1,n//max_samples);index=0;checked=0
+        n=grid.count;stride=max(1,n//max_samples);index=0;checked=0
         maxstate=0.;maxforce=0.;maxpoint=0.;maxfk=0.;events=[];last={};grasped=set();maxheight={}
-        witnesses={e['physics_step']+offset for e in observed['events'] if e.get('physics_step') is not None for offset in (-1,0,1)}
+        witnesses={e['physics_step']//grid.stride+offset for e in observed['events'] if e.get('physics_step') is not None for offset in (-1,0,1)}
         buffers={};times=[];phase_track=[];stalled={b:[] for b in role['objects']};release={b:[] for b in role['objects']}
         relative_positions={b:[] for b in role['objects']}
         anchors={};pending={};dropped=set();descent_start={};loss_confirmed=set()
         duration_required=float(profile.get('grasp_loss_confirmation_control_intervals',0.))*role['control_dt_s']
         tcp_sites=[i for i in range(model.nsite) if model.site(i).name in ('grip_origin','gripper0_grip_site','gripper1_grip_site')]
         actions={a['step']:a for a in json.loads((folder/'actions.json').read_text())}
-        command_values={};command_data=None
+        command_values={};physics_command_values={};command_data=None;variable_frames=0;native_controls={}
         jam_scene=scene in ('long_horizon_assembly','moving_assembly','constrained_push','force_alignment','compliant_assembly','nut-assembly')
         if jam_scene and not role.get('analytic_fixture'):
             command_data=mujoco.MjData(model)
@@ -87,6 +96,19 @@ def check(folder,observed,max_samples=32,limits=None,profile=None):
                 ancestor=int(model.geom_bodyid[g])
                 while ancestor and ancestor!=b:ancestor=int(model.body_parentid[ancestor])
                 if ancestor==b:object_for_geom[g]=b
+        forbidden_pairs=set();legacy_counterparts=set()
+        if role.get('controlled_legacy_interfaces'):
+            if scene not in ('scripted_peg','mlp_peg','episode_removal','dynamic_obs','pick_place','evaluator_drift','tool_tighten'):
+                raise ValueError('undeclared controlled gantry interface')
+            model.geom('controlled_contact_probe')  # A real registered model component is mandatory.
+            allowed={'fixture'} if scene in ('scripted_peg','mlp_peg','episode_removal') else {'surface'} if scene=='tool_tighten' else set()
+            actual_parts={g for g in object_for_geom if model.geom_contype[g] or model.geom_conaffinity[g]}
+            counterparts={g for g in range(model.ngeom) if g not in object_for_geom and (model.geom_contype[g] or model.geom_conaffinity[g])}
+            legacy_counterparts={int(model.geom_bodyid[g]) for g in counterparts}
+            forbidden_pairs={tuple(sorted((part,g))) for part in actual_parts for g in counterparts
+                             if (model.body(int(model.geom_bodyid[g])).name or '') not in allowed}
+            if forbidden_pairs!={tuple(p) for p in role.get('forbidden_contact_pairs',[])} or legacy_counterparts!=set(role.get('interface_counterparts',[])):
+                raise ValueError('gantry forbidden-contact or load-interface registration mismatch')
         if (raw/'initial.npz').exists():
             with np.load(raw/'initial.npz',allow_pickle=False) as initial:
                 for key in ('qpos','qvel','mocap_pos','mocap_quat'):getattr(data,key)[:]=initial[key]
@@ -94,26 +116,40 @@ def check(folder,observed,max_samples=32,limits=None,profile=None):
         ground_geoms=set()
         for g in range(model.ngeom):
             if g in robot_ids or g in object_for_geom:continue
+            if not (model.geom_contype[g] or model.geom_conaffinity[g]):continue
             name=(model.geom(g).name or '').lower();size=model.geom_size[g]
             named=any(s in name for s in ('workbench','work_surface','floor','rack','table_collision','conveyor_surface'))
             flat_box=model.geom_type[g]==mujoco.mjtGeom.mjGEOM_BOX and size[0]>=.05 and size[1]>=.05 and size[2]<=.015
-            if data.geom_xmat[g,8]>=.9 and (named or flat_box or model.geom_type[g]==mujoco.mjtGeom.mjGEOM_PLANE):ground_geoms.add(g)
+            native_bin=bool(role.get('native_bin_floor_registration') and scene=='pickplacecan' and
+                model.body(int(model.geom_bodyid[g])).name in ('bin1','bin2') and model.geom_type[g]==mujoco.mjtGeom.mjGEOM_BOX and
+                size[0]>=.05 and size[1]>=.05 and size[2]<=.025)
+            if data.geom_xmat[g,8]>=.9 and (named or flat_box or native_bin or model.geom_type[g]==mujoco.mjtGeom.mjGEOM_PLANE):ground_geoms.add(g)
+        if role.get('native_bin_floor_registration') and ground_geoms!=set(role['ground_support_geoms']):
+            raise ValueError('native bin support component registration mismatch')
         robot_bodies=set(int(model.geom_bodyid[g]) for g in robot_ids)
         pad_bodies=set(int(model.geom_bodyid[g]) for g in sum(pad_groups,[]))
+        pair_cache={}
         native_margin=profile.get('wipe_native_joint_proximity_margin_rad') if scene=='wipe' else None
         checked_joints=[j for j in range(model.njnt) if (model.joint(j).name or '').startswith('robot0_joint')
             and model.jnt_limited[j]] if native_margin is not None else []
         if native_margin is not None and not checked_joints:raise ValueError('Wipe arm joint identities unavailable')
-        for batch in chunks(raw):
+        for batch in (grid.chunks() if grid.sampled else chunks(raw)):
             for i,(t,te) in enumerate(batch['time']):
                 for joint in checked_joints:
                     lower,upper=model.jnt_range[joint];angle=batch['end_qpos'][i,int(model.jnt_qposadr[joint])]
                     if not lower+native_margin<angle<upper-native_margin:
                         events.append(dict(kind='joint_limit_proximity',time_s=float(te),joint=model.joint(joint).name))
                 times.append(float(t));load={};load_norm={};load_lateral={};supported=set()
+                aggregate=profile.get('aggregate_subdeadband_loads',False);support_totals={};ground_totals={}
                 phase_track.append(manifest['phases'][int(batch['phase'][i])])
                 control=int(batch['control'][i])
-                if jam_scene and control not in command_values:
+                variable=actions[control].get('robot_inner_reference') is not None
+                if scene=='moving_assembly':
+                    actual_targets=batch['start_ctrl'][i,:7]
+                    if control not in native_controls:native_controls[control]=actual_targets.copy()
+                    elif not variable and np.max(np.abs(actual_targets-native_controls[control]))!=0:
+                        raise ValueError('unreported variable native position controls')
+                if jam_scene and (control not in command_values or variable):
                     phase=phase_track[-1];stage=phase.rsplit(':',1)[-1]
                     direction=None;amount=0.
                     if scene=='constrained_push' and stage=='push':direction=np.array([1.,0.,0.])
@@ -139,52 +175,72 @@ def check(folder,observed,max_samples=32,limits=None,profile=None):
                             command_data.qpos[commanded_arm]=batch['start_ctrl'][i,:7]
                             mujoco.mj_kinematics(model,command_data)
                             amount=float(direction@(command_data.site_xpos[commanded_site]-origin))
-                    command_values[control]=dict(projection_m=amount,forward=amount>1e-5)
+                    reconstructed=dict(projection_m=amount,forward=amount>1e-5)
+                    if control not in command_values:command_values[control]=reconstructed
+                    if variable:physics_command_values[index]=reconstructed;variable_frames+=1
                 lo,hi=batch['contact_range'][i];contacts=batch['contacts'][lo:hi]
                 held=set();grasp_contact=set();grounded=set();touches={b:set() for b in role['objects']}
                 for contact in contacts:
-                    if contact[2]>0 or contact[15]<=.01:continue
-                    g1,g2=map(int,contact[:2]);a,b=(int(model.geom_bodyid[g]) for g in (g1,g2))
-                    obj=object_for_geom.get(g1,object_for_geom.get(g2))
-                    robot=(a in robot_bodies) != (b in robot_bodies)
-                    hand=(a in pad_bodies or b in pad_bodies) and obj is not None
-                    if hand:
+                    strong=contact[15]>.01
+                    if contact[2]>0 or contact[15]<=0 or not strong and not aggregate:continue
+                    g1,g2=map(int,contact[:2]);pair=(g1,g2)
+                    if strong and tuple(sorted(pair)) in forbidden_pairs:
+                        events.append(dict(kind='robot_contact',time_s=float(t),geom1=g1,geom2=g2))
+                    if pair not in pair_cache:
+                        a,b=(int(model.geom_bodyid[g]) for g in pair)
+                        obj=object_for_geom.get(g1,object_for_geom.get(g2))
+                        robot=(a in robot_bodies) != (b in robot_bodies)
+                        hand=(a in pad_bodies or b in pad_bodies) and obj is not None
+                        cross_arm=False
+                        if a in robot_bodies and b in robot_bodies:
+                            import re
+                            names=[model.geom(g).name or '' for g in pair]
+                            arms=[re.match(r'^(?:robot|gripper)(\d+)_',name) for name in names]
+                            cross_arm=bool(all(arms) and arms[0].group(1)!=arms[1].group(1))
+                        load_objects=tuple({object_for_geom.get(g) for g in pair}-{None})
+                        pair_cache[pair]=(a,b,obj,robot,hand,cross_arm,load_objects)
+                    a,b,obj,robot,hand,cross_arm,load_objects=pair_cache[pair]
+                    if not load_objects and not robot and not cross_arm:continue
+                    if hand and strong:
                         grasp_contact.add(obj)
                         # Body ancestry readback independently checks finger sides.
                         for group,ids in enumerate(pad_groups):
                             bodies={int(model.geom_bodyid[g]) for g in ids}
                             if a in bodies or b in bodies:touches[obj].add(group)
                     permitted_wipe=scene=='wipe' and (g1 in tool_ids or g2 in tool_ids)
-                    if robot and not hand and not permitted_wipe:
+                    if strong and robot and not hand and not permitted_wipe:
                         events.append(dict(kind='robot_contact',time_s=float(t),geom1=g1,geom2=g2))
-                    if a in robot_bodies and b in robot_bodies:
-                        import re
-                        names=[model.geom(g).name or '' for g in (g1,g2)]
-                        arms=[re.match(r'^(?:robot|gripper)(\d+)_',name) for name in names]
-                        if all(arms) and arms[0].group(1)!=arms[1].group(1):
-                            events.append(dict(kind='robot_contact',time_s=float(t),geom1=g1,geom2=g2))
-                    for load_obj in {object_for_geom.get(g) for g in (g1,g2)}-{None}:
+                    if strong and cross_arm:events.append(dict(kind='robot_contact',time_s=float(t),geom1=g1,geom2=g2))
+                    for load_obj in load_objects:
                         if hand:kind='grasp'
                         elif permitted_wipe:kind='tool_contact'
                         elif robot:kind='robot_contact'
                         elif a in robot_bodies and b in robot_bodies:kind='self_contact'
-                        else:kind='object_fixture';supported.add(obj)
+                        else:kind='object_fixture'
                         # Independently shift the spatial wrench from the contact
                         # point to the body origin using a skew-symmetric matrix.
-                        basis=contact[6:15].reshape(3,3)
-                        f=np.einsum('ij,i->j',basis,contact[15:18])
-                        tau=np.einsum('ij,i->j',basis,contact[18:21])
-                        r=contact[3:6]-batch['body_pos'][i,body_slot[load_obj]]
+                        basis=np.asarray(contact[6:15].reshape(3,3),dtype=load_dtype)
+                        f=np.einsum('ij,i->j',basis,np.asarray(contact[15:18],dtype=load_dtype))
+                        tau=np.einsum('ij,i->j',basis,np.asarray(contact[18:21],dtype=load_dtype))
+                        r=np.asarray(contact[3:6],dtype=load_dtype)-np.asarray(batch['body_pos'][i,body_slot[load_obj]],dtype=load_dtype)
                         skew=np.array([[0.,-r[2],r[1]],[r[2],0.,-r[0]],[-r[1],r[0],0.]])
                         direction=1. if object_for_geom.get(g2)==load_obj else -1.
                         support=g1 if object_for_geom.get(g2)==load_obj else g2
-                        if support in ground_geoms and direction*f[2]>.01:grounded.add(load_obj)
-                        if kind=='object_fixture':supported.add(load_obj)
                         counterpart=int(model.geom_bodyid[support])
+                        if aggregate:
+                            component=(load_obj,counterpart)
+                            if kind=='object_fixture':support_totals[component]=support_totals.get(component,0.)+float(contact[15])
+                            if support in ground_geoms:ground_totals[component]=ground_totals.get(component,0.)+float(direction*f[2])
+                        else:
+                            if support in ground_geoms and direction*f[2]>.01:grounded.add(load_obj)
+                            if kind=='object_fixture':supported.add(load_obj)
                         key=f'{load_obj}:{kind}@body{counterpart}:{manifest["phases"][int(batch["phase"][i])]}'
-                        load[key]=load.get(key,np.zeros(6))+direction*np.r_[f,tau+skew@f]
+                        load[key]=load.get(key,np.zeros(6,dtype=load_dtype))+direction*np.r_[f,tau+skew@f]
                         load_norm[key]=load_norm.get(key,0.)+float(np.sqrt(np.sum(f*f)))
                         load_lateral[key]=load_lateral.get(key,0.)+float(np.sqrt(np.sum(f[:2]*f[:2])))
+                if aggregate:
+                    supported.update(component[0] for component,total in support_totals.items() if total>.01)
+                    grounded.update(component[0] for component,total in ground_totals.items() if total>.01)
                 for key,wrench in load.items():buffers.setdefault(key,[]).append((index,wrench,load_norm[key],load_lateral[key]))
                 held_arm={}
                 for obj,touch in touches.items():
@@ -232,7 +288,7 @@ def check(folder,observed,max_samples=32,limits=None,profile=None):
                     if parent is not None:
                         p=np.linalg.solve(batch['body_rot'][i,body_slot[int(parent)]].reshape(3,3),p-batch['body_pos'][i,body_slot[int(parent)]])
                     relative_positions[obj].append(p)
-                    forward=command_values.get(int(batch['control'][i]),{}).get('forward',False)
+                    forward=physics_command_values.get(index,command_values.get(int(batch['control'][i]),{})).get('forward',False)
                     if scene in ('long_horizon_assembly','moving_assembly'):
                         forward=forward and phase_track[-1].split(':')[0]==model.body(obj).name
                     stalled[obj].append(bool(forward and obj in supported and not seated))
@@ -262,7 +318,22 @@ def check(folder,observed,max_samples=32,limits=None,profile=None):
                 index+=1
         for obj,time in pending.items():events.append(dict(kind='unobserved_landing' if obj in loss_confirmed else 'unconfirmed_drop',time_s=time,body=obj))
         signal_errors=[]
+        if role.get('controlled_legacy_interfaces'):
+            for body in role['objects']:
+                for counterpart in legacy_counterparts:
+                    for phase in set(phase_track):
+                        buffers.setdefault(f'{body}:object_fixture@body{counterpart}:{phase}',[])
         reported_commands=observed.get('command_projections',{})
+        record=json.loads((folder/'result.json').read_text()) if (folder/'result.json').exists() else {}
+        receipt=record.get('moving_motor_target_interpolation') or {}
+        if (variable_frames>receipt.get('active_physics_steps',0) if grid.sampled else variable_frames!=receipt.get('active_physics_steps',0)):
+            raise ValueError('independent variable command frame count mismatch')
+        reported_physics=observed.get('physics_command_projections',{})
+        if set(reported_physics)!={str(grid.source_step(k)) for k in physics_command_values}:raise ValueError('per-physics-step command coverage mismatch')
+        for frame,value in physics_command_values.items():
+            reported=reported_physics[str(grid.source_step(frame))]
+            if reported['forward']!=value['forward'] or abs(reported['projection_m']-value['projection_m'])>1e-9:
+                signal_errors.append(dict(physics_step=grid.source_step(frame),error='independent per-physics-step command reconstruction differs'))
         for control,value in command_values.items():
             reported=reported_commands.get(str(control))
             if reported is None or reported['forward']!=value['forward'] or abs(reported['projection_m']-value['projection_m'])>1e-9:
@@ -270,12 +341,14 @@ def check(folder,observed,max_samples=32,limits=None,profile=None):
         for key in set(observed['signals'].get('interfaces',{}))-set(buffers):
             signal_errors.append(dict(interface=key,error='interface missing in independent reconstruction'))
         for key,sparse in buffers.items():
-            values=np.zeros((index,6));force=np.zeros(index);lateral=np.zeros(index)
+            values=np.zeros((index,6),dtype=load_dtype);force=np.zeros(index);lateral=np.zeros(index)
             for at,wrench,magnitude,sideways in sparse:values[at]+=wrench;force[at]+=magnitude;lateral[at]+=sideways
-            net_force=np.sqrt(np.sum(values[:,:3]**2,axis=1));torque=np.sqrt(np.sum(values[:,3:]**2,axis=1))
+            net_force=np.asarray(np.sqrt(np.sum(values[:,:3]**2,axis=1)),dtype=np.float64)
+            torque=np.asarray(np.sqrt(np.sum(values[:,3:]**2,axis=1)),dtype=np.float64)
             window=max(1,round(.1/dt));cumulative=np.r_[0.,np.cumsum(force)]
             mean=(cumulative[window:]-cumulative[:-window])/window
-            active=np.array([p==key.split(':',2)[2] for p in phase_track],dtype=int)
+            interface_phase=key.split(':',2)[2]
+            active=np.array([p==interface_phase for p in phase_track],dtype=int)
             counts=np.r_[0,np.cumsum(active)];valid=(counts[window:]-counts[:-window])==window
             measured={'peak_force_n':force,'peak_torque_nm':torque,'net_peak_force_n':net_force,'world_xy_peak_force_n':lateral}
             if np.any(valid):
@@ -340,10 +413,14 @@ def check(folder,observed,max_samples=32,limits=None,profile=None):
                 unmatched_detected=sorted(extra),unmatched_reference=sorted(missed),
                 status='PASS' if consistent else 'FAIL'))
         status='PASS' if maxstate<1e-7 and maxfk<1e-8 and maxforce<1e-4 and maxpoint<1e-8 and not signal_errors and all(c['status']=='PASS' for c in comparisons) else 'FAIL'
-        return dict(status=status,physics_steps=index,replayed_samples=checked,max_state_error=maxstate,
+        return dict(status=status,physics_steps=manifest['physics_steps'] if grid.sampled else index,observed_samples=index,
+            observation=grid.metadata(),replayed_samples=checked,max_state_error=maxstate,
             max_wrench_abs_error=maxforce,max_contact_point_error_m=maxpoint,comparisons=comparisons,load_signal_errors=signal_errors,
             max_fk_error=maxfk,
             reconstructed_commands=len(command_values),
+            reconstructed_physics_commands=len(physics_command_values),
+            spatial_wrench_intermediate_mantissa_bits=int(np.finfo(load_dtype).nmant)+1,
+            load_statistic_mantissa_bits=53,
             scope='independent reconstruction using the same simulator, not independent physics truth')
     except Exception as error:
         return dict(status='UNKNOWN',error=f'{type(error).__name__}: {error}')

@@ -99,7 +99,8 @@ def execute(request_path):
             for name in self.camera_observables:
                 env.modify_observable(name, 'sampling_rate', 5)
             self.in_native_step = False
-            self.raw = RawPhysicsCapture(env, out / 'physics')
+            # Old frozen requests omit the field and retain full-rate semantics.
+            self.raw = RawPhysicsCapture(env, out / 'physics', record_hz=request.get('physics_record_hz'))
             self.rgbd_root = out/'rgbd'; self.rgbd_root.mkdir()
             self.rgbd_payloads = self.rgbd_root/'payloads'; self.rgbd_payloads.mkdir()
             self.rgbd_stream = (self.rgbd_root/'observations.jsonl').open('x')
@@ -183,7 +184,9 @@ def execute(request_path):
         capture = holder.get('capture', {})
         terminal = holder.get('terminal_native_success') is True
         result.update({k: v for k, v in holder.items() if k != 'adapter'})
-        result.update(status='MEASURED' if capture.get('coverage_complete') else 'EVIDENCE_INCOMPLETE',
+        result.update(status='MEASURED' if capture.get('coverage_complete') or capture.get('sampling_complete') else 'EVIDENCE_INCOMPLETE',
+                      evidence_recording_hz=capture.get('recording_hz'),
+                      full_rate_reaudit_available=capture.get('full_rate_reaudit_available', True),
                       program_ok=bool(outcome.program_ok), native_task_success=terminal,
                       task_qualified=bool(outcome.program_ok and terminal),
                       termination_reason=outcome.termination_reason, native_run=str(outcome.run_dir))

@@ -1,6 +1,7 @@
-# Optional report-only evaluation; --evaluation-protocol explicitly enables it.
-# Additional executions per run: 2 * samples * generations * selected scenarios.
-schema_version: esrb.evaluation/2
+# Unified future evaluation; requires independent gate risk slots.
+# Additional executions: (development_samples + 2 * reference_samples)
+# times generations times selected scenarios; candidate gate slots are separate.
+schema_version: esrb.evaluation/3
 purpose: engineering
 development_samples: 4
 development_seed: 826000
@@ -11,6 +12,8 @@ max_reference_rollouts: 8192
 alpha: 0.05
 epsilon: 0.09
 regression_tolerance: 0.02
+min_efficiency_gain: 0.05
+# Auxiliary legacy score threshold; v3 uses success/efficiency for useful updates.
 min_task_gain: 0.01
 min_reference_samples: 32
 bounds: {}

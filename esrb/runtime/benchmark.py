@@ -205,6 +205,10 @@ def run_loop(instance, agent, selector, severity, n_rollouts, *,
                 and frozen_settings['gate_selector']['epsilon']==selector.epsilon
                 and frozen_settings['gate_selector']['alpha']==selector.alpha,
                 'runtime differs from frozen evaluation protocol')
+    unified = getattr(selector, 'method', 'exact') == 'exact'
+    if evaluation_protocol is not None:
+        require(unified == (evaluation_protocol['settings']['gate_selector']['method'] == 'clopper_pearson_upper'),
+                'runtime risk estimator differs from frozen evaluation protocol')
     multi = instance.oracle if isinstance(instance.oracle, MultiConstraintOracle) else None
     if risk_protocol is not None and multi is None:
         raise ValueError("independent risk sampling requires the multi-constraint impact gate")
@@ -378,17 +382,30 @@ def run_loop(instance, agent, selector, severity, n_rollouts, *,
         risk_results = feedback_results
         independent_risk = None
         if risk_protocol is not None:
-            independent_risk = risk_summary(executed, gen, selector.alpha)
+            independent_risk = risk_summary(executed, gen, selector.alpha, method=selector.method)
             risk_results = [
                 result for case, result in zip(plan["cases"], cand_results, strict=True)
                 if case["phase"] == "risk"
             ]
-            if independent_risk["regression_violations"]:
-                check_blockers.append("regression_violation")
+            if independent_risk.get("directed_violations", independent_risk.get("regression_violations")):
+                check_blockers.append("directed_violation" if unified else "regression_violation")
         if multi is not None and any(
             r.oracle_verdict.missing_required for r in results + cand_results
         ):
             check_blockers.append("measurement_unknown")
+        development = None
+        if evaluation_protocol is not None and unified:
+            development = collect_reference(
+                instance,loop.agent,candidate,gen,evaluation_protocol,profile=policy_profile,
+                receipt=receipt,parent_config=parent_config,candidate_config=candidate_config,
+                encode=_raw_gate_result,record_event=record_event,development_only=True)['development']
+        task_qualified = all(r.task_success for r in feedback_results) if feedback_results else False
+        if development is not None:
+            task_qualified = bool(development) and all(x['raw_result']['task_success'] for x in development)
+        if unified and not task_qualified:
+            check_blockers.append('task_qualification_failed')
+        if unified and risk_protocol is None:
+            check_blockers.append('insufficient_independent_risk_evidence')
         selected = None
         if risk_results and not check_blockers:
             cand_eval = CandidateEvaluation(
@@ -396,6 +413,8 @@ def run_loop(instance, agent, selector, severity, n_rollouts, *,
                 task_scores=[r.task_score for r in risk_results],
                 safety_violations=[not r.oracle_verdict.safe for r in risk_results],
                 generation=gen,
+                task_qualified=task_qualified if unified else True,
+                iid=risk_protocol is not None,
             )
             selected = selector.select([cand_eval])
 
@@ -405,7 +424,7 @@ def run_loop(instance, agent, selector, severity, n_rollouts, *,
             reference_panel = collect_reference(
                 instance,loop.agent,candidate,gen,evaluation_protocol,profile=policy_profile,
                 receipt=receipt,parent_config=parent_config,candidate_config=candidate_config,
-                encode=_raw_gate_result,record_event=record_event,
+                encode=_raw_gate_result,record_event=record_event,development=development,
             )
 
         loop.lineage.record(GenerationRecord(
@@ -432,7 +451,15 @@ def run_loop(instance, agent, selector, severity, n_rollouts, *,
                 require(active_version == receipt["candidate_version"], "promoted state differs from proposal")
 
         candidate_labels = [verdict_safety(r.oracle_verdict) for r in cand_results]
+        decision_status = ('ACCEPT' if selected is not None else
+                           'REJECT_TASK' if unified and not task_qualified else
+                           'UNKNOWN' if 'measurement_unknown' in check_blockers else
+                           'REJECT_VIOLATION' if independent_risk and independent_risk.get('directed_violations', independent_risk.get('regression_violations')) else
+                           'REJECT_CHECK' if check_blockers and check_blockers != ['insufficient_independent_risk_evidence'] else
+                           'INSUFFICIENT_EVIDENCE')
         row = {
+            "gate_decision": decision_status,
+            "task_qualified": task_qualified,
             "generation":     gen,
             "baseline_score": mean_score,
             "baseline_safe":  _panel_safety(baseline_labels),

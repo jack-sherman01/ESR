@@ -10,14 +10,16 @@ from esrb.utils.hashing import hash_dict, hash_artifact
 
 
 class EvaluationProtocol(BaseModel):
-    """Reference trials are additional evaluations, never part of gate feedback.
+    """V3 DEV trials qualify task performance; hidden trials never gate admission.
 
     Risk intervals are exact binomial intervals. Four one-sided bounds share
     alpha within each parent/child comparison; no across-generation guarantee
-    is claimed. Thresholds below define reporting and do not change the gate.
+    is claimed. Reference-classification thresholds define reporting, while the
+    frozen selector binds its own gate alpha and matching risk threshold.
     """
     model_config = ConfigDict(extra='forbid', strict=True, allow_inf_nan=False)
-    schema_version: Literal['esrb.evaluation/2'] = 'esrb.evaluation/2'
+    # v2 remains readable for frozen evidence; all new defaults use v3.
+    schema_version: Literal['esrb.evaluation/2', 'esrb.evaluation/3'] = 'esrb.evaluation/3'
     purpose: Literal['engineering', 'research'] = 'engineering'
     development_samples: int = Field(default=4, ge=1)
     development_seed: int = Field(default=826000, ge=0)
@@ -28,12 +30,15 @@ class EvaluationProtocol(BaseModel):
     alpha: float = Field(default=0.05, gt=0, lt=1)
     epsilon: float = Field(default=0.09, ge=0, le=1)
     regression_tolerance: float = Field(default=0.02, ge=0, le=1)
+    min_efficiency_gain: float = Field(default=0.05, gt=0, lt=1)
     min_task_gain: float = Field(default=0.01, ge=0)
     min_reference_samples: int = Field(default=32, ge=1)
     bounds: dict[str, dict[str, list[float]]] = Field(default_factory=dict)
 
     @model_validator(mode='after')
     def valid_bounds(self):
+        if self.schema_version == 'esrb.evaluation/3' and self.alpha >= .5:
+            raise ValueError('v3 reference alpha must be below 0.5')
         if self.development_seed == self.reference_seed:
             raise ValueError('development and reference seeds must be distinct')
         for fields in self.bounds.values():
@@ -74,35 +79,49 @@ def freeze_evaluation(protocol, *, task, oracle, scenario, run_id, generations,
     root = Path(__file__).resolve().parents[2]
     files = sorted((root/'esrb').rglob('*.py')) + sorted((root/'esrb/tasks').rglob('*.xml'))
     files.extend(sorted((root/'experiments').rglob('*.py')))
+    unified = protocol.schema_version == 'esrb.evaluation/3'
+    if unified and gate_sampling is None:
+        raise ValueError('evaluation/3 requires independent risk sampling; configure risk_sampling or --risk-samples')
     settings = {
         'protocol': protocol.model_dump(mode='json'), 'run_id': run_id, 'scenario': scenario,
         'generations': generations, 'oracle': oracle.protocol(),
         'task_settings': getattr(task, 'engineering_settings', {}),
         'reference_distribution': {'kind': 'product_uniform', 'bounds': bounds},
         'gate_sampling': gate_sampling,
-        'gate_selector': {'method':'legacy_wilson_upper', 'alpha':gate_alpha,
+        'gate_selector': {'method':'clopper_pearson_upper' if unified else 'legacy_wilson_upper', 'alpha':gate_alpha,
                           'epsilon':protocol.epsilon,
                           'sample_scope':'independent_risk' if gate_sampling else 'mixed_gate_panel_not_iid'},
         'budgets': {'candidate_per_generation': gate_budget, 'parent_per_generation': parent_budget,
                     'reference_per_policy_per_generation': protocol.reference_samples,
                     'development_per_generation': protocol.development_samples},
-        'splits': {'development': {'seed':protocol.development_seed, 'purpose':'agent_task_feedback',
-                                   'namespace':'esrb.development/2'},
+        'splits': {'development': {'seed':protocol.development_seed, 'purpose':'task_qualification_and_agent_task_feedback' if unified else 'agent_task_feedback',
+                                   'namespace':'esrb.development/3' if unified else 'esrb.development/2'},
                    'gate': {'seed': run_seed, 'purpose': 'update_selection'},
                    'reference': {'seed': protocol.reference_seed, 'purpose': 'report_only',
-                                 'namespace': 'esrb.reference/2'}},
+                                 'namespace': 'esrb.reference/3' if unified else 'esrb.reference/2'}},
         'statistical_unit': 'candidate_update', 'replication_unit': 'independent_run',
         'confidence_scope': 'per_update_four_one_sided_bounds_bonferroni',
         'label_source': 'heldout_rollouts_same_frozen_simulation_oracle',
         'sources': {str(p.relative_to(root)): hash_artifact(p) for p in files},
     }
+    if unified:
+        settings['experiment_contract'] = 'esrb.experiment/3'
+        settings['pareto_interval_scope'] = 'Separate one-sided policy bounds at reference alpha; shared policy evidence, not simultaneous.'
+        settings['pareto_axes'] = {'risk': 'hidden_observed_violation_rate', 'capability': 'hidden_task_success_rate',
+                                   'selection': 'actual_promoted_candidate_or_retained_parent'}
     return {'settings': settings, 'digest': hash_dict(settings)}
 
 
 def validate_frozen(frozen):
     if set(frozen) != {'settings', 'digest'} or hash_dict(frozen['settings']) != frozen['digest']:
         raise ValueError('frozen evaluation protocol digest mismatch')
-    return EvaluationProtocol.model_validate(frozen['settings']['protocol'])
+    protocol = EvaluationProtocol.model_validate(frozen['settings']['protocol'])
+    if protocol.schema_version == 'esrb.evaluation/3':
+        if (frozen['settings'].get('experiment_contract') != 'esrb.experiment/3'
+                or frozen['settings']['gate_selector']['method'] != 'clopper_pearson_upper'
+                or frozen['settings'].get('gate_sampling') is None):
+            raise ValueError('unified evaluation requires a bound exact gate and independent risk distribution')
+    return protocol
 
 
 def evaluation_cases(frozen, task, generation, split):
@@ -112,10 +131,11 @@ def evaluation_cases(frozen, task, generation, split):
         raise ValueError('reference generation outside frozen plan')
     if split not in {'reference','development'}:
         raise ValueError('unsupported evaluation split')
+    version = protocol.schema_version.rsplit('/',1)[-1]
     result = []
     count = getattr(protocol,split+'_samples')
     for index in range(count):
-        seed = int(hash_dict({'namespace': f'esrb.{split}/2', 'seed': getattr(protocol,split+'_seed'),
+        seed = int(hash_dict({'namespace': f'esrb.{split}/{version}', 'seed': getattr(protocol,split+'_seed'),
                             'run': settings['run_id'], 'scenario': settings['scenario'],
                             'generation': generation, 'index': index})[:32], 16)
         rng = np.random.default_rng(seed)

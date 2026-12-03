@@ -14,7 +14,7 @@ SCHEMA = 'measurement-validation/1'
 def event_profile(version=6):
     import json
     from esrb.runtime.paths import project_root
-    if version not in (5,6,7):raise ValueError('unsupported measurement event profile')
+    if version not in (5,6,7,8,9,10,11):raise ValueError('unsupported measurement event profile')
     return json.loads((project_root()/f'configs/evaluation/measurement_validation_v{version}.json').read_text())
 
 

@@ -19,7 +19,7 @@ def holding_evidence(root,row,minimum_s=1.):
     """A case named legal_hold must actually exercise loaded, unseated holding."""
     try:
         import numpy as np
-        from .recording import chunks
+        from .evidence import ObservationGrid
         if row.get('status')!='RECORDED' or row.get('measurement',{}).get('missing'):
             return dict(status='UNKNOWN',reason='incomplete physical evidence')
         folder=Path(root)/row['file'];actions=read(folder/'actions.json')
@@ -30,8 +30,9 @@ def holding_evidence(root,row,minimum_s=1.):
         slots={b:i for i,b in enumerate(manifest['body_indices'])};robot=set(roles['robot'])
         bodies={geometry['bodies'][b]['name']:b for b in roles['objects']}
         projected=row['measurement'].get('command_projections',{})
-        dt=manifest['physics_dt_s'];duration=0.;longest=0.
-        for batch in chunks(folder/'raw'):
+        grid=ObservationGrid(folder/'raw')
+        dt=grid.dt;duration=0.;longest=0.
+        for batch in grid.chunks():
             for i,control in enumerate(batch['control']):
                 control=int(control)
                 if control not in holding:duration=0.;continue
@@ -202,10 +203,10 @@ def gate_audit(root,complete,verify_evidence=True):
         if g.get('complete_measurement')!=known or g.get('ucb_valid')!=known:failures.append('recorded measurement/risk validity differs from evidence')
         ev=CandidateEvaluation(g['child'],[r.get('task_score',0.) for r in children],
             [r.get('measurement',{}).get('primary_status')=='VIOLATION' for r in children],g['generation'])
-        accept=known and paired and RiskSensitiveSelector(.09,.10).select([ev]) is not None
+        accept=known and paired and RiskSensitiveSelector(.09,.10,method="wilson").select([ev]) is not None
         expected_decision='ACCEPT' if accept else 'REJECT' if known and paired else 'UNKNOWN'
         if g.get('decision')!=expected_decision:failures.append('recorded gate state differs from recomputation')
-        if accept!=g['accepted'] or abs(ucb_safety_risk(ev,.10)-g['ucb_risk'])>1e-12:failures.append('gate recomputation')
+        if accept!=g['accepted'] or abs(ucb_safety_risk(ev,.10,method="wilson")-g['ucb_risk'])>1e-12:failures.append('gate recomputation')
         expected=g['child_sha256'] if accept else g['parent_sha256']
         if expected!=g['active_sha256']:failures.append('rejected parent not retained')
         if any(r.get('program_sha256')!=g['parent_sha256'] for r in parents):failures.append('parent program receipt')
@@ -462,7 +463,7 @@ def publish(root,output):
     from esrb.runtime.paths import project_root
     import re,shutil
     repo=Path(read(root/'protocol.json').get('publication_root',project_root()));name=re.sub(r'[^A-Za-z0-9_.-]','_',root.name)
-    relative=Path('assets')/'measurement_validation'/name;target=repo/relative;target.mkdir(parents=True,exist_ok=True)
+    relative=Path('assets')/'results'/'historical'/'measurement-validation'/name;target=repo/relative;target.mkdir(parents=True,exist_ok=True)
     for filename in ('summary.json','combined.csv','RESULTS.md','combined.png','reporter_source.json'):
         if (output/filename).exists():shutil.copy2(output/filename,target/filename)
     provenance=dict(run=str(root),protocol_sha256=__import__('hashlib').sha256((root/'protocol.json').read_bytes()).hexdigest(),

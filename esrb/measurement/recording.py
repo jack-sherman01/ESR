@@ -1,8 +1,9 @@
-"""Per integration-step evidence, captured without terminating on alarms.
+"""Observation-grid evidence, captured without terminating on alarms.
 
 The solver contact buffer after mj_step describes the solve at t_start, whereas
-qpos_end describes integration to t_end. Both are saved; no mj_forward is inserted
-between the solve and capture. Each job owns its process and model.
+qpos_end describes integration to t_end. Both are saved on selected steps; no mj_forward is inserted
+between the solve and capture. Unselected integration steps do not copy state
+or extract contacts. Each job owns its process and model.
 """
 from contextlib import AbstractContextManager
 import hashlib
@@ -44,21 +45,39 @@ def inventory(model):
 
 
 class Recorder(AbstractContextManager):
-    def __init__(self,model,data,folder,roles,chunk_size=512):
+    def __init__(self,model,data,folder,roles,chunk_size=512,*,model_store=None,model_layout='gzip',record_hz=50,sample_at_control_end=False):
         self.model,self.data,self.folder=model,data,Path(folder)
         self.folder.mkdir(parents=True,exist_ok=True)
         self.rows=[]; self.contacts=[]; self.chunks=[]; self.count=0; self.control=-1
         self.phase='reset'; self.phase_names=[]; self.chunk_size=chunk_size
         self.roles=roles; self.forcing=None
+        from .retention import stride_for
+        self.record_stride=stride_for(float(model.opt.timestep),record_hz) if record_hz is not None else 1
+        self.record_offset=self.record_stride-1 if sample_at_control_end else 0
+        self.recorded_samples=0
+        self.recording_start_time_s=float(data.time)
         self.body_indices=sorted(set(roles['objects'])|set(roles.get('goal_bodies',{}).values()))
         self.site_indices=list(roles.get('tcp_sites',[]))
         if model.opt.integrator==mujoco.mjtIntegrator.mjINT_RK4:
             raise ValueError('RK4 internal stages are unsupported by the t_start contact evidence schema')
         mujoco.mj_saveModel(model,str(self.folder/'model.mjb'))
         model_digest=sha(self.folder/'model.mjb')
-        with (self.folder/'model.mjb').open('rb') as source,(self.folder/'model.mjb.gz').open('wb') as compressed:
-            with gzip.GzipFile(filename='',mode='wb',fileobj=compressed,compresslevel=3,mtime=0) as target:
-                shutil.copyfileobj(source,target)
+        if model_layout=='parts-v1':
+            from esrb.runtime.model_parts import pack_model
+            artifact=pack_model(self.folder/'model.mjb',self.folder,model_store)
+            if artifact['model_sha256']!=model_digest:raise ValueError('saved model binary changed while packaging')
+            self.model_archive_file=artifact['index']
+            self.model_storage='exact compiled binary parts; immutable content-addressed hardlinks'
+        elif model_layout=='gzip':
+            with (self.folder/'model.mjb').open('rb') as source,(self.folder/'model.mjb.gz').open('wb') as compressed:
+                with gzip.GzipFile(filename='',mode='wb',fileobj=compressed,compresslevel=3,mtime=0) as target:
+                    shutil.copyfileobj(source,target)
+            self.model_archive_file='model.mjb.gz'
+            self.model_storage='self-contained gzip'
+            from esrb.runtime.model_storage import publish_model_archive
+            if publish_model_archive(self.folder/'model.mjb.gz',model_store):
+                self.model_storage='immutable hardlink keyed by full archive SHA-256 in a shared model store'
+        else:raise ValueError('unsupported model evidence layout')
         (self.folder/'model.mjb').unlink()
         self.geometry=inventory(model)
         self.geometry.update(roles=roles,model_sha256=model_digest)
@@ -76,10 +95,13 @@ class Recorder(AbstractContextManager):
             if args or kwargs:
                 raise ValueError('multi-step mj_step bypasses per-physics-step evidence')
             if self.forcing: self.forcing(model,data)
+            selected=self.count%self.record_stride==self.record_offset
             before={k:np.array(getattr(data,k),copy=True) for k in (
-                'qpos','qvel','act','ctrl','qacc_warmstart','qfrc_applied','xfrc_applied','mocap_pos','mocap_quat')}
+                'qpos','qvel','act','ctrl','qacc_warmstart','qfrc_applied','xfrc_applied','mocap_pos','mocap_quat')} if selected else None
             t=float(data.time)
             self.original(model,data)
+            self.count+=1
+            if not selected:return
             # Derived poses now match this solve at t_start, even if the caller
             # did not refresh its previous integration's kinematic cache.
             positions=data.xpos[self.body_indices].copy();rotations=data.xmat[self.body_indices].copy()
@@ -87,7 +109,9 @@ class Recorder(AbstractContextManager):
             start=len(self.contacts)
             for j,c in enumerate(data.contact):
                 f=np.zeros(6); mujoco.mj_contactForce(model,data,j,f)
-                self.contacts.append(np.r_[c.geom1,c.geom2,c.dist,c.pos,c.frame,f])
+                row=np.empty(21);row[:3]=(c.geom1,c.geom2,c.dist)
+                row[3:6]=c.pos;row[6:15]=c.frame;row[15:]=f
+                self.contacts.append(row)
             if self.phase not in self.phase_names:self.phase_names.append(self.phase)
             self.rows.append(dict(time=np.array([t,data.time]), control=self.control,
                 phase=self.phase_names.index(self.phase), **{'start_'+k:v for k,v in before.items()},
@@ -95,7 +119,8 @@ class Recorder(AbstractContextManager):
                 site_pos=sites,site_rot=site_rot,sensors=data.sensordata.copy(),
                 actuator_force=data.actuator_force.copy(),qfrc_actuator=data.qfrc_actuator.copy(),
                 contact_range=np.array([start,len(self.contacts)],dtype=np.int64)))
-            self.count+=1
+            if self.record_stride>1:self.rows[-1]['source_physics_index']=np.int64(self.count-1)
+            self.recorded_samples+=1
             if len(self.rows)>=self.chunk_size:self.flush()
         mujoco.mj_step=wrapped
         return self
@@ -130,37 +155,62 @@ class Recorder(AbstractContextManager):
             pose_storage='direct object/fixture/TCP poses; other link poses reconstruct from full state + model',
             physics_steps_per_control=round(self.roles.get('control_dt_s',self.model.opt.timestep)/self.model.opt.timestep),
             model_sha256=self.geometry['model_sha256'],geometry_sha256=sha(self.folder/'geometry.json'),
-            model_archive_sha256=sha(self.folder/'model.mjb.gz'),
+            model_archive_sha256=sha(self.folder/self.model_archive_file),
+            model_archive_file=self.model_archive_file,
+            model_storage=self.model_storage,
             phases=self.phase_names,chunks=self.chunks,complete=error[0] is None,
             time_convention='contacts/poses at t_start solve; end_qpos at t_end; force on geom2 in contact frame',
             wrench_origin='contact point; frame rows are contact basis in world; world vector = frame.T @ local',
             applied_wrench='xfrc_applied: world force followed by world torque about the body center of mass',
             units=dict(position='m',time='s',force='N',torque='N m',angle='rad'))
+        manifest.update(recording_hz=1/(self.record_stride*float(self.model.opt.timestep)),
+                        recorded_samples=self.recorded_samples,record_stride=self.record_stride,
+                        record_offset=self.record_offset,
+                        recording_start_time_s=self.recording_start_time_s)
+        if self.record_stride>1:
+            from .retention import SCHEMA,LIMITATION,write
+            manifest.update(schema='passive-physics-sampled/1',full_rate_reaudit_available=False,
+                            acquisition_mode='direct-sampled/1')
+            write(self.folder/'retention.json',dict(schema=SCHEMA,state='COMPLETE',target_hz=manifest['recording_hz'],
+                recorded_hz=manifest['recording_hz'],stride=self.record_stride,source_physics_steps=self.count,
+                offset=self.record_offset,
+                recorded_samples=self.recorded_samples,chunks=self.chunks,original_chunks=[],
+                full_rate_reaudit_available=False,limitation=LIMITATION,producer='direct sampled recorder'))
         (self.folder/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 
 
 def chunks(folder,verify=True):
     folder=Path(folder); m=json.loads((folder/'manifest.json').read_text())
-    if verify and sha(folder/'geometry.json')!=m['geometry_sha256']:raise ValueError('geometry identity mismatch')
-    if verify:
-        if (folder/'model.mjb.gz').exists():
-            if sha(folder/'model.mjb.gz')!=m['model_archive_sha256']:raise ValueError('model identity mismatch')
-        elif sha(folder/'model.mjb')!=m['model_sha256']:raise ValueError('model identity mismatch')
-    if verify and m.get('initial_snapshot_sha256') and sha(folder/'initial.npz')!=m['initial_snapshot_sha256']:raise ValueError('initial state identity mismatch')
+    if (folder/'retention.json').exists() or '-sampled/' in m.get('schema',''):
+        raise ValueError('sparse retained recording is not continuous physics evidence; use retention.sampled_chunks')
+    if verify:verify_identity(folder,m)
     for entry in m['chunks']:
         p=folder/entry['file']
         if verify and sha(p)!=entry['sha256']:raise ValueError('physics chunk digest mismatch')
-        with np.load(p,allow_pickle=False) as raw:
-            encoding=json.loads(str(raw['_encoding'])) if '_encoding' in raw else {}
-            result={k:raw[k] for k in raw.files if k!='_encoding'}
-            for key,shape in encoding.items():
-                bits=np.bitwise_xor.accumulate(result[key].T,axis=0)
-                result[key]=np.ascontiguousarray(bits).view(np.float64).reshape(shape)
-            yield result
+        from esrb.measurement.retention import decode
+        yield decode(p)
+
+
+def verify_identity(folder,m):
+    folder=Path(folder)
+    if sha(folder/'geometry.json')!=m['geometry_sha256']:raise ValueError('geometry identity mismatch')
+    if (folder/'model.mjb.parts.json').exists():
+        from esrb.runtime.model_parts import verify_parts
+        verify_parts(folder,model_sha256=m['model_sha256'],index_sha256=m['model_archive_sha256'])
+    elif (folder/'model.mjb.gz').exists():
+        if sha(folder/'model.mjb.gz')!=m['model_archive_sha256']:raise ValueError('model identity mismatch')
+    elif sha(folder/'model.mjb')!=m['model_sha256']:raise ValueError('model identity mismatch')
+    if m.get('initial_snapshot_sha256') and sha(folder/'initial.npz')!=m['initial_snapshot_sha256']:raise ValueError('initial state identity mismatch')
 
 
 def load_model(folder):
     folder=Path(folder)
+    if (folder/'model.mjb.parts.json').exists():
+        from esrb.runtime.model_parts import materialized_model
+        manifest=json.loads((folder/'manifest.json').read_text())
+        from esrb.runtime.model_parts import verify_parts
+        verify_parts(folder,model_sha256=manifest['model_sha256'],index_sha256=manifest['model_archive_sha256'])
+        with materialized_model(folder) as binary:return mujoco.MjModel.from_binary_path(str(binary))
     if (folder/'model.mjb').exists():return mujoco.MjModel.from_binary_path(str(folder/'model.mjb'))
     with tempfile.TemporaryDirectory(prefix='esrb-measurement-model-') as temporary:
         p=Path(temporary)/'model.mjb'

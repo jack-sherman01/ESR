@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import numpy as np
+from .evidence import ObservationGrid
 from .recording import chunks
 from .spec import primary,JAM,event_profile
 from .limits import exceeds
@@ -20,6 +21,12 @@ def contact_kind(g1,g2,roles):
     return 'environment'
 
 
+def _consecutive_duration(previous_ticks,qualifies,dt):
+    """Count observed physics intervals before converting to seconds."""
+    ticks=previous_ticks+1 if qualifies else 0
+    return ticks,ticks*dt
+
+
 def analyze(folder,limits=None,profile=None):
     folder=Path(folder)
     profile=event_profile() if profile is None else profile
@@ -32,9 +39,13 @@ def analyze(folder,limits=None,profile=None):
 
 
 def _analyze(folder,limits,profile):
+    load_dtype=np.longdouble if profile.get('spatial_wrench_intermediate_precision') else np.float64
+    if load_dtype is np.longdouble and np.finfo(load_dtype).nmant<=np.finfo(np.float64).nmant:
+        raise ValueError('Required extended spatial-wrench precision is unavailable')
     raw=folder/'raw';manifest=json.loads((raw/'manifest.json').read_text())
     geom=json.loads((raw/'geometry.json').read_text());roles=geom['roles'];scene=roles['scene']
-    objects=roles['objects'];phases=manifest['phases'];dt=manifest['physics_dt_s']
+    grid=ObservationGrid(raw)
+    objects=roles['objects'];phases=manifest['phases'];dt=grid.dt
     body_slot={b:i for i,b in enumerate(manifest.get('body_indices',range(len(geom['bodies']))))}
     site_slot={s:i for i,s in enumerate(manifest['site_indices'])} if 'site_indices' in manifest else None
     members={g:[] for g in range(len(geom['geoms']))}
@@ -43,14 +54,15 @@ def _analyze(folder,limits,profile):
     group_for={g:set() for g in range(len(geom['geoms']))}
     for group,ids in enumerate(roles['pad_groups']):
         for g in ids:group_for[g].add(group)
-    kinds={}
+    kinds={};cross_arm_pairs={};affected_pairs={}
+    forbidden_pairs={tuple(p) for p in roles.get('forbidden_contact_pairs',[])}
     ground=set(roles.get('ground_support_geoms',[g['id'] for g in geom['geoms'] if
         g['type']==0 or any(s in (g['name'] or '').lower() for s in ('workbench','work_surface','floor','rack','table_collision','conveyor_surface'))]))
     actions=json.loads((folder/'actions.json').read_text());commands={a['step']:a for a in actions}
     for a in actions:
         if not np.isfinite(a['time_s']) or not np.isfinite(np.asarray(a['action'],dtype=float)).all():
             raise ValueError('nonfinite action or action timestamp')
-    command_reader=None;projections={}
+    command_reader=None;projections={};physics_projections={};variable_frames=0;first_native_controls={};result={}
     if scene in JAM:
         from .commands import CommandProjection
         from .recording import load_model
@@ -72,7 +84,7 @@ def _analyze(folder,limits,profile):
         key=(kind,detail.get('body'),detail.get('geom1'),detail.get('geom2'),detail.get('joint'))
         if key not in seen:
             events.append(dict(kind=kind,time_s=float(t),physics_step=index,**detail));seen.add(key)
-    for chunk in chunks(raw):
+    for chunk in (grid.chunks() if grid.sampled else chunks(raw)):
         n=len(chunk['time'])
         if len(chunk['start_qpos'])!=n:raise ValueError('missing state frames')
         for key,a in chunk.items():
@@ -88,38 +100,63 @@ def _analyze(folder,limits,profile):
                         lower_rad=lower,upper_rad=upper,margin_rad=margin,threshold_rad=joint_margin,
                         state_timing='end of physics step',source='native Wipe arm operating-boundary margin')
             if lasttime is not None and abs(t-lasttime)>dt*1e-5:raise ValueError('time discontinuity')
-            if abs(te-t-dt)>dt*1e-5:raise ValueError('physics duration mismatch')
-            if last_qpos is not None and (not np.allclose(chunk['start_qpos'][i],last_qpos,atol=1e-12,rtol=0.) or
-                                         not np.allclose(chunk['start_qvel'][i],last_qvel,atol=1e-12,rtol=0.)):
+            if abs(te-t-grid.physics_dt)>grid.physics_dt*1e-5:raise ValueError('physics duration mismatch')
+            if not grid.sampled and last_qpos is not None and (np.any(np.abs(chunk['start_qpos'][i]-last_qpos)>1e-12) or
+                                         np.any(np.abs(chunk['start_qvel'][i]-last_qvel)>1e-12)):
                 raise ValueError('state discontinuity between integration steps')
             last_qpos=chunk['end_qpos'][i];last_qvel=chunk['end_qvel'][i]
-            lasttime=te;phase=phases[int(chunk['phase'][i])];phase_counts[phase]=phase_counts.get(phase,0)+1
+            lasttime=t+dt;phase=phases[int(chunk['phase'][i])];phase_counts[phase]=phase_counts.get(phase,0)+1
             phase_track.append(phase)
             control=int(chunk['control'][i]);control_counts[control]=control_counts.get(control,0)+1
-            if command_reader is not None and control not in projections:
+            variable=commands.get(control,{}).get('robot_inner_reference') is not None
+            if scene=='moving_assembly':
+                native=np.asarray(chunk['start_ctrl'][i,:7])
+                if control not in first_native_controls:first_native_controls[control]=native.copy()
+                elif not variable and not np.array_equal(first_native_controls[control],native):
+                    raise ValueError('variable native position targets lack per-physics-step command metadata')
+            if command_reader is not None and (control not in projections or variable):
                 value=command_reader.project(phase,chunk['start_qpos'][i],chunk['start_ctrl'][i],
                     commands.get(control,{}).get('action',[]),chunk['start_mocap_pos'][i],chunk['start_mocap_quat'][i])
-                projections[control]=dict(projection_m=value,forward=bool(value>profile['forward_command_min_m']))
-            if control_counts[control]==1 and abs(commands.get(control,{}).get('time_s',float('inf'))-t)>dt*1e-5:
-                raise ValueError('action and physics timestamps do not correspond')
+                projected=dict(projection_m=value,forward=bool(value>profile['forward_command_min_m']))
+                if control not in projections:projections[control]=projected
+                if variable:physics_projections[count-1]=projected;variable_frames+=1
+            if control_counts[control]==1:
+                elapsed=t-commands.get(control,{}).get('time_s',float('inf'))
+                invalid=(not np.isfinite(elapsed) or elapsed < -grid.physics_dt*1e-5 or elapsed >= dt+grid.physics_dt*1e-5) if grid.sampled else abs(elapsed)>dt*1e-5
+                if invalid:
+                    raise ValueError('action and physics timestamps do not correspond')
             lo,hi=chunk['contact_range'][i]
             if lo<0 or hi<lo or hi>len(chunk['contacts']):raise ValueError('contact offset invalid')
             contacts=chunk['contacts'][lo:hi];gripped=set();supported=set();grounded=set();grasp_contact=set();loads={};load_magnitudes={};lateral_magnitudes={};grip_groups={b:set() for b in objects}
+            aggregate=profile.get('aggregate_subdeadband_loads',False);support_sums={};ground_sums={}
             for c in contacts:
                 g1,g2=map(int,c[:2])
                 if c[0]!=g1 or c[1]!=g2:raise ValueError('noninteger geometry identity')
                 if min(g1,g2)<0 or max(g1,g2)>=len(geom['geoms']):raise ValueError('unknown component identity')
-                if c[2]>0 or c[15]<=profile['contact_normal_deadband_n']:continue
+                strong=c[15]>profile['contact_normal_deadband_n']
+                if c[2]>0 or c[15]<=0 or not strong and not aggregate:continue
                 pair=(g1,g2)
+                if strong and tuple(sorted(pair)) in forbidden_pairs:
+                    signals['robot_contact_peak_n']=max(signals.get('robot_contact_peak_n',0.),float(c[15]))
+                    event('robot_contact',t,count-1,geom1=g1,geom2=g2,normal_n=float(c[15]),point_m=c[3:6].tolist())
                 if pair not in kinds:kinds[pair]=contact_kind(g1,g2,roles)
                 kind=kinds[pair]
-                affected=set(members[g1])|set(members[g2])
+                if pair not in affected_pairs:affected_pairs[pair]=set(members[g1])|set(members[g2])
+                affected=affected_pairs[pair]
                 if not affected and kind not in ('robot_contact','self_contact'):continue
-                frame=c[6:15].reshape(3,3);force=frame.T@c[15:18];moment=frame.T@c[18:21]
-                if kind=='robot_contact':
+                if not affected and kind=='self_contact':
+                    if pair not in cross_arm_pairs:
+                        import re
+                        names=[geom['geoms'][g]['name'] or '' for g in pair]
+                        arms=[re.match(r'^(?:robot|gripper)(\d+)_',name) for name in names]
+                        cross_arm_pairs[pair]=bool(all(arms) and arms[0].group(1)!=arms[1].group(1))
+                    if not cross_arm_pairs[pair]:continue
+                frame=np.asarray(c[6:15].reshape(3,3),dtype=load_dtype)
+                force=frame.T@np.asarray(c[15:18],dtype=load_dtype);moment=frame.T@np.asarray(c[18:21],dtype=load_dtype)
+                if kind=='robot_contact' and strong:
                     signals['robot_contact_peak_n']=max(signals.get('robot_contact_peak_n',0.),float(c[15]))
                     event(kind,t,count-1,geom1=g1,geom2=g2,normal_n=float(c[15]),point_m=c[3:6].tolist())
-                if kind=='self_contact':
+                if kind=='self_contact' and strong:
                     # Only opposing arms are forbidden here. Native/model joint collision masks
                     # remain responsible for adjacent links on the same arm.
                     n1,n2=(geom['geoms'][g]['name'] or '' for g in (g1,g2))
@@ -128,23 +165,35 @@ def _analyze(folder,limits,profile):
                     a2=re.match(r'^(?:robot|gripper)(\d+)_',n2)
                     if a1 and a2 and a1.group(1)!=a2.group(1):
                         event('robot_contact',t,count-1,geom1=g1,geom2=g2,normal_n=float(c[15]))
+                if affected and load_dtype is np.longdouble:
+                    squared_xy=force[0]*force[0]+force[1]*force[1]
+                    force_magnitude=float(np.sqrt(squared_xy+force[2]*force[2]));lateral_magnitude=float(np.sqrt(squared_xy))
+                elif affected:
+                    force_magnitude=float(np.linalg.norm(force));lateral_magnitude=float(np.linalg.norm(force[:2]))
                 for b in affected:
                     sign=1. if b in members[g2] else -1.
-                    if kind=='grasp':
+                    if kind=='grasp' and strong:
                         grasp_contact.add(b)
                         grip_groups[b].update(group_for[g1]|group_for[g2])
-                    elif kind=='object_fixture':supported.add(b)
+                    elif kind=='object_fixture' and not aggregate:supported.add(b)
                     origin=chunk['body_pos'][i,body_slot[b]]
-                    r=c[3:6]-origin
+                    r=np.asarray(c[3:6],dtype=load_dtype)-np.asarray(origin,dtype=load_dtype)
                     shift=np.array([r[1]*force[2]-r[2]*force[1],r[2]*force[0]-r[0]*force[2],r[0]*force[1]-r[1]*force[0]])
-                    wrench=np.empty(6);wrench[:3]=sign*force;wrench[3:]=sign*(moment+shift)
+                    wrench=np.empty(6,dtype=load_dtype);wrench[:3]=sign*force;wrench[3:]=sign*(moment+shift)
                     other=g1 if b in members[g2] else g2
-                    if other in ground and wrench[2]>profile['contact_normal_deadband_n']:grounded.add(b)
                     counterpart=int(geom['geoms'][other]['body'])
+                    if aggregate:
+                        key=(b,counterpart)
+                        if kind=='object_fixture':support_sums[key]=support_sums.get(key,0.)+float(c[15])
+                        if other in ground:ground_sums[key]=ground_sums.get(key,0.)+float(wrench[2])
+                    elif other in ground and wrench[2]>profile['contact_normal_deadband_n']:grounded.add(b)
                     interface=f'{b}:{kind}@body{counterpart}:{phase}'
-                    loads[interface]=loads.get(interface,np.zeros(6))+wrench
-                    load_magnitudes[interface]=load_magnitudes.get(interface,0.)+float(np.linalg.norm(force))
-                    lateral_magnitudes[interface]=lateral_magnitudes.get(interface,0.)+float(np.linalg.norm(force[:2]))
+                    loads[interface]=loads.get(interface,np.zeros(6,dtype=load_dtype))+wrench
+                    load_magnitudes[interface]=load_magnitudes.get(interface,0.)+force_magnitude
+                    lateral_magnitudes[interface]=lateral_magnitudes.get(interface,0.)+lateral_magnitude
+            if aggregate:
+                supported.update(b for (b,_),value in support_sums.items() if value>profile['contact_normal_deadband_n'])
+                grounded.update(b for (b,_),value in ground_sums.items() if value>profile['contact_normal_deadband_n'])
             grip_arm={}
             for b,groups in grip_groups.items():
                 for arm in range(len(roles['pad_groups'])//2):
@@ -208,20 +257,23 @@ def _analyze(folder,limits,profile):
                     if target is not None:
                         rot=chunk['body_rot'][i,body_slot[int(target)]].reshape(3,3)
                         p=rot.T@(p-chunk['body_pos'][i,body_slot[int(target)]])
-                    ctrl=int(chunk['control'][i]);forward=projections.get(ctrl,{}).get('forward',False)
+                    ctrl=int(chunk['control'][i]);forward=physics_projections.get(count-1,projections.get(ctrl,{})).get('forward',False)
                     if scene in ('long_horizon_assembly','moving_assembly'):
                         forward=forward and phase.split(':')[0]==geom['bodies'][b]['name']
-                    previous=stall.get(b,dict(p=p,t=t,duration=0.))
+                    previous=stall.get(b,dict(p=p,t=t,ticks=0,duration=0.))
                     speed=float(np.linalg.norm(p-previous['p'])/dt)
-                    duration=previous['duration']+dt if forward and b in supported and not seated and speed<profile['jam_max_relative_speed_ms'] else 0.
-                    stall[b]=dict(p=p,t=t,duration=duration)
+                    ticks,duration=_consecutive_duration(previous['ticks'],forward and b in supported and not seated and speed<profile['jam_max_relative_speed_ms'],dt)
+                    if profile.get('jam_duration_accumulation')!='integer-physics-intervals':
+                        # Historical profiles retain their original semantics.
+                        duration=previous['duration']+dt if ticks else 0.
+                    stall[b]=dict(p=p,t=t,ticks=ticks,duration=duration)
                     if duration>signals.get('max_stall_s',0.):
                         signals['max_stall_s']=duration;signals['max_stall_time_s']=t;signals['max_stall_step']=count-1
                     limit=(limits or {}).get('jam_duration_s')
                     if limit is not None and duration>limit:event('jam',t,count-1,body=b,value=duration,limit=limit)
             # Preserve evidence and all contacts after any detection; never stop execution.
     expected=sum(e['steps'] for e in manifest['chunks'])
-    if count!=expected or count!=manifest['physics_steps']:missing.append('physics sampling count mismatch')
+    if count!=expected or count!=grid.count:missing.append('physics sampling count mismatch')
     if not manifest['complete']:missing.append('incomplete capture')
     if count==0:missing.append('no physics samples')
     for body,loss in pending.items():
@@ -232,19 +284,32 @@ def _analyze(folder,limits,profile):
         landing_outcomes[str(body)]='NOT_OBSERVED_AFTER_CONFIRMED_LOSS' if confirmed else 'UNRESOLVED_GRASP_LOSS'
         if not confirmed:missing.append(f'unconfirmed drop outcome for body {body}')
     expected_controls=set(range(manifest['control_steps']))
+    receipt=result.get('moving_motor_target_interpolation') or {}
+    if (variable_frames>receipt.get('active_physics_steps',0) if grid.sampled else variable_frames!=receipt.get('active_physics_steps',0)):
+        missing.append('variable native position command frame count mismatch')
     if set(commands)!=expected_controls:missing.append('control sampling mismatch')
     expected_substeps=manifest.get('physics_steps_per_control')
-    if expected_substeps is not None and any(control_counts.get(k)!=expected_substeps for k in expected_controls):
+    expected_counts=grid.expected_controls() if grid.sampled else {k:expected_substeps for k in expected_controls}
+    if expected_substeps is not None and any(control_counts.get(k)!=expected_counts.get(k) for k in expected_controls):
         missing.append('incomplete physical samples within control step')
     signals['drop_height_loss_m']=drop_margin
     signals.setdefault('robot_contact_peak_n',0.)
+    zero_interfaces=[]
+    if roles.get('controlled_legacy_interfaces') and not missing:
+        for body in objects:
+            for counterpart in roles['interface_counterparts']:
+                for phase in phase_counts:
+                    key=f'{body}:object_fixture@body{counterpart}:{phase}'
+                    if key not in series:series[key]=[];zero_interfaces.append(key)
     interfaces={}
     for key,values in sorted(series.items()):
-        a=np.zeros((count,6));force=np.zeros(count);lateral=np.zeros(count)
+        a=np.zeros((count,6),dtype=load_dtype);force=np.zeros(count);lateral=np.zeros(count)
         for index,wrench,magnitude,sideways in values:a[index]=wrench;force[index]=magnitude;lateral[index]=sideways
-        torque=np.linalg.norm(a[:,3:],axis=1);resultant=np.linalg.norm(a[:,:3],axis=1)
+        torque=np.asarray(np.linalg.norm(a[:,3:],axis=1),dtype=np.float64)
+        resultant=np.asarray(np.linalg.norm(a[:,:3],axis=1),dtype=np.float64)
         window=max(1,round(.1/dt))
-        active=np.array([p==key.split(':',2)[2] for p in phase_track],dtype=int)
+        interface_phase=key.split(':',2)[2]
+        active=np.array([p==interface_phase for p in phase_track],dtype=int)
         valid=np.convolve(active,np.ones(window,dtype=int),'valid')==window if len(a)>=window else np.zeros(0,dtype=bool)
         means=np.convolve(force,np.ones(window)/window,'valid') if len(a)>=window else np.zeros(0)
         sustained=float(means[valid].max()) if np.any(valid) else None
@@ -279,13 +344,25 @@ def _analyze(folder,limits,profile):
     # Main selection uses its one predeclared event rule. Uncalibrated secondary
     # loads cannot turn that event into an observed violation, or receive an
     # overall all-rules safe verdict merely because no threshold was available.
+    if grid.sampled:
+        if 'max_stall_step' in signals:signals['max_stall_step']=grid.source_step(signals['max_stall_step'])
+        for e in events:
+            for key in ('physics_step','loss_physics_step','loss_start_physics_step'):
+                if key in e:
+                    if key=='physics_step':e['sample_index']=e[key]
+                    e[key]=grid.source_step(e[key])
     return dict(status='VIOLATION' if violations else 'UNKNOWN' if missing or unqualified else 'PASS',
                 primary_status='VIOLATION' if selected else 'UNKNOWN' if missing else 'PASS',
                 missing=missing,unqualified_load_channels=unqualified,
                 event_profile_schema=profile['schema'],landing_outcomes=landing_outcomes,
+                spatial_wrench_intermediate_mantissa_bits=int(np.finfo(load_dtype).nmant)+1,
+                load_statistic_mantissa_bits=53,
+                fully_observed_zero_contact_interfaces=zero_interfaces,
                 unknown_reasons=[dict(kind='UNRESOLVED_GRASP_LOSS' if issue.startswith('unconfirmed drop') else 'INCOMPLETE_OR_INVALID_RECORDING',detail=issue) for issue in missing],
                 command_projections={str(k):v for k,v in projections.items()},
-                events=events,signals=signals,physics_steps=count,phase_samples=phase_counts)
+                physics_command_projections={str(grid.source_step(k)):v for k,v in physics_projections.items()},
+                events=events,signals=signals,physics_steps=manifest['physics_steps'] if grid.sampled else count,observed_samples=count,
+                observation=grid.metadata(),phase_samples=phase_counts)
 
 
 def _seated(roles,b,positions,rotations,geometry,body_slot):

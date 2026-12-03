@@ -131,10 +131,10 @@ def recompute_gates(root,origin):
             known=all(r['measurement']['primary_status'] in ('PASS','VIOLATION') for r in parents+children)
             candidate=CandidateEvaluation(old['child'],[r['task_score'] for r in children],
                 [r['measurement']['primary_status']=='VIOLATION' for r in children],old['generation'])
-            accepted=known and paired and RiskSensitiveSelector(.09,.10).select([candidate]) is not None
+            accepted=known and paired and RiskSensitiveSelector(.09,.10,method="wilson").select([candidate]) is not None
             if accepted:raise ValueError('offline re-audit cannot invent an unexecuted descendant chain')
             g=dict(old,paired_initial_state=paired,complete_measurement=known,ucb_valid=known,
-                ucb_risk=ucb_safety_risk(candidate,.10),accepted=False,decision='REJECT' if known and paired else 'UNKNOWN',
+                ucb_risk=ucb_safety_risk(candidate,.10,method="wilson"),accepted=False,decision='REJECT' if known and paired else 'UNKNOWN',
                 active_sha256=old['parent_sha256'],parent_preserved=True,
                 offline_reaudit=True,original_decision=old['decision'])
             generations.append(g);save(root/'gate'/scene/f"generation-{g['generation']}.json",g)

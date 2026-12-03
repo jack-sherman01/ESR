@@ -1,4 +1,4 @@
-"""Report-only paired trials; no labels enter selection, memory or public feedback."""
+"""Isolated DEV task qualification and post-decision hidden reference trials."""
 from copy import deepcopy
 from contextlib import contextmanager
 import random
@@ -13,14 +13,16 @@ from .protocol import reference_cases, evaluation_cases
 
 
 def _collect_reference(instance, parent, candidate, generation, frozen, *, profile,
-                      receipt, parent_config, candidate_config, encode, record_event):
-    """Use a separate task and fresh policy copies after the gate decision is fixed."""
+                      receipt, parent_config, candidate_config, encode, record_event, development=None, development_only=False):
+    """Collect declared phases on isolated tasks; hidden trials run after admission."""
     panels = {'parent': [], 'candidate': [], 'development': [], 'protocol_digest': frozen['digest']}
+    if development is not None:
+        panels['development'] = development
     task = type(instance.task)()
     isolated = EvolutionLoop(replace(instance,task=task),parent)
     original = (hash_dict(profile.snapshot(parent)), hash_dict(profile.snapshot(candidate)))
     try:
-        for case in evaluation_cases(frozen,task,generation,'development'):
+        for case in ([] if development is not None else evaluation_cases(frozen,task,generation,'development')):
             seed_trial(case['seed'])
             if candidate_config is not None:
                 task.configure(**candidate_config)
@@ -29,7 +31,7 @@ def _collect_reference(instance, parent, candidate, generation, frozen, *, profi
             raw=encode(measured,case,profile.policy_digest(receipt['candidate_components']))
             panels['development'].append({'raw_result':raw,'evidence_id':hash_dict(raw)})
             record_event(measured,'development_candidate',case,task=task)
-        for case in reference_cases(frozen,task,generation):
+        for case in ([] if development_only else reference_cases(frozen,task,generation)):
             for role, policy, config in (('parent',parent,parent_config),('candidate',candidate,candidate_config)):
                 seed_trial(case['seed'])
                 if config is not None:

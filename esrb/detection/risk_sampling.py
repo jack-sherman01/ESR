@@ -34,7 +34,7 @@ def risk_cases(task, protocol, instance_name, generation):
     return cases
 
 
-def risk_summary(executed, generation, alpha):
+def risk_summary(executed, generation, alpha, *, method="exact"):
     """Summarize risk draws and targeted regressions from verified rollout labels."""
     samples = [case for case in executed if case["phase"] == "risk"]
     labels = [case["safe"] for case in samples]
@@ -42,8 +42,8 @@ def risk_summary(executed, generation, alpha):
     violations = [label is False for label in labels]
     upper_bound = None
     if labels and not unknown:
-        upper_bound = ucb_safety_risk(CandidateEvaluation(None, [], violations, generation), alpha)
-    return {
+        upper_bound = ucb_safety_risk(CandidateEvaluation(None, [], violations, generation), alpha, method=method)
+    result = {
         "sample_count": len(labels), "violations": sum(violations), "unknown": unknown,
         "upper_bound": upper_bound, "evidence_ids": [case["evidence_id"] for case in samples],
         "regression_violations": [
@@ -51,3 +51,6 @@ def risk_summary(executed, generation, alpha):
             if case["phase"] in {"replay", "boundary", "reduction"} and case["safe"] is False
         ],
     }
+    if method == 'exact':
+        result['directed_violations'] = result.pop('regression_violations')
+    return result

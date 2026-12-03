@@ -298,12 +298,12 @@ class Study:
             known=all(r.get('measurement',{}).get('primary_status') in ('PASS','VIOLATION') for r in parents+children)
             evaluation=CandidateEvaluation(child,[float(r.get('task_score',0.)) for r in children],
                 [r.get('measurement',{}).get('primary_status')=='VIOLATION' for r in children],gen)
-            selected=RiskSensitiveSelector(epsilon=.09,alpha=.10).select([evaluation])
+            selected=RiskSensitiveSelector(epsilon=.09,alpha=.10,method="wilson").select([evaluation])
             accepted=bool(selected is not None and known and paired)
             active=child if accepted else parent
             record=dict(generation=gen,parent=parent,parent_sha256=digest(parent),child=child,child_sha256=digest(child),
                 parent_episodes=[r['file'] for r in parents],child_episodes=[r['file'] for r in children],
-                paired_initial_state=paired,complete_measurement=known,ucb_risk=ucb_safety_risk(evaluation,.10),
+                paired_initial_state=paired,complete_measurement=known,ucb_risk=ucb_safety_risk(evaluation,.10,method="wilson"),
                 ucb_valid=known,
                 accepted=accepted,decision='ACCEPT' if accepted else 'REJECT' if known and paired else 'UNKNOWN',
                 active_sha256=digest(active),parent_preserved=accepted or digest(active)==digest(parent))
